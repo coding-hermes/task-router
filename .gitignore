@@ -109,6 +109,13 @@ reports/*.html
 data/state/benchmarks.jsonl.bak-*
 data/state/outcomes-averages.jsonl.bak-*
 data/tables/*.bak-*
+# data/quota_limits.json.bak-* — same backup-rotation writer shape, but the
+# copies land in data/ root (morph-plan + retention variants), which the
+# data/tables rule missed; they blocked the 2026-11-27 foreman tick.
+data/quota_limits.json.bak-*
+# scripts/router_background_jobs.py:100 import-completion marker for
+# data/state/outcomes.jsonl — zero-byte flag, regenerated every import.
+data/state/outcomes.jsonl.imported
 # scripts/router_nohops.py append-only per-resolve audit trail — one row per
 # no-hop resolve, grows with traffic, never repo content.
 data/state/router-events.jsonl
