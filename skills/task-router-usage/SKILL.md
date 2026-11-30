@@ -445,3 +445,20 @@ providers OPEN" is the tell that the sample is lying by omission.
 **Seed is clean at this tip (95896e60):** SAT-satisfiable trees pass; a refused seed
 writes nothing. Still budget ~80 s for `router seed` — it derives all 34 tables.
 
+## Dogfood run 49 (2026-11-30) — clean-HEAD vs the checkout, and the POST-only API tails
+
+**Grade the clean committed tree, not the shared checkout.** The 2026-11-30 xkiro
+drop lives only as uncommitted `data/tables/*` edits, so a `git archive HEAD` clone
+still seeds and resolves `P1_CODING` with `xkiro/openai/gpt-6-luna` at hop 1
+(TR-1000976681059311). Run the fresh consumer outside the working tree whenever a
+data change is in flight; otherwise you measure a retire-and-rank that the public
+tree does not have yet. The first after-seed launch was 3.003 s and the six
+following launches were 0.243–0.296 s (fresh install, no outcome store yet, 16
+cores, loadavg 14.81).
+
+**The API tails are write-routed even in the read-only build.**
+`/api/ui/registry/edit` and `/listings/{provider,model,profile}` 404 on plain GET;
+they are the documented POST/edit-key writes. `/api/ui/flow` requires
+`id=<session_id>` and answers the refusal rather than inventing one. `/resolve`
+still answers at ~0.37 s warm with the same chain the CLI prints.
+
