@@ -1,0 +1,37 @@
+{
+  "tick": "task-router-dogfood-2026-11-30-22-01-19",
+  "fire_ordinal": 2,
+  "purpose": "AC-pin decay check over every pending row the earlier fires of this tick filed or re-proved",
+  "rows": [
+    {
+      "row": "TR-1000976681059311",
+      "status_on_disk": "pending",
+      "title": "Fresh HEAD seed still heads xkiro/openai/gpt-6-luna because the 2026-11-30 xkiro retirement is uncommitted",
+      "pins": [
+        {"pin": "committed providers.jsonl xkiro archive=false, valid_to=null", "command": "git show HEAD:data/tables/providers.jsonl | jq -r 'select(.id==\"xkiro\")|{id,archive,valid_to,plan}'", "result": "{\"archive\": false, \"valid_to\": null, \"plan\": \"$200 coding\"}", "holds": true},
+        {"pin": "unretired xkiro model rows at HEAD", "command": "git show HEAD:data/tables/models.jsonl | jq -r 'select(.provider==\"xkiro\" and (.archive//false)==false and (.disabled!=true))|.model' | wc -l", "result": "49", "holds": true},
+        {"pin": "pre-fix evidence artifact tracked in committed tree", "command": "git show HEAD:.coding-hermes/evidence/dogfood-20261130-run49/xkiro-head-probe.json", "result": "readable; tested_commit 87eb41a1, head.provider xkiro, chain_length 22", "holds": true},
+        {"pin": "tested commit still reachable and product-identical to HEAD", "command": "git diff --name-only 87eb41a1..HEAD (record-only paths only)", "result": "empty product delta", "holds": true}
+      ],
+      "verdict": "pins intact; a correct fix will grade, not fail"
+    },
+    {
+      "row": "TR-1000976681059309",
+      "status_on_disk": "pending",
+      "pins": [
+        {"pin": "registry still carries a deepseek-duckbrain-sync provider lane", "command": "git show HEAD:data/tables/models.jsonl | jq -r 'select(.provider==\"deepseek-duckbrain-sync\")|.model'", "result": "deepseek-flash", "holds": true},
+        {"pin": "fresh-home bootstrap quota sample still authored outside the registry provider set", "command": "grep -n 'deepseek-duckbrain-sync' scripts/router_spawn.py scripts/router_seed.py", "result": "router_spawn.py:4388 documents registry-only providers left without a row; router_seed.py:1193 names the pair", "holds": true},
+        {"pin": "fire 1 re-proof event on this row", "command": "board events for TR-1000976681059309", "result": "fire 1 recorded task_evidence event 151 at 2026-11-30T22:14Z", "holds": true}
+      ],
+      "verdict": "premise still live on the unchanged tree; no decay"
+    },
+    {
+      "row": "QA-TASKROUTER-14",
+      "status_on_disk": "pending",
+      "pins": [
+        {"pin": "battery tests cell still fails on the ::ffff:127.0.0.1 loopback premise", "command": "bunker battery evidence tests cell", "result": "rc=1 tests/test_metrics_endpoint.py:350 assert _peer_is_loopback('::ffff:127.0.0.1') is True -> False (recurrence, already owned + annotated by the 2026-11-30 QA lane and fire 1's event 152)", "holds": true}
+      ],
+      "verdict": "recurrence of an owned defect; no sibling row minted"
+    }
+  ]
+}

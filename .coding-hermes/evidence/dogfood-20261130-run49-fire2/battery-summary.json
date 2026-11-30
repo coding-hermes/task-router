@@ -1,0 +1,26 @@
+{
+  "tick": "task-router-dogfood-2026-11-30-22-01-19",
+  "fire_ordinal": 2,
+  "collected_at": "23:22Z 2026-11-30",
+  "agent": "e4ba4967 @ bunker-mvp",
+  "launched_by": "fire 1 (2026-11-30T22:13Z)",
+  "battery_verdict": "terminal rows synced; TOTAL rows 29 (25 synced this collect, merge-deduped; controller-side snapshot /home/kara/.hermes/qa/evidence/task-router/qa-20261130T231922Z sha256 02692d576429606837b44a461b72cdfb7f6277fe95a128101fe2496dbd31da38)",
+  "terminal_cells": [
+    {"cell": "fresh-install", "status": "OK", "note": "editable install + duckdb/pyyaml, artifact /home/bunker-e4ba4967/tools/venv/bin/router"},
+    {"cell": "lint", "status": "N/A", "note": "no supported lint trigger"},
+    {"cell": "tests", "status": "FAIL", "owns": "QA-TASKROUTER-14", "note": "rc=1, test_peer_is_loopback_fails_closed ::ffff:127.0.0.1 False — same owned premise"},
+    {"cell": "ci-pass", "status": "FAIL", "owns": "QA-TASKROUTER-14 (native rc=1, same single test failure)"},
+    {"cell": "ci-act", "status": "UNVERIFIED", "note": "act leg act_result=timeout rc=124 at ~77% of [ci/test]; no owning row found — UNVERIFIED clause left for the next install-bearing fire"},
+    {"cell": "upgrade / docker_build / compose_config / ui-probe", "status": "N/A", "note": "no trigger"},
+    {"cell": "docker-deploy / chaos-shutdown", "status": "SKIPPED", "note": "controller is the live Hermes host; compose lifecycle forced off by harness safety gate"},
+    {"cell": "chaos-disconnect", "status": "UNVERIFIED", "owns": "QA-TASKROUTER-10 (comma suite-count regex rejects pytest summary '1 failed, 458 passed'), QA-TASKROUTER-16-R2 (the failing test itself: test_capped_upstream_is_non_vacuously_truncated)"},
+    {"cell": "chaos-corruption", "status": "INFO", "note": "torn-line control INFO on ./data/catalogs/commandcode.json"},
+    {"cell": "chaos-resource", "status": "FAIL", "owns": "QA-TASKROUTER-11 (ulimit -v 3G cap breaks the suite, not a product OOM; today's manifestation subprocess.CalledProcessError on tests/test_capabilities.py::test_retag_and_resolve)"},
+    {"cell": "chaos-errorpath", "status": "OK", "note": "clean rc=2 on missing config"},
+    {"cell": "teardown", "status": "UNVERIFIED", "note": "no teardown row in the battery; agent e4ba4967 left RUNNING (11.1 GB, TTL 4h from 22:13Z, reaps ~02:13Z unless collected earlier)"}
+  ],
+  "new_board_rows": 0,
+  "rationale": "duplicate-delivery fire on an unchanged product tree: every terminal cell maps to an existing open owner already annotated 2026-11-30 (fire 1, commit c31484cd) except the ci-act timeout, which is harness/hardware-side, not a product defect; rows are left for the foremen",
+  "source_snapshot_controller": "/home/kara/.hermes/qa/evidence/task-router/qa-20261130T231922Z (outside the repo: controller-side, per-harness warning retained)",
+  "repo_copy": ".coding-hermes/evidence/dogfood-20261130-run49-fire2/battery-final.jsonl"
+}

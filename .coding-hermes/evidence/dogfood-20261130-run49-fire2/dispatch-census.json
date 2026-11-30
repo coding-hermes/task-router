@@ -1,0 +1,53 @@
+{
+  "tick": "task-router-dogfood-2026-11-30-22-01-19",
+  "fire_ordinal": 2,
+  "recorded_at": "2026-11-30T23:20Z (approx, host-local -05)",
+  "dispatch_census": {
+    "source": "/home/kara/.hermes/logs/agent.log (agent.turn_context lines; agent.log.1 ends 2026-11-30T16:02 local so both dispatches are in the live file)",
+    "distinct_inbound_timestamps": 2,
+    "dispatches": [
+      {"n": 1, "timestamp": "2026-11-30 17:01:23", "session_id": "13f1a1e4-0e0e-44db-8af8-a38afc1c443c", "model": "cline-pass/kimi-k3", "provider": "custom"},
+      {"n": 2, "timestamp": "2026-11-30 17:46:58", "session_id": "13f1a1e4-0e0e-44db-8af8-a38afc1c443c", "model": "kimi-k3", "provider": "custom", "note": "this fire"}
+    ],
+    "foreign_concurrent_session": false,
+    "attribution": "two deliveries of one tick label into the SAME gateway session -> duplicate dispatch, not a product finding; owning surface is the scheduler/gateway, never filed to this product board"
+  },
+  "prior_fire_closeout": {
+    "log_entry": "## Dogfood run 49 (2026-11-30) — clean-HEAD routing plus API/MCP/UI and fresh install",
+    "log_marker_count_in_HEAD_blob": 1,
+    "board_row": "TR-1000976681059311",
+    "board_row_count_in_HEAD_blob": 1,
+    "paired_event_count_in_HEAD_blob": 1,
+    "local_commits": ["3228751e", "e2dce43f", "c31484cd", "7d9b37e2", "abe9cc06"],
+    "pushes": "none; pre-push CI gate refused on the pre-existing red origin/main (INT-CI-34 family), no ALLOW_RED_PUSH override used"
+  },
+  "product_delta": {
+    "tested_commit": "87eb41a145ece80801980ec339c24748f4746326",
+    "head_at_census": "abe9cc06",
+    "remote": "origin/main at 8da9c5e3, ancestor of HEAD (merge-base --is-ancestor rc 0); rev-list --left-right --count HEAD...origin/main = 11 0 (11 local commits unpushed, 0 behind)",
+    "range": "87eb41a1..HEAD",
+    "changed_paths": [
+      ".coding-hermes/board/events.jsonl",
+      ".coding-hermes/board/tasks.jsonl",
+      ".coding-hermes/dogfood-log.md",
+      ".coding-hermes/evidence/dogfood-20261130-run49/*",
+      "docs/dogfood/2026-11-30-run49-diagnostics.md",
+      "docs/dogfood/2026-11-30-run49-integration.md",
+      "skills/task-router-usage/SKILL.md"
+    ],
+    "record_only_allowlist": [".coding-hermes/", "docs/dogfood/", "skills/task-router-usage/"],
+    "product_paths_changed": [],
+    "conclusion": "empty product delta since the tested commit; the run-49 use result is reusable and is NOT re-driven"
+  },
+  "working_tree": {
+    "dirty_paths": [
+      "data/lifecycle.jsonl",
+      "data/state/seed_cache/manifest.json",
+      "data/tables/model_perf.jsonl",
+      "data/tables/model_tier.jsonl",
+      "data/tables/models.jsonl",
+      "data/tables/providers.jsonl"
+    ],
+    "classification": "owner-directed 2026-11-30 xkiro retirement drop, uncommitted; already owned by pending row TR-1000976681059311 (filed by fire 1), not re-filed"
+  }
+}

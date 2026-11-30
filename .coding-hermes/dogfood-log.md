@@ -1300,3 +1300,49 @@ Tick `task-router-dogfood-2026-11-30-22-01-19`, tested commit `87eb41a145ece8080
 The read-only server on port 19092 came up to `/health` in **1.383 s** and returned 36 OpenAPI paths and 36 MCP tools; all probeable read routes returned 200, MCP's missing-argument call answered `isError=true`, and the UI panels disclosed `rows_scanned`/`scan_truncated`/`truncated`/`total_matched`. Measured `/resolve`: 0.372 s cold and 0.367 s warm; CLI spawn first launch **3.003 s**, then 0.243–0.296 s warm on six repeats (loadavg 14.81). No new PERF row; PERF-2 still owns the known outcome-store tax. Install leg launched on `bunker-mvp` as agent `e4ba4967` (fresh-install OK, lint N/A, then tests FAIL on the existing QA-TASKROUTER-14 IPv4-mapped-loopback premise — 1 failed / 942 passed / 10 skipped / 694.58s — sent back as a task_evidence event, not a duplicate; later cells were still running at close). Evidence `/tmp/bunker-qa-evidence-20261130T221241Z-2384652.jsonl`; no visibility, permission or credential change. Left: this log entry, `docs/dogfood/2026-11-30-run49-{integration,diagnostics}.md`, `.coding-hermes/evidence/dogfood-20261130-run49/`, a run-49 section in `skills/task-router-usage/SKILL.md`, and board row `TR-1000976681059311`.
 
 Landing state at close: local board-only commit `3228751ee6159340aea25d9be6e94206876f3ea9` plus docs/code-free `e2dce43f66a0f02303cc78f30f191412cce4920b`; the pre-push CI gate refused `git push origin main` because the newest completed origin/main run is red (INT-CI-34 family) and the record commit does not fix that red, so no red-push override was used.
+## 2026-11-30 run 49 delivery 2 — records-only duplicate fire, battery harvested to terminal
+
+Tick `task-router-dogfood-2026-11-30-22-01-19`, second dispatch. Census: two
+distinct inbound `agent.turn_context` timestamps in the live agent.log
+(17:01:23 fire 1, 17:46:58 this fire, both local -05, same gateway session
+`13f1a1e4-0e0e-44db-8af8-a38afc1c443c`), no foreign concurrent session, so
+this is a scheduler duplicate dispatch, not a product finding; it is NOT
+filed to the product board (same ruling as the 2026-11-24 deliveries).
+
+**Product delta since the tested commit: zero.** `git diff --name-only
+87eb41a1..HEAD` touches only `.coding-hermes/`, `docs/dogfood/` and
+`skills/task-router-usage/` paths — the run-49 use result is reusable, so the
+loop is NOT re-driven and no new board row is minted. Re-derived at close:
+pending `TR-1000976681059311` pins hold (committed `providers.jsonl` xkiro
+`archive=false`/`valid_to=null`, 49 unretired xkiro model rows at HEAD,
+evidence artifact `xkiro-head-probe.json` tracked); pending
+`TR-1000976681059309` premise live (registry provider `deepseek-duckbrain-sync`
+present, bootstrap quota sample still authored outside the registry set). The
+working tree still carries only the owner's uncommitted 2026-11-30 xkiro
+retirement drop (six `data/` files) — owned by TR-1000976681059311, untouched
+by this fire.
+
+**Install leg: harvested fire 1's battery to terminal state, not relaunched.**
+Agent `e4ba4967` @ bunker-mvp completed at 23:22Z (29 evidence rows, snapshot
+`/home/kara/.hermes/qa/evidence/task-router/qa-20261130T231922Z`, sha-256
+`02692d576429606837b44a461b72cdfb7f6277fe95a128101fe2496dbd31da38`). Terminal
+census: `fresh-install` OK; `tests`/`ci-pass` FAIL rc 1 on
+`test_peer_is_loopback_fails_closed` (QA-TASKROUTER-14 recurrence, fire 1's
+annotation already on the row); `chaos-disconnect` UNVERIFIED with the exact
+premises of QA-TASKROUTER-10 (comma suite-count regex rejects
+`1 failed, 458 passed`) and QA-TASKROUTER-16-R2; `chaos-resource` FAIL on
+`test_retag_and_resolve` under the 3G ulimit cap (QA-TASKROUTER-11
+recurrence); `chaos-errorpath` OK; `docker-deploy`/`chaos-shutdown` SKIPPED
+by the live-host safety gate. One genuinely unowned clause: `ci-act`
+UNVERIFIED (act leg `timeout 2400` rc 124 at ~77% of the [ci/test] leg) —
+harness/hardware-side, left for the next install-bearing fire. No teardown
+row emitted; the agent is left RUNNING (11.1 GB, TTL 4h from 22:13Z, reaps
+~02:13Z unless re-collected). Zero new board rows.
+
+Memory key for this delivery:
+`/dogfood/ticks/task-router/task-router-dogfood-2026-11-30-22-01-19-fire2`
+(record id `93a2020a-ce43-470d-99f7-8fc8040f6e2e`, verified present on disk;
+prior fire's key id `0a45a700-4d23-411c-9ecd-ae552a656afe` also verified).
+Evidence: `.coding-hermes/evidence/dogfood-20261130-run49-fire2/`
+(dispatch-census.json, ac-pin-decay.json, battery-summary.json,
+battery-final.jsonl byte copy).
