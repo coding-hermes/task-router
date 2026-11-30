@@ -1,0 +1,64 @@
+{
+  "tick": "task-router-dogfood-2026-11-30-22-01-19",
+  "fire_ordinal": 3,
+  "purpose": "AC-pin decay check re-derived (not inherited) at HEAD 8a56b1c1 over every pending row the earlier fires of this tick filed or re-proved",
+  "rows": [
+    {
+      "row": "TR-1000976681059311",
+      "status_on_disk": "pending",
+      "pins": [
+        {
+          "pin": "committed providers.jsonl xkiro archive=false, valid_to=null",
+          "command": "git show HEAD:data/tables/providers.jsonl parsed per line",
+          "result": "exactly one xkiro provider row; archive=false, valid_to=null",
+          "holds": true
+        },
+        {
+          "pin": "unretired xkiro model rows at HEAD",
+          "command": "models.jsonl rows where provider==xkiro, archive==False and disabled!=True",
+          "result": "49 — re-derived independently and matches fire 2's 49 (fire 3's first pass used a looser predicate without the disabled filter and read 54; corrected here, disclosing the correction)",
+          "holds": true
+        },
+        {
+          "pin": "premise: the xkiro retirement edits that make a fresh tip seed de-head xkiro remain UNCOMMITTED",
+          "result": "the same six data/ files are the working tree's only dirt; nothing added",
+          "holds": true
+        }
+      ],
+      "verdict": "pins intact; a correct fix will grade, not fail"
+    },
+    {
+      "row": "TR-1000976681059309",
+      "status_on_disk": "pending",
+      "pins": [
+        {
+          "pin": "the routing registry set still carries a deepseek-duckbrain-sync provider lane",
+          "command": "git show HEAD:data/tables/models.jsonl | select provider==deepseek-duckbrain-sync",
+          "result": "deepseek-flash (1 row), same as fire 2's finding; local ignored registry.json carries the name 4x; tracked providers.jsonl/lifecycle.jsonl carry 0",
+          "holds": true
+        },
+        {
+          "pin": "spawn/seed script references unchanged",
+          "command": "grep deepseek-duckbrain-sync scripts/router_spawn.py scripts/router_seed.py (re-run this fire at the working tree; surface unchanged since 87eb41a1 by the empty product-delta check)",
+          "result": "router_spawn.py:4143 and :4388, router_seed.py:1193 (references present, unchanged)",
+          "holds": true
+        }
+      ],
+      "verdict": "premise still live on the unchanged tree; no decay"
+    },
+    {
+      "row": "TR-1000976681059310",
+      "status_on_disk": "pending",
+      "pin_decay": [
+        {
+          "pin": "nine stale mistral xkiro ids absent from the live /v1/models catalog and unretired in the registry",
+          "command": "git show HEAD:data/tables/models.jsonl | select model in the row AC's nine ids",
+          "result": "ALL NINE archived: archive=true, valid_to=2026-11-16, disabled=none (codestral-2508, devstral-medium, ministral-14b, ministral-3b, ministral-8b, mistral-large-2512, mistral-large-4-0, mistral-medium-3.5, mistral-small-2603); zero unretired (archive:false, disabled!=true) mistral xkiro rows remain at HEAD",
+          "holds": false
+        }
+      ],
+      "verdict": "PREMISE SATISFIED IN-TREE: the archival the row asks for has already landed (commit bd679ddb 2026-11-25 'data(registry): daily cross-check — dead-lane archival'). The freshness-test arm the AC names can no longer fail on these nine ids. Stale-task record for the owning foreman; NOT a new board row (records-only fire, unchanged product surface) and the row itself not rewritten"
+    }
+  ],
+  "scope": "records only; no rows filed by fire 3"
+}

@@ -1346,3 +1346,54 @@ prior fire's key id `0a45a700-4d23-411c-9ecd-ae552a656afe` also verified).
 Evidence: `.coding-hermes/evidence/dogfood-20261130-run49-fire2/`
 (dispatch-census.json, ac-pin-decay.json, battery-summary.json,
 battery-final.jsonl byte copy).
+## 2026-11-30 run 49 delivery 3 — records-only duplicate fire, one stale row found
+
+Tick `task-router-dogfood-2026-11-30-22-01-19` (third delivery; turn_context
+2026-11-30 18:27:27 local, same gateway session as fires 1-2 — duplicate
+scheduler dispatch, owning surface is the gateway, not this board). Tested
+commit still `87eb41a145ece80801980ec339c24748f4746326`, HEAD
+`8a56b1c1ddab1ffcf0f0a6bb85b811f8d06669f0`.
+
+**Product delta since the tested commit: still zero.** `git diff --name-only
+87eb41a1..HEAD` touches only `.coding-hermes/`, `docs/dogfood/` and
+`skills/task-router-usage/` paths, so the run-49 use leg is NOT re-driven and no
+new PERF rows are minted (PERF-1 and PERF-2 already own the ledger-reparse
+floors and the surface is unchanged). The install leg stays covered by fire 1's
+harvested battery (fresh-install OK; `ci-act` UNVERIFIED remains
+harness/hardware-side and is not re-run — this is not an install-bearing fire).
+The working tree still carries only the owner's uncommitted 2026-11-30 xkiro
+retirement drop (the same six `data/` files, owned by TR-1000976681059311).
+
+**AC-pin decay re-derived at HEAD (not inherited).** `TR-1000976681059311` pins
+hold: committed `providers.jsonl` xkiro `archive=false`/`valid_to=null`, and 49
+unretired,not-disabled xkiro model rows — this fire's first pass used a looser
+predicate without the `disabled` filter and read 54; corrected and disclosed in
+the receipt. `TR-1000976681059309` pins hold: `models.jsonl` provider
+`deepseek-duckbrain-sync` serves `deepseek-flash`, the local ignored
+`registry.json` carries the name, and the script references re-grepped live at
+`router_spawn.py:4143/:4388`, `router_seed.py:1193`.
+
+**Decay found: `TR-1000976681059310` is already satisfied in-tree.** All nine
+stale mistral xkiro ids its AC names (codestral-2508, devstral-medium,
+ministral-14b, ministral-3b, ministral-8b, mistral-large-2512, mistral-large-4-0,
+mistral-medium-3.5, mistral-small-2603) are `archive=true`,
+`valid_to=2026-11-16` at HEAD — landed in bd679ddb (2026-11-25 dead-lane
+archival), so the freshness-test arm can no longer fail on them. Stale-task
+record left in the fire-3 receipt for the owning foreman; the row itself untouched
+and no sibling minted (records-only fire, unchanged product surface).
+
+**Push: refused by the pre-push CI gate, left that way on purpose.** origin/main
+`8da9c5e3` is 12 commits behind local HEAD and reachable, but the gate refuses on
+the pre-existing red CI run `46260811412` at the origin tip (INT-CI-34 family).
+No `ALLOW_RED_PUSH` override: this push carries dogfood/pm/board records, not the
+red-fix, and landing records over a red main is exactly what the gate exists to
+prevent. The run-49 records strand stays LOCAL until the CI gate opens; prior
+fires hit the same wall (their entry disclosed the same refusal shape).
+
+**Zero new board rows.** Memory key for this delivery:
+`/dogfood/ticks/task-router/task-router-dogfood-2026-11-30-22-01-19-fire3`
+(record id `7c1e1ed9-111e-47f1-b683-c3968ba02e43`, recall exact-key count 1 and
+on-disk grep count 1 both verified; fires 1-2 keys also verified present).
+Evidence: `.coding-hermes/evidence/dogfood-20261130-run49-fire3/`
+(dispatch-census.json, ac-pin-decay.json).
+

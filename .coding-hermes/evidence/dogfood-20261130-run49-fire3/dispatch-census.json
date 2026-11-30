@@ -1,0 +1,54 @@
+{
+  "tick": "task-router-dogfood-2026-11-30-22-01-19",
+  "fire_ordinal": 3,
+  "recorded_at": "2026-11-30T23:39Z (host-local -05: 18:39)",
+  "dispatch_census": {
+    "source": "/home/kara/.hermes/logs/agent.log (agent.turn_context lines; all three deliveries of this tick label appear in the live file)",
+    "distinct_inbound_timestamps": 3,
+    "dispatches": [
+      {"n": 1, "timestamp": "2026-11-30 17:01:23", "session_id": "13f1a1e4-0e0e-44db-8af8-a38afc1c443c", "note": "fire 1"},
+      {"n": 2, "timestamp": "2026-11-30 17:46:58", "session_id": "13f1a1e4-0e0e-44db-8af8-a38afc1c443c", "note": "fire 2"},
+      {"n": 3, "timestamp": "2026-11-30 18:27:27", "session_id": "13f1a1e4-0e0e-44db-8af8-a38afc1c443c", "note": "this fire"}
+    ],
+    "foreign_concurrent_session": false,
+    "attribution": "three deliveries of one tick label into the SAME gateway session -> duplicate dispatch, not a product finding; owning surface is the scheduler/gateway, never filed to this product board"
+  },
+  "verified_prior_closeout": {
+    "log_markers_in_HEAD_blob": "one '## Dogfood run 49 (2026-11-30)' entry + fire 2's delivery-2 entry, both readable in the working tree file at commit 8a56b1c1",
+    "board_row_count_TR-1000976681059311_in_tasks_jsonl": 1,
+    "memory_keys_verified_on_disk": {
+      "fire1_fire2": "/home/kara/duckbrain/namespaces/task-router/event/2026-11/current.jsonl carries the tick label twice (fire 1 + fire 2 key lines) and the -fire2 key exactly once",
+      "fire3": "write receipt id 7c1e1ed9-111e-47f1-b683-c3968ba02e43, recall exact-key count 1, on-disk grep count 1"
+    }
+  },
+  "product_delta": {
+    "tested_commit": "87eb41a145ece80801980ec339c24748f4746326",
+    "head_at_census": "8a56b1c1ddab1ffcf0f0a6bb85b811f8d06669f0",
+    "remote": "origin/main at 8da9c5e34f9a760bc5acca07004b8a74bb44d5f3, ancestor of HEAD; rev-list --left-right --count HEAD...origin/main = 12 0 (12 local commits unpushed, 0 behind); push gate-refused — see push_attempt",
+    "range": "87eb41a1..HEAD",
+    "product_paths_changed": [],
+    "record_only_allowlist": [".coding-hermes/", "docs/dogfood/", "skills/task-router-usage/"],
+    "conclusion": "empty product delta since the tested commit; the run-49 use result is reusable and is NOT re-driven; no new PERF rows (PERF-1 and PERF-2 already own the ledger-reparse floors and the surface is unchanged)"
+  },
+  "working_tree": {
+    "dirty_paths": [
+      "data/lifecycle.jsonl",
+      "data/state/seed_cache/manifest.json",
+      "data/tables/model_perf.jsonl",
+      "data/tables/model_tier.jsonl",
+      "data/tables/models.jsonl",
+      "data/tables/providers.jsonl"
+    ],
+    "classification": "same owner-directed 2026-11-30 xkiro retirement drop as fires 1-2 (byte-identical set); already owned by pending row TR-1000976681059311, untouched by this fire"
+  },
+  "install_leg": {
+    "disposition": "covered: fire 1 launched the battery, fire 2 harvested to terminal with 29 evidence rows (snapshot qa-20261130T231922Z, sha-256 02692d57...); product surface byte-identical since, so a re-launch would mint a duplicate number; ci-act UNVERIFIED remains harness/hardware-side and is NOT re-run here (this is not an install-bearing fire)",
+    "battery_agent_e4ba4967": "completed at 23:22Z per fire 2's ledger; no second agent launched"
+  },
+  "push_attempt": {
+    "command": "git push origin main (normal ff push, origin/main ancestor of HEAD)",
+    "refusal": "pre-push gate: 'CI GATE: RED — coding-hermes/task-router@8da9c5e34 (branch tip) newest completed run concluded failure. run 46260811412' (INT-CI-34 family, owned and being worked); board_commit_boundary_gate OK; INV4 PASS",
+    "override_used": "none — ALLOW_RED_PUSH=1 not legitimate: this push carries dogfood/pm/board records, not the red-fix",
+    "consequence": "the 12-commit record strand stays LOCAL; disclosed in report and log entry"
+  }
+}
