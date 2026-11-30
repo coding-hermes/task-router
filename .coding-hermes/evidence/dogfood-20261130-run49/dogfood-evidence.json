@@ -1,0 +1,81 @@
+{
+  "tick": "task-router-dogfood-2026-11-30-22-01-19",
+  "tested_commit": "87eb41a145ece80801980ec339c24748f4746326",
+  "source": "clean git archive HEAD tree at /home/kara/.hermes/cache/scratch/task-router-dogfood-20261130-run",
+  "seed": {
+    "rc": 0,
+    "seconds": 37.63,
+    "peak_rss_kb": 221876,
+    "registry_written_kb": 10570.0,
+    "satisfiability": "all 918 rating(s) OK",
+    "visible_gap": "GAP: lane provider 'deepseek-duckbrain-sync' not in providers.jsonl and no provider_mappings rule resolves it",
+    "seed_cache_miss": "entry rejected — derived by different code (fingerprint 8505e3b90c90 != 1be07df86794)",
+    "table_counts": {"providers": 30, "models": 2273, "benchmarks": 8729, "projects": 1055}
+  },
+  "validate": {
+    "before_seed": {
+      "rc": 1,
+      "valid": false,
+      "issue": "stale registry (warning-level): models.jsonl is 13710s newer than registry.json"
+    },
+    "after_seed": {
+      "rc": 0,
+      "valid": true,
+      "freshness": "all 34 data tables at or newer; tolerance 1s"
+    }
+  },
+  "spawn": {
+    "rc": 0,
+    "chain_length": 22,
+    "head": {"provider": "xkiro", "model": "openai/gpt-6-luna", "price": 0.003867, "basis": "plan-effective (list 0.116/M)"},
+    "gate": "OPEN",
+    "fallback_used": false,
+    "sufficiency": {"coverage": 0.3182, "lanes": 22, "ranked_on_measurement": 7, "fell_back_to_price": 15, "effective": "price"}
+  },
+  "api": {
+    "port": 19092,
+    "startup_to_health_s": 1.383,
+    "openapi_paths": 36,
+    "resolve_seconds_first": 0.372,
+    "resolve_seconds_warm": 0.367,
+    "metrics_bytes": 131116,
+    "ui_bytes": 48511,
+    "mcp_tool_count": 36,
+    "mcp_negative": {"http_status": 200, "isError": true, "error": "project query parameter is required"},
+    "board_ui_census": {"total_rows": 605, "duplicate_ids": 0},
+    "registry_ui": {"rows_scanned": 2273, "matched": 2273, "returned": 2, "truncated": true}
+  },
+  "second_pass": {
+    "port": 19093,
+    "post_only_404_on_get": ["/api/ui/registry/edit", "/listings/provider", "/listings/model", "/listings/profile"],
+    "flow": {"status": 200, "error": "id=<session_id> is required"},
+    "full": "api-probe2.json in scratch; post-only behavior documented in README Writes section"
+  },
+  "cli_timing": {
+    "loadavg_1m": 14.81,
+    "first_new_process_s": 3.003,
+    "warm_s": [0.296, 0.277, 0.284, 0.271, 0.254, 0.243],
+    "all_rc0": true
+  },
+  "board": {
+    "created_row": "TR-1000976681059311",
+    "validate_before": {"errors": 465, "warnings": 629},
+    "validate_after": {"errors": 465, "warnings": 629},
+    "reproof_event": {"task_id": "TR-1000976681059309", "type": "task_evidence"}
+  },
+  "install_leg": {
+    "launched": true,
+    "agent": "e4ba4967",
+    "server": "bunker-mvp",
+    "evidence_path": "/tmp/bunker-qa-evidence-20261130T221241Z-2384652.jsonl",
+    "evidence_sha256": "21604ae0ea157773b0fc5c30b8d87f68aae3231c659374d9cfdfa0641e554b32",
+    "collected_cells": {
+      "target-binding": "OK",
+      "launch": "OK",
+      "toolchain-bootstrap": ["OK", "OK", "OK", "OK", "OK"],
+      "fresh-install": "OK",
+      "lint": "N/A"
+    },
+    "still_running_at_close": true
+  }
+}

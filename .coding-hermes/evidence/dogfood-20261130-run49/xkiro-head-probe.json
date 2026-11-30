@@ -1,0 +1,38 @@
+{
+  "finding": "fresh-clean-HEAD-seed-still-heads-xkiro-despite-owner-drop",
+  "tick": "task-router-dogfood-2026-11-30-22-01-19",
+  "tested_commit": "87eb41a145ece80801980ec339c24748f4746326",
+  "test_method": "git archive HEAD -> fresh scratch tree, isolated TASK_ROUTER_HOME/state, seeded registry, P1_CODING spawn; the pre-existing dirty data/tables in the live checkout were NOT used.",
+  "commands": [
+    "git archive HEAD | tar -C $ROOT -x",
+    "TASK_ROUTER_HOME=$ROOT/home ROUTER_STATE_DIR=$ROOT/state ROUTING_DATA_DIR=$ROOT/data/tables /home/kara/task-router/.venv/bin/router seed",
+    "TASK_ROUTER_HOME=$ROOT/home ROUTER_STATE_DIR=$ROOT/state ROUTING_REGISTRY=$ROOT/home/registry.json ROUTING_DATA_DIR=$ROOT/data/tables /home/kara/task-router/.venv/bin/router spawn --profile P1_CODING --format json"
+  ],
+  "observed": {
+    "seed_rc": 0,
+    "seed_seconds": 37.63,
+    "peak_rss_kb": 221876,
+    "registry_bytes": 10823296,
+    "spawn_rc": 0,
+    "chain_length": 22,
+    "head": {
+      "provider": "xkiro",
+      "model": "openai/gpt-6-luna",
+      "normalized_price": 0.003867,
+      "plan_tier": 0,
+      "context_limit": 1050000
+    }
+  },
+  "committed_HEAD_tables": {
+    "providers_xkiro": {"archive": false, "valid_to": null, "plan_text": "$200 coding", "lifecycle_source": null},
+    "models_xkiro": {"total": 181, "retirement_active": 49, "disabled_true": 107},
+    "xkiro_luna_row": {"archive": false, "disabled": null, "valid_to": null}
+  },
+  "uncommitted_working_tree": {
+    "providers_xkiro": {"archive": true, "valid_to": "2026-11-30", "plan_text": "DROPPED 2026-11-30 (Bane ruling: xkiro has been dropped)"},
+    "models_xkiro": {"total": 188, "retirement_active": 29, "disabled_true": 134},
+    "dirty_files": ["data/lifecycle.jsonl", "data/state/seed_cache/manifest.json", "data/tables/model_perf.jsonl", "data/tables/model_tier.jsonl", "data/tables/models.jsonl", "data/tables/providers.jsonl"]
+  },
+  "owner_ruling_in_tree": "providers.jsonl xkiro row lifecycle_source: 'owner ruling 2026-11-30 (Bane): xkiro has been dropped — no longer an active provider; all 27 live model lanes retired same day ... routing must not serve xkiro lanes' (uncommitted).",
+  "existing_related_row_note": "TR-405 is the earlier owner-sequenced morph migration, deliberately not-now while the xkiro burn-down ran; the 2026-11-30 drop makes its premise moot. Distinct from the complete XK-404 catalog-freshness rows."
+}
