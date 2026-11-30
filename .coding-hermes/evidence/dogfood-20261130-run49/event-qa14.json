@@ -1,0 +1,10 @@
+{
+  "kind": "reproof",
+  "row": "QA-TASKROUTER-14",
+  "run": "task-router-dogfood-2026-11-30-22-01-19",
+  "agent": {"id": "e4ba4967", "server": "bunker-mvp"},
+  "tested_python": "3.12 (fresh bunker venv)",
+  "observed": "Fresh bunker battery tests cell: pytest -x -q -> 1 failed, 942 passed, 10 skipped, 8 warnings in 694.58s; failing node tests/test_metrics_endpoint.py::test_peer_is_loopback_fails_closed at ::ffff:127.0.0.1 (is_loopback False on this CPython). Fresh-install OK before that cell.",
+  "evidence": ["/tmp/bunker-qa-evidence-20261130T221241Z-2384652.jsonl"],
+  "verdict": "premise still reproduces on the fresh-install path; no new row filed (event is the re-proof against this pending row)."
+}

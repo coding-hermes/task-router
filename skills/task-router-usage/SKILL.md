@@ -460,5 +460,8 @@ cores, loadavg 14.81).
 `/api/ui/registry/edit` and `/listings/{provider,model,profile}` 404 on plain GET;
 they are the documented POST/edit-key writes. `/api/ui/flow` requires
 `id=<session_id>` and answers the refusal rather than inventing one. `/resolve`
-still answers at ~0.37 s warm with the same chain the CLI prints.
+still answers at ~0.37 s warm with the same chain the CLI prints. The fresh-install
+battery's tests cell keeps failing on the pre-existing `QA-TASKROUTER-14`
+IPv4-mapped-loopback premise (`::ffff:127.0.0.1` on CPython 3.12), so a battery red
+there is not a new product red.
 

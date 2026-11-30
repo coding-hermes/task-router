@@ -66,8 +66,12 @@ Served `/resolve` measured 0.372 s first / 0.367 s warm in the API probe. No new
 - After `boardctl create TR-1000976681059311`: **same counts 465 / 629**; the row landed with its paired `task_created` event and the nested evidence binding (`detail.evidence[]`).
 - The `TR-1000976681059309` re-proof was appended as an event (`task_evidence`) with `--no-tick-write` and no duplicate row.
 
+## Landing / push state
+
+Two local commits exist on `main`: board-only `3228751ee6159340aea25d9be6e94206876f3ea9` and docs/skills/log `e2dce43f66a0f02303cc78f30f191412cce4920b`. `git push origin main` was refused by the pre-push CI gate because the latest completed run on `origin/main` (`46260811412`, red, INT-CI-34 family) is red and the commit does not fix that red, so the push was deliberately not bypassed. The commits are local (8 ahead / 0 behind fetched `origin/main`).
+
 ## Install leg (fresh machine)
 
 - `bunker-qa.sh launch /home/kara/task-router --keep` ran and spawned agent `e4ba4967` on `bunker-mvp`.
-- Evidence path `/tmp/bunker-qa-evidence-20261130T221241Z-2384652.jsonl`; SHA256 `21604ae0ea157773b0fc5c30b8d87f68aae3231c659374d9cfdfa0641e554b32`.
-- Two collect passes during the run show target binding OK, launch OK, four toolchain-bootstrap OK, fresh-install OK, lint N/A; tests/UI/chaos/teardown were still running at close. Agent left intact for the next collection (this is not a SKIPPED-install-bunker run).
+- Evidence path `/tmp/bunker-qa-evidence-20261130T221241Z-2384652.jsonl`; digest at launch SHA256 `21604ae0ea157773b0fc5c30b8d87f68aae3231c659374d9cfdfa0641e554b32` (15 rows at close).
+- Fresh-install itself is OK; the tests cell then failed on the existing `QA-TASKROUTER-14` premise (`tests/test_metrics_endpoint.py::test_peer_is_loopback_fails_closed`, `::ffff:127.0.0.1` on CPython 3.12: 1 failed / 942 passed / 10 skipped / 694.58 s), recorded as a task_evidence re-proof and not a new row. The docker/compose toolchain bootstrap was still completing at run close; agent left intact for a later collection (this is not a SKIPPED-install-bunker run).

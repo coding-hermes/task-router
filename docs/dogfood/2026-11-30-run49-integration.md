@@ -33,9 +33,15 @@ PROMISING-BUT-ROUGH. The documented CLI and read-only API/MCP/UI paths work and 
 - **`TR-1000976681059309` re-proof (no new row)** — a clean HEAD seed again printed the visible gap with `deepseek-duckbrain-sync` absent from `providers.jsonl`; event appended to the pending row instead of filing a duplicate.
 - Not duplicated from this run: chain-run exhaustion row, outcome-store latency (PERF-2), estimate unknown-billing row, stale-bootstrap TR-082, and the catalog-freshness XK-404 series. Their exact observed values from the prior runs were not re-proven.
 
+## Landing
+
+- Board row + re-proof event: `3228751ee6159340aea25d9be6e94206876f3ea9` (board-only commit).
+- Docs / skills / log: `e2dce43f66a0f02303cc78f30f191412cce4920b`.
+- `git push origin main` was **refused by the repo's pre-push CI gate**: the newest completed run at `origin/main` tip `8da9c5e34` is red (`46260811412`, the INT-CI-34 family already filed). The push is a docs/board record, not an attempt to fix that red, so it was **not** overridden with `ALLOW_RED_PUSH=1`; the commits stay local on `main` (8 ahead / 0 behind the fetched `origin/main`) for whoever re-drives the red CI. The board row and evidence were verified in the committed blob, not only in the working tree.
+
 ## Fresh-machine install leg
 
-`bunker-qa.sh launch /home/kara/task-router --keep` ran and launched agent **`e4ba4967`** on `bunker-mvp` (TTL 4h). Evidence: `/tmp/bunker-qa-evidence-20261130T221241Z-2384652.jsonl`, SHA-256 `21604ae0ea157773b0fc5c30b8d87f68aae3231c659374d9cfdfa0641e554b32`. This is **not** a SKIPPED-install-bunker tick. Collected twice during the run: target binding OK, launch OK, four toolchain-bootstrap OK, fresh-install OK, lint N/A; tests/UI/chaos/teardown were still running at close. The agent was left intact for collection, not relaunched.
+`bunker-qa.sh launch /home/kara/task-router --keep` ran and launched agent **`e4ba4967`** on `bunker-mvp` (TTL 4h). Evidence: `/tmp/bunker-qa-evidence-20261130T221241Z-2384652.jsonl`, digest at launch SHA-256 `21604ae0ea157773b0fc5c30b8d87f68aae3231c659374d9cfdfa0641e554b32`. This is **not** a SKIPPED-install-bunker tick. Fresh-install itself is OK (`task-router-0.3.0`, duckdb 2.0.1, pyyaml 6.0.4, installed `router`): target-binding OK, launch OK, five toolchain-bootstrap OK, fresh-install OK, lint N/A, then **tests FAIL** at the known `QA-TASKROUTER-14` premise (`::ffff:127.0.0.1` loopback check on CPython 3.12.3; 1 failed / 942 passed / 10 skipped / 694.58 s). That recurred premise was sent to the pending row as a `task_evidence` event, not a duplicate. docker/compose toolchain bootstrap was in progress when the run closed, so later cells remain unverified; the agent was left intact for collection, not relaunched.
 
 ## Left behind
 

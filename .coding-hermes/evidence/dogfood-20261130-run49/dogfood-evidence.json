@@ -74,8 +74,17 @@
       "launch": "OK",
       "toolchain-bootstrap": ["OK", "OK", "OK", "OK", "OK"],
       "fresh-install": "OK",
-      "lint": "N/A"
+      "lint": "N/A",
+      "tests": "FAIL (known QA-TASKROUTER-14 premise; 1 failed / 942 passed / 10 skipped / 694.58s)"
     },
-    "still_running_at_close": true
+    "reproof_event": {"task_id": "QA-TASKROUTER-14", "type": "task_evidence"},
+    "still_running_at_close": true,
+    "still_running_at_close_note": "docker/compose toolchain and later cells still running; agent left intact for a later collection"
+  },
+  "landing": {
+    "board_commit": "3228751ee6159340aea25d9be6e94206876f3ea9",
+    "docs_commit": "e2dce43f66a0f02303cc78f30f191412cce4920b",
+    "push": "refused by pre-push CI gate (origin/main run 46260811412 red = INT-CI-34 family); no ALLOW_RED_PUSH override because the record commit is records-only, not the red fix",
+    "ahead_of_fetched_origin_main": 8
   }
 }
