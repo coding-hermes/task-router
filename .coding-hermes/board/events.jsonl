@@ -1201,3 +1201,4 @@
 {"event_type": "task_updated", "actor": "foreman", "timestamp": "2026-11-27T10:18:42Z", "id": 1000011025624647, "task_id": "TR-406", "tick_number": null, "detail": "{\"status\":\"pending\"}"}
 {"event_type": "task_created", "actor": "foreman", "timestamp": "2026-11-27T21:27:35Z", "id": 1000310731439450, "task_id": "TR-1000976681059-1", "tick_number": null, "detail": "{\"id\":\"TR-1000976681059-1\",\"status\":\"pending\"}"}
 {"event_type": "task_updated", "actor": "owner-rulings-apply", "timestamp": "2026-11-29T23:25:16Z", "id": 1794115000000000148, "task_id": "RELEASE-2026-11-07-001", "tick_number": null, "detail": "rulings-apply:RELEASE-2026-11-07-001 OWNER RULING 2026-11-29 annotation appended; status pending->pending"}
+{"event_type": "task_created", "actor": "foreman", "timestamp": "2026-11-30T01:10:57Z", "id": 1794115000000000149, "task_id": "INT-CI-34", "tick_number": null, "detail": "{\"id\":\"INT-CI-34\",\"status\":\"pending\"}"}
