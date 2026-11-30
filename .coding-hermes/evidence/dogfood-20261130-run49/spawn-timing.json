@@ -1,0 +1,49 @@
+{
+  "repository": "/home/kara/.hermes/cache/scratch/task-router-dogfood-20261130-run",
+  "runner": "/home/kara/task-router/.venv/bin/router",
+  "loadavg_1m": 14.81,
+  "runs": [
+    {
+      "label": "first_launch_after_seed",
+      "seconds": 3.003,
+      "rc": 0,
+      "head_provider": "xkiro"
+    },
+    {
+      "label": "warm_repeat",
+      "seconds": 0.296,
+      "rc": 0,
+      "head_provider": "xkiro"
+    },
+    {
+      "label": "warm_repeat",
+      "seconds": 0.277,
+      "rc": 0,
+      "head_provider": "xkiro"
+    },
+    {
+      "label": "warm_repeat",
+      "seconds": 0.284,
+      "rc": 0,
+      "head_provider": "xkiro"
+    },
+    {
+      "label": "warm_repeat",
+      "seconds": 0.271,
+      "rc": 0,
+      "head_provider": "xkiro"
+    },
+    {
+      "label": "warm_repeat",
+      "seconds": 0.254,
+      "rc": 0,
+      "head_provider": "xkiro"
+    },
+    {
+      "label": "warm_repeat",
+      "seconds": 0.243,
+      "rc": 0,
+      "head_provider": "xkiro"
+    }
+  ]
+}

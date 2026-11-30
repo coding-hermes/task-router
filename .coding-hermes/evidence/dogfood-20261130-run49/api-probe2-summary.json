@@ -1,0 +1,17 @@
+{
+  "note": "committed status digest of the second documented-route pass; full raw JSON (2.2MB, includes provider rollups) stayed in scratch and can be regenerated with api_probe2.py",
+  "port": 19093,
+  "endpoint_statuses": {
+    "/api/ui/flow?profile=P1_CODING": 200,
+    "/api/ui/registry/edit": 404,
+    "/v1/capabilities": 200,
+    "/api/provider-rollups": 200,
+    "/model_status": 200,
+    "/listings/provider": 404,
+    "/listings/profile": 404,
+    "/listings/model": 404,
+    "/proxy/stats": 200
+  },
+  "post_only_404_on_get": ["/api/ui/registry/edit", "/listings/provider", "/listings/model", "/listings/profile"],
+  "flow_response": {"error": "id=<session_id> is required", "ledger_rows": [], "found": false}
+}
