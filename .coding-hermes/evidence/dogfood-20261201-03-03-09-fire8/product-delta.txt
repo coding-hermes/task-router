@@ -1,0 +1,29 @@
+Product allowlist delta for tick task-router-dogfood-2026-12-01-03-03-09 fire 8.
+Measured tree: HEAD == origin/main == 269a2eb4f3334c619dc7a10f42be479fce6ce97f
+(git rev-list --left-right --count HEAD...origin/main -> 0 0);
+
+Commands and results (run at tip 269a2eb4):
+1. git diff --stat 716087372d3d253b8bdc66b37d4152a7e52f472b..HEAD \
+     -- ':!.coding-hermes' ':!docs/dogfood' ':!skills'
+   -> (no output: every path outside the three record trees is unchanged)
+2. git diff --name-only 716087372d3d253b8bdc66b37d4152a7e52f472b..HEAD \
+     -- task_router scripts tests pyproject.toml Makefile data
+   -> (no output)
+3. data/tables/providers.jsonl, committed blob:
+     xkiro plan "$200 coding" archive false valid_to null  (TR-…311 anchor)
+     xkiro-2 archive true valid_to 2026-11-16              (TR-…315 anchor)
+4. data/tables/models.jsonl, committed blob: the four xkiro-2 premium
+   children openai/gpt-6.2-astra, openai/gpt-6.2-sol,
+   z-ai/glm-5.3-flashx, z-ai/glm-5.3-flashx-legal all remain
+   archive false / valid_to null / disabled null.
+=> Install leg stays covered by the run-50 battery graded at 71608737
+   (fresh-install OK; tests 1 failed [QA-TASKROUTER-14 owner], 958 passed,
+   10 skipped); no battery relaunched and no SKIPPED-install-bunker row due.
+=> No fresh product surface was invented for a records-only delivery.
+Board blobs unchanged at tip and equal local/remote:
+  tasks.jsonl  4998cf4172d6dd3f6a9366cad092861e47f5814d (== origin/main:…)
+  events.jsonl d24185907b372f89ad5c19f8d0e1dddf6a8d42ca (== origin/main:…)
+boardctl validate on the tip board: pre-existing
+  `RESULT: FAIL (465 error(s), 630 warning(s))` (descending historical event
+  ordinals; boardctl exits 1); no error names this fire and it added none —
+  baseline unchanged. Full log: scratch board-validate.txt (not committed).

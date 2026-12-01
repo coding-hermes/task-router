@@ -1,0 +1,27 @@
+Dispatch census for tick label task-router-dogfood-2026-12-01-03-03-09
+Source (this fire): re-fire-census.py --repo /home/kara/task-router
+--tick task-router-dogfood-2026-12-01-03-03-09 =>
+  turn_context history=0 stamps: 2026-11-30 22:03:22,758 / 22:54:55,344 /
+  23:08:31,950; 2026-12-01 00:31:48,022 / 01:17:02,651 / 03:00:35,037 /
+  03:34:49,091 / 04:07:06,560 / 04:36:31,083 / 04:55:02,375;
+  unique timestamps = 10; inbound family reported 0 (the turn_context
+  family is the census, mirrored families do not sum).
+Board snapshot in that census run: tasks rows 618, events rows 1225,
+0 duplicate task ids, 1 pre-existing id-less duplicate class (event ids).
+Prior fire 7's census had 9 stamps; the only stamp new since then is
+04:55:02 = THIS fire, so this is the label's 10th delivery, log ordinal
+fire 8. Delivery->entry map: stamps 1-9 covered by the label's committed
+entries (delivery1 run-50 product arm; fire2 956edaba; re-fire4 7618af97;
+fire5 a2ffea43; fire6 cc945387; fire7 269a2eb4 [launch tree 779e784a]);
+stamp 10 is this entry. No undocumented dispatch. All stamps are the one
+gateway session 9b09a2e3-… => no foreign concurrent owner for this label.
+Scheduler tick row (GET /api/v1/ticks): id task-router-dogfood-…-03-03-09,
+project_name task-router-dogfood, status `failed`, error `gateway HTTP 502
+and exec fallback disabled: gateway POST: HTTP 502: timed out`, spawned
+2026-11-30T22:03:09-05:00, completed 2026-12-01T01:03:23-05:00, tokens 0,
+nudges 0, workers 0. Lane not parked (page-clamped projects read: page1
+limit 500/total 732, page2 offset 500 -> 232 rows; task-router-dogfood
+enabled true, no disabled_at/disabled_by, cooldown 259200).
+Load at measurement: ~16.21 17.03 19.91 (16 cpus) — not a perf window.
+Older sibling label task-router-dogfood-2026-12-01-06-54-43 wrapped its
+session (last commit f74428e4 04:40:06 -05) before this close.

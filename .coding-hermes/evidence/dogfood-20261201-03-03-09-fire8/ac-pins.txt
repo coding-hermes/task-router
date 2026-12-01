@@ -1,0 +1,43 @@
+AC pins re-derived live at tip 269a2eb4 (never inherited). Time ~2026-12-01
+05:0x-05:1x -0500. Rows filed by earlier fires of THIS tick label; all six
+owners still `pending`, none claimed (worktree/branch null):
+
+PERF-5:
+  scripts/router_server.py:6128: `timeout_s=10,` -> anchor unchanged
+  scripts/router_classify.py:312: `'timeout': _env_float('ROUTER_CLASSIFIER_TIMEOUT_S', 60.0)}`
+  scripts/router_classify.py:319: `'timeout': _env_float('ROUTER_CLASSIFIER_FALLBACK_TIMEOUT_S', 60.0)})`
+  (60 s lane defaults; boot self-check still hard-coded 10 s at :6128)
+  README.md: grep -c ROUTER_CLASSIFIER_TIMEOUT_S -> 0; grep -c agent-class -> 0
+  git grep PERF-5 HEAD -- task_router scripts tests -> no hits
+    => no in-source fix; PERF-5 live, not already-satisfied.
+
+TR-1000976681059314:
+  README.md:339 `### Verified recipe (live-tested 2026-09-21...)`; zero
+  `agent-class`. Anchor unchanged.
+
+TR-1000976681059311 (checked against the COMMITTED tree; the five owner data
+  files stay modified + UNSTAGED by owner ruling):
+  committed providers.jsonl xkiro: plan "$200 coding", archive false,
+  valid_to null -> anchor unchanged (owner DROPPED 2026-11-30 ruling only in
+  the unstaged working-tree copy).
+
+TR-1000976681059315:
+  committed providers.jsonl xkiro-2: archive true, valid_to 2026-11-16;
+  committed models.jsonl xkiro-2 children openai/gpt-6.2-astra,
+  openai/gpt-6.2-sol, z-ai/glm-5.3-flashx, z-ai/glm-5.3-flashx-legal all
+  archive false / valid_to null / disabled null -> anchor unchanged.
+
+QA-TASKROUTER-14:
+  tests/test_metrics_endpoint.py:350 `assert _peer_is_loopback("::ffff:127.0.0.1") is True`
+  anchor unchanged (row still pending, unclaimed).
+
+TASKROUTER-DOGFOOD-1:
+  scripts/router_ask.py:586 `cache = cache if cache is not None else RecallCache(ttl_s=ttl_s)`
+  anchor unchanged; cfg['recall_ttl_s'] read at :135-143 and still never
+  applied to the cache; docs/configuration.md:106/117 still document a 900 s
+  recall default.
+
+Owner rows at tip: PERF-5, TR-1000976681059311, TR-1000976681059314,
+TR-1000976681059315, QA-TASKROUTER-14, TASKROUTER-DOGFOOD-1 — all pending.
+DOC-47 / DOC-48 (sibling label's rows) also pending; cited here as board
+state only.
