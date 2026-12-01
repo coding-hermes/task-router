@@ -1,0 +1,68 @@
+Tick task-router-dogfood-2026-12-01-03-03-09 — fire 12 close summary (14th delivery)
+Run this: 2026-12-01 05:57:36 delivery (gateway session 9b09a2e3-...)
+
+Verdict: PROVENANCE-CLEAN (records-only duplicate delivery); zero product rows.
+
+The label's committed walk was completed by earlier deliveries (run 50 delivery 6,
+run 51, and the fire 2-11 provenance closes); this fire is a provenance check. No
+product walk was repeated, no new row was minted, no existing row status changed.
+
+State at close:
+  tip          645844ce == origin/main (parity 0 0)
+  board        tasks 618 / distinct 618 / duplicate ids 0 / pending 181
+               events 1225 rows
+               (fire 11 read 186 pending; 645844ce moved five QA rows
+               pending->blocked, which is exactly the delta)
+  owner files  ELEVEN data paths modified and UNSTAGED (owner/daily-sweep
+               rulings; this fire never staged, reverted or committed them)
+  gitreins     .gitreins/tasks.yaml is in an in-flight UU conflict (mtime 06:40,
+               sibling gitreins judge processes live, no merge/rebase marker).
+               Left untouched; no product path is affected.
+  install leg  covered by inheritance — run-50 battery at 71608737
+               (fresh-install OK duckdb-2.0.1/pyyaml-6.0.4/task-router-0.3.0;
+               tests 1 failed owned by QA-TASKROUTER-14, 958 passed,
+               10 skipped). Product allowlist diff 71608737..HEAD is EMPTY;
+               no battery relaunched, no SKIPPED-install-bunker row due.
+  rows filed   0; no row status changed by this fire
+  boardctl validate not re-run (no row appended; the standing baseline of
+               legacy event-ordinal errors is unchanged and does not name
+               this label — never "fixed" to make it green)
+
+AC pins re-derived live at 645844ce (ac-pins.txt), all still open: PERF-5
+(self-check timeout_s=10 at router_server.py:6128; 60 s env defaults at
+router_classify.py:312/319; zero README ROUTER_CLASSIFIER_TIMEOUT_S and
+agent-class mentions; PERF-5 appears only in dogfood records, not in code);
+TR-1000976681059314 (README:339 "live-tested 2026-09-21");
+TR-1000976681059311 (committed xkiro row still plan "$200 coding",
+archive=false, valid_to=null; the DROPPED ruling is only in the unstaged
+working tree); TR-1000976681059315 (committed tree: 27 unretired xkiro child
+rows and 4 unretired xkiro-2 child rows under the resolver predicate; the
+working-tree owner sweep takes both to 0 but is uncommitted);
+QA-TASKROUTER-14 (test anchor unchanged); TASKROUTER-DOGFOOD-1
+(router_ask.py:586 RecallCache(ttl_s=ttl_s); recall_ttl_s parsed at
+:135-143 and never threaded; docs/configuration.md:74 still 900 s).
+PERF-3 remains the pending cold-seed owner.
+
+Performance (remeasurement, no new row): fresh `git archive HEAD` extraction,
+ROUTER_CACHE=0, repo .venv python: 56.40 s / 35.39 s / 51.74 s wall, maxrss
+~225 MB, rc=0 each, at load1 20-27 on 16 cores, each producing a 10,570.1 KB
+registry and "SATISFIABILITY OK: all 918 rating(s)". This is the same mechanism
+as pending PERF-3 (93.7-96.8 s at load 48 vs 0.79 s cache-warm), so it is
+recorded here and not filed as a duplicate. Two setup failures are classified
+as harness evidence, not product failures: system python3 lacks duckdb (use
+make seed / .venv), and one validate arm paired a real registry with a scratch
+table root, producing a spurious 987 s stale reading; the corrected real-tree
+arm passed at 0.13 s and its future-touched arm passed via the content
+tiebreak at 0.29 s.
+
+Records left in the repo:
+  .coding-hermes/evidence/dogfood-20261201-03-03-09-fire12/{ac-pins.txt,
+  delivery-census.txt, perf-seed.txt, product-delta.txt, summary.txt} and the
+  fire-12 entry in .coding-hermes/dogfood-log.md.
+Memory: DuckBrain ns task-router key
+  /dogfood/ticks/task-router/task-router-dogfood-2026-12-01-03-03-09-fire12
+  (record 92654b5f-017a-4552-ba63-1a23c1d8785f, event/2026-12/), verified by
+  exact-key recall and on-disk grep BEFORE this entry (key count 1, record-id
+  count 1 in ~/duckbrain/namespaces/task-router/event/2026-12/current.jsonl).
+
+No code, board-row status, visibility, permission or credential change.

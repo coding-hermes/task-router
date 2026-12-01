@@ -1,0 +1,65 @@
+===== TIP =====
+HEAD      = 645844ce7a187bfc36fc425e5c633fc05d39ca45
+origin    = 645844ce7a187bfc36fc425e5c633fc05d39ca45
+parity    = 0	0
+loadavg   = 25.28 30.40 30.90 (16 cores)
+
+===== BOARD (at this tip) =====
+tasks rows      : 618
+distinct ids    : 618
+duplicate ids   : 0
+pending rows    : 181
+events rows     : 1225
+note: fire 11 read 186 pending; 645844ce moved five QA rows pending->blocked,
+      which accounts exactly for the delta.
+
+===== PERF-5 pin =====
+router_server.py:6128     = timeout_s=10,
+router_classify.py:312    = 'timeout': _env_float('ROUTER_CLASSIFIER_TIMEOUT_S', 60.0)}]
+router_classify.py:319    = 'timeout': _env_float('ROUTER_CLASSIFIER_FALLBACK_TIMEOUT_S', 60.0)})
+README ROUTER_CLASSIFIER_TIMEOUT_S = 0
+README agent-class                  = 0
+PERF-5 in CODE hits (scripts/ task_router/ tests/) = 0
+PERF-5 mentioned only in docs/dogfood/2026-12-01-run50-*.md (records of the filing)
+
+===== TR-1000976681059314 pin =====
+README:339 = ### Verified recipe (live-tested 2026-09-21 on :9391, real requests)
+
+===== TR-1000976681059311 pin (committed tree) =====
+committed xkiro row:
+{"id":"xkiro","plan":"$200 coding","archive":false,"valid_to":null}
+working-tree copy (unstaged owner ruling):
+{"id":"xkiro","plan":"DROPPED 2026-11-30 (Bane ruling: xkiro has been dropped) ...","archive":true,"valid_to":"2026-11-30"}
+
+===== TR-1000976681059315 pin =====
+Committed tree, predicate archive=false AND disabled!=true AND
+(valid_to null/empty OR > 2026-12-01):
+  provider==xkiro   -> 27 unretired child model rows
+  provider==xkiro-2 -> 4 unretired child model rows:
+                       openai/gpt-6.2-astra, openai/gpt-6.2-sol,
+                       z-ai/glm-5.3-flashx, z-ai/glm-5.3-flashx-legal
+  xkiro-2 provider row: archive=true, valid_to=2026-11-16
+Working-tree copy (owner sweep, UNCOMMITTED): xkiro 0 / xkiro-2 0 under the
+same predicate, because the pending sweep disables/archives the child rows.
+
+===== QA-TASKROUTER-14 pin =====
+tests/test_metrics_endpoint.py:350 = assert _peer_is_loopback("::ffff:127.0.0.1") is True
+
+===== TASKROUTER-DOGFOOD-1 pin =====
+router_ask.py:586 = cache = cache if cache is not None else RecallCache(ttl_s=ttl_s)
+router_ask.py:135-143 parses cfg['recall_ttl_s'] but the value is not threaded
+into RecallCache at :586 (ttl_s defaults to 900).
+docs/configuration.md:74 = | `ROUTER_CLASSIFY_CACHE_TTL_S` | ... | `900` (15 minutes) |
+
+===== OWNER ROWS statuses (jq at 645844ce) =====
+TR-117 = pending
+TR-266 = blocked
+TR-1000242751831738 = blocked
+INT-CI-20 = pending
+QA-TASKROUTER-14 = pending
+TR-1000976681059311 = pending
+PERF-5 = pending
+TR-1000976681059314 = pending
+TR-1000976681059315 = pending
+TASKROUTER-DOGFOOD-1 = pending
+PERF-3 = pending

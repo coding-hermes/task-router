@@ -1,0 +1,32 @@
+Fresh-tree seed timing (real user setup operation, remeasurement of existing PERF-3)
+Target: git archive HEAD (645844ce) extracted to a run-unique scratch tree
+Command: /home/kara/task-router/.venv/bin/python scripts/router_seed.py
+Env: ROUTER_CACHE=0 (full derivation), HOME/XDG_DATA_HOME scoped to scratch,
+     ROUTING_NS unset (no fleet DuckBrain mirror write)
+Host: 16 cores; window load1 13.70 .. 27.22
+
+  run 2: WALL=56.40 s  MAXRSS_KB=226840   (load1 not sampled at that instant)
+  run 3: WALL=35.39 s  MAXRSS_KB=225204   (load1 24.93)
+  run 4: WALL=51.74 s  MAXRSS_KB=225192   (load1 27.22)
+  rc=0 on every run; each run printed "SATISFIABILITY OK: all 918 rating(s)
+  in the emit domain are servable" and wrote a 10,570.1 KB registry.json.
+
+No PERF row: cold-seed derive already has the pending owner PERF-3
+("Cold `router seed` derive costs 93.7-96.8 s ... vs 0.79 s cache-warm").
+These numbers are a lower-load remeasurement of the same mechanism and are
+recorded here as evidence, not filed as a new mechanism. Warm-cache seed
+(~0.79 s per PERF-3) was not re-taken on this tree.
+
+Setup evidence (NOT product failures):
+  * system python3 3.14.9 import of duckdb fails in this environment; the seed
+    correctly exits 1 with "router_seed.py requires the duckdb package.
+    Install it with: pip install duckdb". The documented path (`make seed`)
+    uses the repo .venv, which carries duckdb-2.0.0; all successful runs above
+    used .venv/bin/python.
+  * a first validate equivalence arm compared the real repo registry against a
+    scratch data root (ROUTING_DATA_DIR override) and read 987 s "stale"; that
+    arm was a setup error (cross-root registry/table pair) and its numbers are
+    discarded. The corrected arm on the real checkout passed freshness at
+    0.13 s and, with models.jsonl touched 999 s into the future, still passed
+    at 0.29 s because the gate's content tiebreak matched registry bytes —
+    intended behaviour, not a defect.

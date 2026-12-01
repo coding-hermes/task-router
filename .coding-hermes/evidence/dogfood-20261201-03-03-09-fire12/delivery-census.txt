@@ -1,0 +1,26 @@
+Tick task-router-dogfood-2026-12-01-03-03-09 — delivery census
+Census source: agent.turn_context lines with history=0 in ~/.hermes/logs/agent.log* (glob incl. rotated members)
+Unique dispatch stamps: 14 (all one gateway session 9b09a2e3-0929-499e-a398-8043ca1e30f7)
+
+  1  2026-11-30 22:03:22
+  2  2026-11-30 22:54:55
+  3  2026-11-30 23:08:31
+  4  2026-12-01 00:31:48
+  5  2026-12-01 01:17:02
+  6  2026-12-01 03:00:35
+  7  2026-12-01 03:34:49
+  8  2026-12-01 04:07:06
+  9  2026-12-01 04:36:31
+ 10  2026-12-01 04:55:02
+ 11  2026-12-01 05:13:22
+ 12  2026-12-01 05:25:05
+ 13  2026-12-01 05:39:08
+ 14  2026-12-01 05:57:36   <- this fire (log ordinal fire 12)
+
+Mapping: stamps 1-13 are covered by the label's committed entries (fires 2-11,
+including the re-fire ordinals 4/6/7). Stamp 14 is this entry. No undocumented
+dispatch; every stamp is in the one gateway session, so there is no foreign
+concurrent owner. No same-session turn with history>0 is counted (e.g. the
+02:29:43 history=470 line is fire 4's own later turn, not a dispatch).
+
+Note: log ordinal fire 11 recorded 13 deliveries; this fire adds exactly one.
