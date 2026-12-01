@@ -465,3 +465,43 @@ battery's tests cell keeps failing on the pre-existing `QA-TASKROUTER-14`
 IPv4-mapped-loopback premise (`::ffff:127.0.0.1` on CPython 3.12), so a battery red
 there is not a new product red.
 
+## Circuit-breaker loop — the right way (run 49 fire 5, verified live)
+
+The breaker is a per-(provider, model) file at `$ROUTER_STATE_DIR/circuit-state.json`
+(`task_router/paths.py:64`); every `router` process reads it, so a record made by one
+CLI invocation gates the next one. The documented loop works end to end and the
+exclusion is self-explaining — this is the sequence to copy:
+
+```bash
+router circuit status --json                     # baseline: pairs [], class_counts {}
+router circuit record-failure xkiro openai/gpt-6-luna "why" --class overload
+#   -> OPEN ... 1 consecutive failures, cooldown 1800s, open until <ts>
+router circuit status --json                      # pair state OPEN + open_until + class
+router spawn --profile P1_CODING --format json    # hop 1 now drops it:
+#   exclusions[0] = {hop:1, provider:xkiro, model:openai/gpt-6-luna,
+#                    codes:["circuit-open"], why:["circuit OPEN until ..."]}
+#   gate_reasons names the same pair; head falls to the next hop, hops 22 -> 21
+router circuit record-success xkiro openai/gpt-6-luna   # CLOSED ... (N failures)
+router spawn --profile P1_CODING --format json    # head restored, hops back to 22
+router circuit clear --all                        # "cleared all circuits"
+```
+
+Each verb is cheap (0.13–0.51 s). Read `exclusions[].codes` and `gate_reasons` instead
+of guessing why a chain lost its head — `circuit-open` is the tell.
+
+**Pitfall: the record verbs do not validate the pair (TR-1000976681059313).**
+`router circuit record-failure nosuch-provider nosuch-model x --class api_down` exits
+**0** and stores a phantom breaker that `circuit status` then renders as a real line
+(it is also counted in the "1/2 pairs failing" provider-majority arithmetic). A typo,
+or a provider renamed by a retirement drop, silently records a circuit that can never
+gate anything. Check the pair against the registry (`jq 'select(.provider=="X" and
+.model=="Y")' data/tables/models.jsonl` on the seeded tree) before recording, and
+`router circuit clear --all` after a probe run so the next measurement starts clean.
+
+**Seed cost is the derivation, not process start (PERF-3).** On a fresh consumer the
+first `router seed --allow-unsatisfiable` is 93.7–96.8 s wall (45.6 s user + 5.0 s sys
+at loadavg 48/16c, ~225 MB RSS); the second run is 0.79 s (`SEED CACHE HIT ...`).
+Budget ~95 s for any seed that actually derives, and never treat a 0.8 s seed as a
+timing baseline — it is the cache, and the shipped manifest rarely matches a fresh
+consumer's derivation fingerprint (TR-1000976681059312).
+
