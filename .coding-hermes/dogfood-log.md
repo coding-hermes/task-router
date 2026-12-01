@@ -2346,3 +2346,77 @@ grep on the partition file).
 permission or credential change. The five owner data files (`data/lifecycle.jsonl`,
 `data/tables/{model_perf,model_tier,models,providers}.jsonl`) remain modified and
 UNSTAGED.
+## 2026-12-01 — Re-fire 4: provenance clean, records already landed, zero product delta
+
+Tick `task-router-dogfood-2026-12-01-06-54-43`, **dispatch 4** of the label. The
+label's walk was completed by the earlier dispatches (run 50 delivery 6/7, run 51,
+run 51 fire 2), so this delivery is a provenance check — no product walk was
+repeated, no timing re-taken, no row minted.
+
+**Dispatch-plane fact first.** The tick row is terminal-**failed**:
+`status=failed`, `outcome=failed`, `spawned_at 2026-12-01T01:54:43-05:00`,
+`completed_at 2026-12-01T03:04:52-05:00`, error
+`gateway HTTP 502 and exec fallback disabled: gateway POST: HTTP 502: timed out`
+— yet the label was re-delivered three more times and every delivery did real
+records work. The session works and the row cannot say so; that mismatch is the
+one thing here a human can act on. `task-router-dogfood` is `enabled=1`,
+`cooldown_pin_s=259200` (`fleet-toml-import`), `worker_model=gpt-6-luna`,
+`worker_provider=opencode-go-2`, `dogfood_output_count=4`,
+`dogfood_zero_output_streak=0`.
+
+**Delivery census (agent.log `agent.turn_context`, the authoritative per-dispatch
+line).** Four matches, all in ONE session `cdc9de9d-e2e9-4d18-ae07-298f5748ab57`:
+`01:54:50` (history=0), `02:28:42` (history=125, a continuation, not a dispatch),
+`02:51:57` (history=0), `03:23:55` (history=0) — three dispatches before this one.
+One session id throughout means no foreign concurrent worker owned the lane; the
+product deltas another process committed mid-fire were records-only (below).
+
+**Product surface unchanged.** The install battery graded `71608737`;
+`git diff --name-only 71608737..HEAD -- . ':!.coding-hermes'` returns exactly five
+paths — `docs/dogfood/2026-12-01-run50-delivery{6-integration,6-diagnostics}.md`,
+`docs/dogfood/2026-12-01-run51-{integration,diagnostics}.md`,
+`skills/task-router-usage/SKILL.md` — and **no** path under `task_router/`,
+`scripts/`, `tests/`, `pyproject.toml` or `Makefile`. Records and docs only, so
+the install leg stays covered: no battery relaunched, no SKIPPED-install row due.
+
+**Records that were stranded are now landed — by a concurrent writer, not by me.**
+At this fire's first read the tree carried an uncommitted 82-line delivery-7 entry
+plus an untracked evidence dir. Both were committed as `ad173d1c` (03:29:16) and
+re-committed with the boundary separator as `ff7efea6` (03:31:10), which is now
+`HEAD == origin/main`. `git diff --stat ad173d1c ff7efea6` is one inserted line.
+This fire pushed nothing of its own product-wise; it verified the pushed state and
+left the stray working-tree separator out of the record.
+
+**AC pins re-verified live at `ff7efea6` (commands in the evidence dir).**
+- `PERF-5` (pending P2): `scripts/router_server.py:6128` still `timeout_s=10`;
+  `scripts/router_classify.py:312/319` still default primary and fallback to 60 s;
+  `README.md` still has zero `ROUTER_CLASSIFIER_TIMEOUT_S`.
+- `TR-1000976681059314` (pending P2): `README.md:339` still reads
+  `### Verified recipe (live-tested 2026-09-21 on :9391, real requests)`; zero
+  `agent-class` occurrences.
+- `TR-1000976681059311` (pending P1): `git show HEAD:data/tables/providers.jsonl`
+  still carries `"id": "xkiro", "plan": "$200 coding"`; the owner's
+  `DROPPED 2026-11-30 (Bane ruling …)` text exists only in the dirty, unstaged
+  `data/tables/providers.jsonl`.
+- `TR-1000976681059315` (pending P2): HEAD `xkiro-2` still reads
+  `"plan": "DEAD 2026-11-16: plan coverage lapsed, wallet empty …"` while the
+  named children remain routable in the delivery-3 `spawn-p0-fore.json` evidence.
+
+**Board.** `tasks.jsonl` 616 rows / 616 distinct ids (`jq -r .id`), 186 pending,
+`TASKROUTER-DOGFOOD-1` present once; `events.jsonl` 1223 rows. `boardctl validate`
+is the unchanged pre-existing `FAIL (465 error(s), 630 warning(s))` on descending
+event ordinals, nothing naming this fire. **Rows filed: 0**; no row status changed.
+
+**Performance.** Nothing re-measured, because the tree is byte-identical to the one
+run 51 measured (`router_jev.py --text` 367.0 ms mean over 10 hyperfine runs,
+cold import 37.8 ms, cache hit 32.7 ms). Re-timing a tree nobody changed manufactures
+noise, not a finding — no PERF row, and the outstanding `PERF-5` timeout pin above is
+the only perf work this project owes.
+
+**Verdict: PROVENANCE-CLEAN (duplicate delivery); zero product rows.** No code, no
+board-row status, no visibility, permission or credential change. The five owner
+data files (`data/lifecycle.jsonl`,
+`data/tables/{model_perf,model_tier,models,providers}.jsonl`) stay modified and
+UNSTAGED, as their owner rulings require. Left in the repo:
+`.coding-hermes/evidence/dogfood-20261201-refire4/` (`delivery-census.txt`,
+`ac-pins.txt`) and this entry.

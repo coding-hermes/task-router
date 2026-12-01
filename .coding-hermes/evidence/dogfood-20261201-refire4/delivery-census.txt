@@ -1,0 +1,24 @@
+# Re-fire 4 provenance census — task-router-dogfood
+tick_label: task-router-dogfood-2026-12-01-06-54-43
+census_date_utc: 2026-12-01T08:2x
+
+## deliveries, from agent.log agent.turn_context lines (the authoritative per-dispatch source)
+2026-12-01 01:54:50 -05  session=cdc9de9d-e2e9-4d18-ae07-298f5748ab57  model=cline-pass/kimi-k3  history=0    dispatch 1
+2026-12-01 02:28:42 -05  session=cdc9de9d-e2e9-4d18-ae07-298f5748ab57  model=~moonshotai/kimi-latest  history=125  continuation (not a dispatch)
+2026-12-01 02:51:57 -05  session=cdc9de9d-e2e9-4d18-ae07-298f5748ab57  model=gpt-6.1-sol  history=0    dispatch 2
+2026-12-01 03:23:55 -05  session=cdc9de9d-e2e9-4d18-ae07-298f5748ab57  model=cline-pass/kimi-k3  history=0  dispatch 3
+
+dispatch_count_with_history0 = 3
+this_fire = dispatch 4 of the label (no turn_context line carrying a distinct model for it at census time;
+            all deliveries are in ONE session id, so no foreign concurrent worker owns this lane)
+
+## tick row (scheduler.db ticks)
+id            : task-router-dogfood-2026-12-01-06-54-43
+status        : failed
+outcome       : failed
+spawned_at    : 2026-12-01T01:54:43-05:00
+completed_at  : 2026-12-01T03:04:52-05:00
+error         : gateway HTTP 502 and exec fallback disabled: gateway POST: HTTP 502: timed out
+
+The row is terminal-failed, yet the label kept being re-delivered and each delivery did real
+records work. That is a dispatch-plane defect (the session works; the tick row cannot record it).

@@ -1,0 +1,42 @@
+# AC-pin re-verification at HEAD ff7efea6 (2026-12-01, re-fire 4)
+# Each pin is quoted with the exact command and its result; all four owned rows stay live.
+
+## PERF-5 (pending P2) — classifier timeouts hard-coded
+$ grep -n "timeout_s=10" scripts/router_server.py
+6128:                timeout_s=10,
+$ sed -n '310,322p' scripts/router_classify.py
+   -> primary lane: _env_float('ROUTER_CLASSIFIER_TIMEOUT_S', 60.0)
+   -> fallback lane: _env_float('ROUTER_CLASSIFIER_FALLBACK_TIMEOUT_S', 60.0)
+$ grep -c "ROUTER_CLASSIFIER_TIMEOUT_S" README.md
+0
+=> pin LIVE (documented knob still absent, defaults unchanged)
+
+## TR-1000976681059314 (pending P2) — README recipe presented as live-verified
+$ sed -n '339p' README.md
+### Verified recipe (live-tested 2026-09-21 on :9391, real requests)
+$ grep -c "agent-class" README.md
+0
+=> pin LIVE
+
+## TR-1000976681059311 (pending P1) — xkiro retirement present only in the dirty tree
+$ git show HEAD:data/tables/providers.jsonl | grep -o '"id": "xkiro"[^}]*'
+"id": "xkiro", "plan": "$200 coding", ...          <- HEAD still advertises the lane
+$ grep -o '"id": "xkiro"[^}]*' data/tables/providers.jsonl   (working tree)
+"id": "xkiro", "plan": "DROPPED 2026-11-30 (Bane ruling: xkiro has been dropped) ..."
+=> pin LIVE: the owner ruling is committed nowhere; it lives only in the unstaged owner data file
+
+## TR-1000976681059315 (pending P2) — xkiro-2 archived while children stay routable
+$ git show HEAD:data/tables/providers.jsonl | grep -o '"id": "xkiro-2"[^}]*'
+"id": "xkiro-2", "plan": "DEAD 2026-11-16: plan coverage lapsed, wallet empty ..."
+=> parent-side pin LIVE (children check unchanged from the delivery-3 spawn-p0-fore.json evidence)
+
+## Product delta since the install battery graded 71608737
+$ git diff --name-only 71608737..HEAD -- . ':!.coding-hermes'
+docs/dogfood/2026-12-01-run50-delivery6-diagnostics.md
+docs/dogfood/2026-12-01-run50-delivery6-integration.md
+docs/dogfood/2026-12-01-run51-diagnostics.md
+docs/dogfood/2026-12-01-run51-integration.md
+skills/task-router-usage/SKILL.md
+$ ... | grep -E '^(task_router|scripts|tests|pyproject|Makefile)'
+(none)
+=> records/docs only; no product path changed => install leg stays covered, no battery, no SKIPPED row
