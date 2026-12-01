@@ -3500,3 +3500,51 @@ Verdict: PROVENANCE-CLEAN (records-only duplicate delivery); zero product rows. 
 board-row status, visibility, permission or credential change. The records commit lands locally;
 push remains blocked by CI-1's red main run (owner row CI-1) — records-on-red-main law, left
 stranded and disclosed.
+## 2026-12-01 — fire 15: records-only provenance at HEAD 5f5cd21a, zero rows
+
+tick task-router-dogfood-2026-12-01-03-03-09
+
+Fire 15 of the tick (this delivery = 18th turn_context stamp, 2026-12-01 09:33:45, in the same
+session 9b09a2e3 that ran fires 13-14; full census 18 distinct stamps across agent.log* from
+2026-11-30 22:03 to 2026-12-01 09:33 — one more than fire 14's count of 17, and the 09:33:45
+stamp is exactly the gap). Delivery→entry map stays clean: fire 13 covers stamp 16, fire 14
+covers stamp 17, this entry covers stamp 18. Receipt tip at start: HEAD 5f5cd21a (fire 14's
+close) with one sibling PM commit f1204abc (CI-1 acceptance-arm placeholder repair) landed
+between fire 14's entry and this delivery; working tree clean; origin/main 479a29de, now 6
+local records/PM commits ahead / 0 behind, all stranded behind the CI-1 push gate.
+
+Provenance re-derivation (records-only arm — fire 13 completed this tick's product arm, no
+fresh surface owed):
+
+- Product delta 7ea10444..HEAD re-derived at the new tip: EMPTY outside the allowlist
+  (.coding-hermes board/log/evidence only — 18 files, 5357 insertions, all records paths, no
+  product path touched since fire 12's product commit). Install leg stays COVERED by fire 13's
+  fresh-install PASS — no bunker battery launched, no SKIPPED row.
+- Carried pending rows re-derived from the committed tree at f1204abc:
+  - CI-1 (P1): pending, unclaimed, no worktree/branch. Pin still LIVE with no newer run:
+    `gh run list --repo coding-hermes/task-router --branch main` newest is still 46655602801
+    (failure, commit 479a29d, concluded 2026-12-01T13:22Z) — the usability-ratchet fix has not
+    landed, main ci is red, and every push to main is refused by scripts/ci_gate_check.py
+    (--branch main --require-green; acceptance arm repaired by f1204abc).
+  - TR-1000976681059316 (P3): pending, unclaimed, no worktree/branch — premise unchanged at
+    the tip (fire 14's read: scripts/router_spawn.py --profile-req demotes a bare
+    `--profile X --prompt y` with zero warning signal).
+- Board census at tip: tasks.jsonl 620 rows / 620 distinct ids / 0 duplicate ids; statuses
+  blocked=15 closed=1 complete=389 done=11 failed=3 pending=183 review=6 superseded=9 todo=3 —
+  byte-for-byte the fire 14 distribution, no row moved.
+- DuckBrain run record: namespace `task-router`, key
+  `/dogfood/ticks/task-router/task-router-dogfood-2026-12-01-03-03-09-fire15`
+  (record `42da03aa-a147-4ecf-9cad-e1338d5d6b10`, partition event/2026-12/), verified by
+  exact-key read-back 200 with matching id, default-ns control 404, and one on-disk grep hit;
+  foreman-status token via the staged HTTP poster (MCP channel still expected to trip the
+  transport fault documented by fire 14).
+- Perf (Step 2b): nothing re-measured — no product delta since fire 13's timings, and its
+  warm/cold resolve numbers (0.30s/0.37s wall) sit under anything a user notices; no PERF row
+  filed for a win nobody can feel.
+
+Verdict: PROVENANCE-CLEAN (records-only duplicate delivery); zero product rows filed. No code,
+board-row status, visibility, permission or credential change. This records commit lands
+locally; the push was attempted per-fire and refused by the CI-1 red-main gate
+(records-on-red-main law, stranded deliberately — owner row CI-1). Note: a stale sibling
+scratch draft named dogfood-fire15-entry.md belonged to coding-hermes-scheduler's 11-30 fire;
+this fire's entry file is tick-unique to avoid inheriting that name.
