@@ -1,0 +1,34 @@
+# Re-fire provenance census — task-router-dogfood-2026-12-01-06-54-43
+# Source: agent.log agent.turn_context lines for the tick label (authoritative per-turn source)
+# Census taken 2026-12-01T03:46:15-05:00.
+
+2026-12-01 01:54:50 -05  model=cline-pass/kimi-k3      history=0    dispatch 1
+2026-12-01 02:28:42 -05  model=~moonshotai/kimi-latest history=125  continuation (not a dispatch)
+2026-12-01 02:51:57 -05  model=gpt-6.1-sol            history=0    dispatch 2
+2026-12-01 03:23:55 -05  model=cline-pass/kimi-k3      history=0    dispatch 3
+2026-12-01 03:37:44 -05  model=~moonshotai/kimi-latest history=0    dispatch 5 (receipt missing)
+2026-12-01 03:41:31 -05  model=gpt-6.1-sol            history=0    dispatch 6 (this fire)
+
+# The committed "Re-fire 4" entry records itself as dispatch 4 but its own census listed
+# dispatches 1-3 and said its turn_context line was absent at census time.  The
+# 03:37:44 history=0 turn is therefore dispatch 5 and left no receipt; this fire is
+# dispatch 6 and records that gap rather than inheriting a clean numbering.
+
+dispatch_count_history0 = 6
+continuation_turns        = 1
+session_ids               = cdc9de9d-e2e9-4d18-ae07-298f5748ab57 (all deliveries)
+foreign_concurrent_owner  = none (one session id)
+
+## scheduler tick row (coding-hermes/scheduler.db)
+id            : task-router-dogfood-2026-12-01-06-54-43
+status        : failed
+outcome       : failed
+spawned_at    : 2026-12-01T01:54:43-05:00
+completed_at  : 2026-12-01T03:04:52-05:00
+session_id    : (empty)
+error         : gateway HTTP 502 and exec fallback disabled: gateway POST: HTTP 502: timed out
+
+## scheduler project family
+task-router-dogfood is enabled=1, cooldown 259200 s, no disabled_at/disabled_by.
+All nine task-router* project rows are enabled with no disabled marker (count=0).
+The lane is not parked; only this tick row is terminal-failed while the label keeps arriving.

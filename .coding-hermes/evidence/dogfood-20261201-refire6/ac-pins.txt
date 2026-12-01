@@ -1,0 +1,51 @@
+# AC-pin re-verification at HEAD 7618af97 (2026-12-01, re-fire 6)
+# Each pin is quoted with the exact command and its result; all owned rows stay live.
+
+## PERF-5 (pending P2) — classifier timeouts hard-coded
+$ grep -n "timeout_s=10" scripts/router_server.py
+6128:                timeout_s=10,
+$ sed -n '308,322p' scripts/router_classify.py
+primary lane: _env_float('ROUTER_CLASSIFIER_TIMEOUT_S', 60.0)
+fallback lane: _env_float('ROUTER_CLASSIFIER_FALLBACK_TIMEOUT_S', 60.0)
+$ grep -c "ROUTER_CLASSIFIER_TIMEOUT_S" README.md
+0
+=> pin LIVE (documented knob still absent, defaults unchanged)
+
+## TR-1000976681059314 (pending P2) — README recipe presented as live-verified
+$ sed -n '335,343p' README.md
+### Verified recipe (live-tested 2026-09-21 on :9391, real requests)
+$ grep -c "agent-class" README.md
+0
+=> pin LIVE
+
+## TR-1000976681059311 (pending P1) — xkiro retirement present only in the dirty tree
+$ git show HEAD:data/tables/providers.jsonl | grep -o '"id": "xkiro"[^}]*'
+"id": "xkiro", "plan": "$200 coding", ... "valid_to": null, "archive": false
+=> HEAD still advertises the lane; the owner DROPPED ruling is only in the unstaged data file.
+
+## TR-1000976681059315 (pending P2) — xkiro-2 archived while children stay routable
+$ git show HEAD:data/tables/providers.jsonl | grep -o '"id": "xkiro-2"[^}]*'
+"id": "xkiro-2", "plan": "DEAD 2026-11-16: plan coverage lapsed, wallet empty ...",
+  "valid_to": "2026-11-16", "archive": true
+=> parent-side pin LIVE; children evidence unchanged from the committed delivery-3 spawn-p0-fore.json.
+
+## TASKROUTER-DOGFOOD-1 (pending P2) — ask-loop recall_ttl_s read but never applied
+$ jq -c 'select(.id=="TASKROUTER-DOGFOOD-1") | {id,status,worktree,branch,priority,title}' .coding-hermes/board/tasks.jsonl
+{"id":"TASKROUTER-DOGFOOD-1","status":"pending","worktree":null,"branch":null,"priority":"P2",
+ "title":"Ask-loop recall_ttl_s config is read but never applied: 1-second TTL still serves entries for 900 seconds"}
+$ sed -n '130,147p' scripts/router_ask.py
+recall_ttl_s is parsed from file config.
+$ sed -n '580,590p' scripts/router_ask.py
+cache = cache if cache is not None else RecallCache(ttl_s=ttl_s)
+$ grep -n load_config scripts/router_ask.py
+119 definition; 157, 313, 506, 609 call sites; no call inside recall()
+=> pin LIVE: the config value is still never consulted by recall(), so a correct fix will not grade FAIL on a drifted pin.
+
+## Product delta since the install battery graded 71608737
+$ git diff --name-only 71608737..origin/main -- . ':!.coding-hermes'
+docs/dogfood/2026-12-01-run50-delivery6-diagnostics.md
+docs/dogfood/2026-12-01-run50-delivery6-integration.md
+docs/dogfood/2026-12-01-run51-diagnostics.md
+docs/dogfood/2026-12-01-run51-integration.md
+skills/task-router-usage/SKILL.md
+=> records/docs only; no product path changed => install leg stays covered, no battery, no SKIPPED row.

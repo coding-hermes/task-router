@@ -1,0 +1,37 @@
+{
+  "tick": "task-router-dogfood-2026-12-01-06-54-43",
+  "fire": 6,
+  "census_time": "2026-12-01T03:46:15-05:00",
+  "verdict": "PROVENANCE-CLEAN",
+  "rows_filed": 0,
+  "product_rows": 0,
+  "tested_head": "7618af9713fe55c93738f29b5afe0b2f9e863b79",
+  "origin_main": "7618af9713fe55c93738f29b5afe0b2f9e863b79",
+  "remote_parity": "0 0",
+  "product_delta_since_install_battery": "empty under product-path allowlist; docs/skills only",
+  "install_leg": "inherited-covered at 71608737 (fresh-install OK; 1 failed / 958 passed / 10 skipped, QA-TASKROUTER-14)",
+  "board": {
+    "tasks_rows": 616,
+    "tasks_distinct_ids": 616,
+    "duplicate_id_classes": 0,
+    "events_rows": 1223,
+    "taskrouter_dogfood_1_created_events": 1,
+    "boardctl_validate": "pre-existing FAIL 465 errors / 630 warnings (descending event ordinals; no error names this fire)"
+  },
+  "ac_pins": "all live",
+  "perf": {
+    "remeasured": false,
+    "reason": "tree byte-identical to run 51; no user-noticeable wait changed",
+    "stored_reference": "router_jev.py --text 367.0 ms mean, 329.0 ms min, 411.1 ms max over 10 hyperfine runs; import+classify cold 37.8 ms; candidate-cache hit 32.7 ms mean",
+    "perf_row_filed": false
+  },
+  "delivery_census": {
+    "history0_dispatches": 6,
+    "continuation_turns": 1,
+    "current_dispatch": 6,
+    "unrecorded_dispatch": "2026-12-01 03:37:44 -05 dispatch 5 left no receipt"
+  },
+  "dispatch_plane": "tick row terminal-failed at 03:04:52 while the label continued to be delivered; session ran and records landed",
+  "unverified": "no fresh product walk or install battery was run; both are inherited from the unchanged tested tree",
+  "memory_key": "/dogfood/ticks/task-router/task-router-dogfood-2026-12-01-06-54-43-fire6"
+}
