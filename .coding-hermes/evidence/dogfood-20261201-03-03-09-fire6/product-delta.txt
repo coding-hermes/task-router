@@ -1,0 +1,19 @@
+Tested tree: HEAD == origin/main == a2ffea4322ff1babfd1286a975c46565f75418c3
+(rev-list --left-right --count HEAD...origin/main = 0 0)
+
+Product delta against the last graded product commit 71608737
+(allowlist: task_router/ scripts/ tests/ pyproject.toml Makefile):
+  git diff --stat 71608737..HEAD -- task_router scripts tests pyproject.toml Makefile
+  -> EMPTY (no output lines)
+Full 71608737..HEAD diff = 76 paths, all under .coding-hermes/** (board,
+log, evidence), docs/dogfood/** and skills/task-router-usage/**, i.e. the
+records-only paths. Product surface byte-identical to the tree the fresh
+consumer (run 50 delivery 6), the classified-proxy walk (run 50) and the
+ask-loop TTL contract (run 51) were judged on.
+
+Install leg: covered by inheritance, not silent. Terminal battery at
+71608737 (run 50's battery, agent eee04b54 @ bunker-mvp: fresh-install OK
+duckdb-2.0.1 / pyyaml-6.0.4 / task-router-0.3.0; tests 1 failed 958 passed,
+10 skipped, 680s — the 1 failure owned by QA-TASKROUTER-14) stays the
+authoritative evidence; product unchanged ⇒ no battery relaunched, no
+SKIPPED-install-bunker row due.

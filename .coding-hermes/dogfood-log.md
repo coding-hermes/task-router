@@ -2575,3 +2575,88 @@ The five owner data files (`data/lifecycle.jsonl`,
 UNSTAGED, as their owner rulings require. Left in the repo:
 `.coding-hermes/evidence/dogfood-20261201-03-03-09-fire5/`
 (`delivery-census.txt`, `ac-pins.txt`, `summary.json`) and this entry.
+
+## 2026-12-01 — 03-03-09 label fire 6 (eighth delivery-line): records-only provenance at the fire5 tip
+
+Tick label `task-router-dogfood-2026-12-01-03-03-09`, delivered at
+`04:07:06,560` (session `9b09a2e3-…`, `history=0`). **Dispatch census:** 8
+`history=0` `agent.turn_context` lines across `agent.log*` —
+`22:03:22`, `22:54:55`, `23:08:31` (2026-11-30) and `00:31:48`, `01:17:02`,
+`03:00:35`, `03:34:49` (2026-12-01) before this delivery, so mine is the 8th
+dispatch line; one session throughout, no foreign concurrent worker. Flag:
+the fire5 entry claims "seven dispatches before this one" + "8th delivery"
+while listing 7 stamps that INCLUDE its own `03:34:49` line — its own
+dispatch is the 7th line, not an 8th prior one, and the retained log members
+carry no undocumented 8th dispatch between `03:34:49` and this fire's
+`04:07:06`. Prior entries are left unedited; this entry records the
+arithmetic defect. Full capture:
+`.coding-hermes/evidence/dogfood-20261201-03-03-09-fire6/delivery-census.txt`.
+
+**Stand-down state at delivery time.** The product tree is byte-identical to
+the last graded product commit `71608737`: `git diff
+71608737..HEAD -- task_router scripts tests pyproject.toml Makefile` prints
+nothing; the full 76-path range delta touches only
+`.coding-hermes/**`, `docs/dogfood/**`, `skills/task-router-usage/**`
+records-only
+paths. Earlier fires on this identical tree completed fresh product arms
+(run 50 classified proxy — first delivery of this label; run 50 delivery 6
+fresh consumer + AUG ask loop; the sibling-label run 51 ask-loop TTL
+contract graded the same `71608737` tree) and left no
+open clause, so per the duplicate-delivery doctrine this delivery is a
+provenance check — it did not re-walk a walked surface and did not invent a
+surface to avoid a records-only close. **Rows filed by this fire: 0.**
+Dispatch plane: scheduler `/api/v1/projects` answered `total` 732 with the
+page clamp `500`, so the census read page two (232 rows) before concluding;
+`task-router-dogfood` is `enabled=true`, no `disabled_at`/`disabled_by` — not
+parked.
+
+**Tested tree / parity:** HEAD == `origin/main` ==
+`a2ffea43` at fire start. Board equality is blob-exact:
+`git hash-object .coding-hermes/board/tasks.jsonl` ==
+`5fefa0ae…` == `git rev-parse origin/main:.coding-hermes/board/tasks.jsonl`,
+events blob `f29e6e25…` likewise.
+
+**Install leg: covered, not silent.** The terminal battery at `71608737`
+(run 50's; `fresh-install OK` duckdb-2.0.1/pyyaml-6.0.4/task-router-0.3.0;
+tests `1 failed, 958 passed, 10 skipped` with the failure owned by
+`QA-TASKROUTER-14`) remains authoritative because the product tree is
+unchanged; no battery relaunched, no SKIPPED-install-bunker row due.
+
+**AC pins re-derived live at tip `a2ffea43` (never inherited):**
+`PERF-5` — `scripts/router_server.py:6128` still `timeout_s=10,`,
+`router_classify.py:346` still `default_llm(… timeout: int=60 …)`, README
+zero `ROUTER_CLASSIFIER_TIMEOUT_S` and zero `agent-class`;
+`TR-1000976681059314` — README:339 still "live-tested 2026-09-21", zero
+`agent-class`; `TR-1000976681059311` — tip `providers.jsonl` still carries
+`"id": "xkiro", "plan": "$200 coding"` (owner DROPPED ruling only in the
+unstaged tree); `TR-1000976681059315` — xkiro-2 still `valid_to 2026-11-16,
+archive: true`. Owner rows all still `pending` (PERF-5, TR-…311/314/315,
+QA-TASKROUTER-14); `TASKROUTER-DOGFOOD-1` still pending, unclaimed
+(worktree/branch null), `docs/configuration.md` 900 s default doc and
+`scripts/router_ask.py:586` `RecallCache(ttl_s=ttl_s)` anchors unchanged.
+Commands: `.coding-hermes/evidence/dogfood-20261201-03-03-09-fire6/ac-pins.txt`.
+
+**Board census (tip blob).** `tasks.jsonl` 616 rows / 616 distinct ids / 0
+duplicates; `events.jsonl` 1223 rows / 1200 distinct ids / 23 id-less counted
+separately; `TASKROUTER-DOGFOOD-1` has exactly one paired `task_created`
+event (`1794115000000000168`, `event_type` present). No row status changed.
+
+**Performance.** Nothing re-measured — identical tree to run 51's numbers
+(`router_jev.py --text` 367.0 ms mean / 329.0 min / 411.1 max, cold import
+37.8 ms, cache hit 32.7 ms): no number a user could feel, no PERF row.
+
+**Run record:** DuckBrain namespace `task-router`, key
+`/dogfood/ticks/task-router/task-router-dogfood-2026-12-01-03-03-09-fire6`
+(record `c7b52bc0-1725-4459-bdd4-949f07098a05`, partition `event/2026-12/`),
+verified by on-disk grep before this entry (key count 1, record-id count 1
+in `~/duckbrain/namespaces/task-router/event/2026-12/current.jsonl`). Key
+written BEFORE this log append.
+
+**Verdict: PROVENANCE-CLEAN (records-only duplicate delivery); zero product
+rows.** No code, board-row status, visibility, permission or credential
+change. The five owner data files (`data/lifecycle.jsonl`,
+`data/tables/{model_perf,model_tier,models,providers}.jsonl`) stay modified
+and UNSTAGED, as their owner rulings require. Left in the repo:
+`.coding-hermes/evidence/dogfood-20261201-03-03-09-fire6/`
+(`summary.txt`, `delivery-census.txt`, `product-delta.txt`, `ac-pins.txt`)
+and this entry.

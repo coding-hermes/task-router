@@ -1,0 +1,31 @@
+AC pins re-derived live at REMOTE TIP a2ffea43 (git show origin/main:…), 2026-12-01 ~04:2x:
+
+PERF-5 (perf: classifier timeout pins):
+  scripts/router_server.py:6128 still "timeout_s=10," (classifier self-check)
+  scripts/router_classify.py:346 still "def default_llm(… timeout: int=60, timeout_s: Any=None …)"
+  grep -c "ROUTER_CLASSIFIER_TIMEOUT_S|agent-class" README.md -> 0 (both zero)
+
+TR-1000976681059314 (README rot):
+  README.md:339 still "### Verified recipe (live-tested 2026-09-21 on :9391, real requests)"
+  README.md has zero "agent-class" hits (scorer guidance never updated)
+
+TR-1000976681059311 (xkiro plan row):
+  data/tables/providers.jsonl @ tip still carries {"id":"xkiro","plan":"$200 coding"}
+  (owner's DROPPED ruling lives only in the UNSTAGED working-tree edit)
+
+TR-1000976681059315 (xkiro-2 lapse):
+  data/tables/providers.jsonl @ tip: xkiro-2 valid_to=2026-11-16, archive=true;
+  detail notes "DEAD 2026-11-16 … every premium model 403s", routing must not
+  serve premium on it.
+
+TASKROUTER-DOGFOOD-1 (ask-loop TTL config never applied):
+  row still pending, worktree/branch null
+  docs/configuration.md (~line 117) still documents recall_ttl_s default 900 s
+  scripts/router_ask.py:135-143 still parses recall_ttl_s from file config
+  scripts/router_ask.py:586 still "cache = cache if cache is None else RecallCache(ttl_s=ttl_s)"
+  grep load_config inside recall() -> no hit; config value still never consulted
+
+Owner-row statuses @ tip tasks.jsonl (blob 5fefa0ae == workdir == origin/main):
+  PERF-5 pending; TR-1000976681059311 pending; TR-1000976681059314 pending;
+  TR-1000976681059315 pending; QA-TASKROUTER-14 pending;
+  TASKROUTER-DOGFOOD-1 pending. No row status changed by this fire.
