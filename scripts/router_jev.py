@@ -228,9 +228,50 @@ def ask_hardness(state: Any, http: Any=None, timeout: int=90, criteria: Any=None
     return out
 
 
-def classify(text: Any, http: Any=None, bands: Any=None, timeout: int=90, categories: Any=None):
+#: AUG-SURGERY-1: the ask-loop seam (`router_ask`) is resolved ONCE. A stale
+#: live byte-copy that lacks the module degrades to today's JEV-only behavior
+#: instead of breaking the proxy; every real tree has it.
+_ASK_SEAM: dict = {}
+
+
+def _ask_seam():
+    """`router_ask` if this tree has it, else None (fail-soft to the JEV path)."""
+    if 'module' not in _ASK_SEAM:
+        try:
+            import router_ask as module
+        except ImportError:  # pragma: no cover - only on a tree without router_ask
+            import sys as _sys
+            if os.path.join(os.path.dirname(os.path.abspath(__file__))) not in _sys.path:
+                _sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+            try:
+                import router_ask as module
+            except ImportError:
+                module = None
+        _ASK_SEAM['module'] = module
+    return _ASK_SEAM['module']
+
+
+def classify(text: Any, http: Any=None, bands: Any=None, timeout: int=90, categories: Any=None,
+             generator: Any=None, config: Any=None):
     """Drop-in peer of router_classify.classify: same result keys so the proxy
-    can swap scorers without branching downstream."""
+    can swap scorers without branching downstream.
+
+    AUG-SURGERY-1: the generator is PLUGGABLE, and JEV is the default. With
+    `generator`/config unset this function is byte-for-byte today's behavior.
+    `router_ask` selects the generator (`ROUTER_ASK_GENERATOR` / JSON config);
+    when it selects `heuristic` the deterministic, network-free generator answers
+    in the same shape — so the CHD surgery loop runs without JEV, by config.
+    An unknown generator name raises: a typo must never silently pay JEV.
+    """
+    seam = _ask_seam()
+    name = generator if generator is not None else (
+        seam.select_generator(config) if seam is not None else 'jev')
+    if name != 'jev':
+        if seam is None:  # pragma: no cover - only on a tree without router_ask
+            raise ValueError(f'ask generator {name!r} selected but router_ask.py is absent')
+        return seam.heuristic_classify(text, bands=bands, categories=categories,
+                                       config=config if config is not None
+                                       else seam.load_config())
     out = {'scorer': 'jev', 'model': JEV_MODEL, 'matrix': None, 'complexity_sig': None,
            'confidence': None, 'score': None, 'band': None, 'band_title': None,
            'band_note': None, 'prompt_version': None, 'cost': None,

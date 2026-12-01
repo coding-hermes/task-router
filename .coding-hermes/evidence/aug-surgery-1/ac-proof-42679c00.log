@@ -1,0 +1,16 @@
+=== test_ask_generator_pluggable ===
+exit=0
+......                                                                   [100%]
+6 passed in 9.32s
+=== test_ask_candidate_cache ===
+exit=0
+.....                                                                    [100%]
+5 passed in 0.44s
+=== test_ask_recall_cache ===
+exit=0
+.....                                                                    [100%]
+5 passed in 0.59s
+=== test_jev_scoring ===
+exit=0
+...................                                                      [100%]
+19 passed in 1.44s
