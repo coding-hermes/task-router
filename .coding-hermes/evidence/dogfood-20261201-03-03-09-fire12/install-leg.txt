@@ -1,0 +1,59 @@
+Fresh-machine install leg — ACTUALLY EXECUTED this fire (not inherited)
+
+Why the earlier inheritance paragraph was superseded: the lane prompt requires the
+install leg this delivery. bunker-mvp (harness default) is UNREACHABLE, so the
+documented alternate was probed and used; this is not a SKIPPED leg.
+
+  default probe:  BUNKER_QA_SERVER=bunker-mvp  -> UNREACHABLE
+  alternate used: BUNKER_QA_SERVER=bunker-las-03 -> bunkerd=active docker=yes act=yes uidmap=yes
+  target:         clean `git clone --no-hardlinks` of /home/kara/task-router at
+                  76c2106496f0ee4d757aed87ea33bef1b439dfd6 (clean tree)
+  TARGET-BINDING  verdict=bound (repo-identity=task-router from origin remote)
+  agent:          23b11337 @ bunker-las-03 (ttl 4h)
+  evidence:       .coding-hermes/evidence/dogfood-20261201-03-03-09-fire12/install-bunker.jsonl
+                  (15 rows synced; SHA256 of first launch receipt
+                  4c70e546d3d5542f436ea9c515f2aa4b67e8c7e743c64e1aed13c50829f129ef)
+  teardown:       `bunker destroy --server bunker-las-03 23b11337 --force`
+                  -> "Agent 23b11337 destroyed"; fresh `bunker list` = "No agents found";
+                  local SSH key removed.
+
+Cells (raw status preserved):
+  toolchain-bootstrap  OK    go 1.27.4, python venv + pytest, gcc/g++ wrappers, make,
+                             jq, node v22.23.4; compose+buildx plugins; HARNESS-COMPOSE=ok
+  fresh-install        OK    "Successfully installed duckdb-2.0.1 pyyaml-6.0.4
+                             task-router-0.3.0"; artifact
+                             /home/bunker-23b11337/tools/venv/bin/router
+  lint                 N/A   no supported lint trigger
+  docker_build         N/A   no Dockerfile trigger
+  compose_config       N/A   no compose file trigger
+  tests                FAIL  rc=1 — 1 failed, 2591 passed, 17 skipped in 2289.06 s.
+                             Failure is HARNESS, not product:
+                             tests/test_tr168_model_uniqueness.py::
+                             test_only_the_five_twin_lines_were_removed_and_survivors_edited
+                             runs `git show 1fcd9aa:data/tables/models.jsonl` with cwd
+                             /home/bunker-23b11337/qa-task-router and exits 128 because the
+                             QA sync ships the tree without .git (the exact defect owned by
+                             QA-TASKROUTER-7, status blocked, blocked_on=other-repo).
+                             The commit DOES exist in the clean clone and in canonical HEAD.
+  act (local CI)       RUNNING at tick end — `DOCKER_HOST=... ~/bin/act --pull -W
+                             ~/qa-act-wf` was still executing a second pytest when the
+                             agent was destroyed. This cell is UNVERIFIED, not passed;
+                             it is independent of the install verdict above.
+
+Installed-executable real use (same agent, before teardown):
+  /home/bunker-23b11337/tools/venv/bin/router --version
+    -> "router: unknown command '--version'" (not documented anywhere in README/docs,
+       so recorded as a usability note only; no row)
+  cd ~/qa-task-router && router spawn P6_DEFAULT --format json --quiet
+    -> head provider=xkiro model=openai/gpt-6-luna usd_1m=0.116;
+       source=data/tables, fallback_used=true;
+       warnings: registry.json missing — using committed data/tables fallback;
+                 spawn ledger NOT WIRED (TR-007 cross-repo).
+    -> This is a working fresh-install consumer path. The xkiro head on a
+       COMMITTED tree corroborates TR-1000976681059311 (the owner's DROPPED
+       ruling is still only in the unstaged working tree); no duplicate row.
+
+Conclusion: INSTALL leg PASS (fresh-install OK + installed executable drives a real
+resolve). The product test cell's single FAIL is harness sync evidence owned by
+QA-TASKROUTER-7, not a new product defect, and is not re-filed. The act leg is
+UNVERIFIED because the agent was destroyed at the tick budget.

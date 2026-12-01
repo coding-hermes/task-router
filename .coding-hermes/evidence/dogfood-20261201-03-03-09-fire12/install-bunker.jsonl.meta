@@ -1,0 +1,11 @@
+agent=23b11337
+server=bunker-las-03
+evidence=/home/kara/task-router/.coding-hermes/evidence/dogfood-20261201-03-03-09-fire12/install-bunker.jsonl
+launched=2026-12-01T12:17:54Z
+keep=0
+project=task-router
+phase=launched
+target=
+runner=
+identity_source=origin-remote
+repo=/home/kara/.hermes/cache/scratch/f12-qa-clone

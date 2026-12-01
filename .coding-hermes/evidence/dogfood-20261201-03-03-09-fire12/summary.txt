@@ -18,11 +18,23 @@ State at close:
   gitreins     .gitreins/tasks.yaml is in an in-flight UU conflict (mtime 06:40,
                sibling gitreins judge processes live, no merge/rebase marker).
                Left untouched; no product path is affected.
-  install leg  covered by inheritance — run-50 battery at 71608737
-               (fresh-install OK duckdb-2.0.1/pyyaml-6.0.4/task-router-0.3.0;
-               tests 1 failed owned by QA-TASKROUTER-14, 958 passed,
-               10 skipped). Product allowlist diff 71608737..HEAD is EMPTY;
-               no battery relaunched, no SKIPPED-install-bunker row due.
+  install leg  EXECUTED this fire on an alternate bunker, because the lane prompt
+               requires it and the harness default (bunker-mvp) is unreachable.
+               bunker-las-03, clean clone at 76c21064, TARGET-BINDING bound,
+               agent 23b11337: fresh-install OK (duckdb-2.0.1 /
+               pyyaml-6.0.4 / task-router-0.3.0; artifact
+               /home/bunker-23b11337/tools/venv/bin/router); lint N/A;
+               docker_build/compose_config N/A; tests FAIL rc=1
+               (1 failed, 2591 passed, 17 skipped in 2289.06 s) at
+               tests/test_tr168_model_uniqueness.py:761 because the QA sync
+               strips .git and the test runs `git show 1fcd9aa:...` — harness
+               evidence owned by QA-TASKROUTER-7, not a product defect.
+               Installed CLI drove `router spawn P6_DEFAULT` successfully
+               (head xkiro/openai/gpt-6-luna; source=data/tables;
+               fallback_used=true). Agent destroyed --force; fresh listing
+               shows no agents; local key removed. The `act` local-CI cell was
+               still running at tick end and is UNVERIFIED, not passed.
+               Details: install-leg.txt + install-bunker.jsonl.
   rows filed   0; no row status changed by this fire
   boardctl validate not re-run (no row appended; the standing baseline of
                legacy event-ordinal errors is unchanged and does not name
