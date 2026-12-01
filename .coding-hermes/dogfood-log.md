@@ -1753,3 +1753,39 @@ captured output; `f7-summary.json` machine-readable), and five `audit` events
 (ids 1794115000000000160-164) on `TR-1000976681059309`,
 `TR-1000976681059311`, `TR-1000976681059313`, `TR-1000976681059-1`, `PERF-4`.
 Memory key: `/dogfood/ticks/task-router/task-router-dogfood-2026-11-30-22-01-19-fire7`.
+## Run 49, fire 7 — push outcome
+
+The records commit **LANDED** on the first attempt. `git push origin main` at
+`0cdcea822e4dc112cd02f49a70bec71794bc58e3` printed, verbatim:
+
+```
+CI GATE: SKIP — CI state unknowable (To get started with GitHub CLI, please run:  gh auth login
+Alternatively, populate the GH_TOKEN environment variable with a GitHub API authentication token.). Proceeding.
+board_commit_boundary_gate: OK (0 completion flip(s) in the diff, all evidence-bound; 0 off-vocabulary priority emission(s))
+=== inv4 (TR-362): diff gate 2dc26201e6c9..0cdcea822e4d ===
+  PASS (0 routable perf-less lanes added/changed)
+To github.com:coding-hermes/task-router.git
+   2dc26201..0cdcea82  main -> main
+```
+
+Verified after the push: `git ls-remote origin refs/heads/main` = `0cdcea82`,
+local `HEAD` = `origin/main` = `0cdcea82`, `rev-list --left-right --count` =
+`0 0`, `git show origin/main:.coding-hermes/dogfood-log.md | grep -c '## Run 49, fire 7'`
+= 1, and `git show origin/main:.coding-hermes/board/events.jsonl | grep -c
+'179411500000000016'` = 5. Nothing was overridden: no `ALLOW_RED_PUSH`, no
+`--no-verify`, no force.
+
+The gate's degradation is the durable risk, not a defect of this fire: the same
+pre-push hook that refused earlier run-49 commits over red CI now prints
+`SKIP — CI state unknowable` whenever `gh` is unauthenticated and lets the push
+through, so a genuinely red main can land in that window. That is an
+operator-facing decision; it is disclosed here rather than worked around.
+
+`boardctl validate` on this board still reports the standing pre-existing
+FAIL — `RESULT: FAIL (465 error(s), 629 warning(s))`, all on old descending
+event-id ordinals — and no error line names any of this fire's five events
+(ids `1794115000000000160`-`164`) or the target rows; the full log is in the
+evidence dir as `validate.log`. The six owner data files
+(`data/lifecycle.jsonl`, `data/state/seed_cache/manifest.json`,
+`data/tables/{model_perf,model_tier,models,providers}.jsonl`) remain modified and
+UNSTAGED — this fire neither read them into a staged commit nor reverted them.
