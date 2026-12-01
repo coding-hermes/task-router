@@ -1912,8 +1912,12 @@ still contributed premium fallback lanes.
 2. The install leg was explicit, not inherited: `bunker-mvp` agent `96af9a35`
    fresh install OK; `tests FAIL` is the known `QA-TASKROUTER-14` CPython 3.12
    `::ffff:127.0.0.1` loopback assertion at `tests/test_metrics_endpoint.py:350`
-   (1 failed, 942 passed, 10 skipped in 626.87 s). Full non-`-x` suite and
-   `act` were still running at evidence collection.
+   (1 failed, 942 passed, 10 skipped in 626.87 s). The battery's final collect
+   also graded `ci-pass FAIL` / `ci-act UNVERIFIED` on the same native failure
+   plus a 1800 s act timeout (`QA-TASKROUTER-20-R2`), and
+   `chaos-disconnect UNVERIFIED` on the known `QA-TASKROUTER-10` / `-16-R2`
+   surface; no new battery row was filed (final `install-bunker.jsonl` sha
+   `6c814ac8…`).
 3. No new perf row: cold seed 50.52 s at loadavg 32.8–45.1 (same mechanism as
    PERF-3 at 93.7–96.8 s/load 48); warm `spawn P1_CODING` 433.9 ms ± 65.9 ms
    on an **empty outcomes store**, so explicitly not a PERF-2 re-measurement.
