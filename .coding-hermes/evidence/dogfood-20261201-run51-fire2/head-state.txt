@@ -1,0 +1,10 @@
+== head state ==
+34701f79a167c3814f43c2106351ef3732f561ef
+e215846ff7fbec8ca77ae111f012aeb1f05245f5
+0	1
+ M data/lifecycle.jsonl
+ M data/tables/model_perf.jsonl
+ M data/tables/model_tier.jsonl
+ M data/tables/models.jsonl
+ M data/tables/providers.jsonl
+?? .coding-hermes/evidence/dogfood-20261201-run51-fire2/

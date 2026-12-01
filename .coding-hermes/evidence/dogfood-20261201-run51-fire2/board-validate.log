@@ -1,0 +1,1100 @@
+board: /home/kara/task-router/.coding-hermes/board (topology A)
+rows: 616 tasks, 1223 events, 3 fixtures, header parsed
+key uniformity: 263/616 rows carry only canon keys; drift 353 row(s): acceptance(89), actor(7), blocked_on(21), board_type(1), body(1), ch_trace(7), ci_run_id(1), closed(1), closed_by_tick(1), closeout(1), closure(3), commit(7), completion_gate(20), created(121), decline(31), evidence_artifact(16), evidence_at(5), evidence_commit(5), evidence_fingerprint(14), evidence_none(2), evidence_run_id(55), files(22), files_to_modify(2), fix_direction(4), goal(11), handoff(1), how_hit(7), initiative(1), kind(2), lane(11), merged(2), model(3), next(1), note(2), notes(48), owner(34), owner_approval(1), progress(1), provider(3), regression_risk(2), related(1), releng_refire_2026_11_15(2), remaining(1), remeasured_2026_11_11(1), reopened_reason(2), resolution(12), restart_evidence(1), result(20), routing(1), started_at(1), summary(1), superseded_reason(1), supersedes(6), tags(29), touched(1), updated(147), verdict(3), verdict_id(2), witness(25) — 0 fixable by 'boardctl update <id> --normalize'
+[warn] tasks.jsonl line 14 (task TR-014): depends_on is not an array (null) — treated as no dependencies
+[warn] tasks.jsonl line 14 (task TR-014): key(s) {notes} outside the declared canon
+[warn] tasks.jsonl line 15 (task TR-015): key(s) {notes} outside the declared canon
+[warn] tasks.jsonl line 16 (task TR-016): key(s) {notes} outside the declared canon
+[warn] tasks.jsonl line 17 (task TR-017): key(s) {notes} outside the declared canon
+[warn] tasks.jsonl line 18 (task TR-018): key(s) {notes} outside the declared canon
+[warn] tasks.jsonl line 19 (task TR-019): key(s) {notes} outside the declared canon
+[warn] tasks.jsonl line 20 (task TR-020): key(s) {notes} outside the declared canon
+[warn] tasks.jsonl line 21 (task TR-021): key(s) {notes} outside the declared canon
+[warn] tasks.jsonl line 22 (task TR-022): key(s) {notes} outside the declared canon
+[warn] tasks.jsonl line 29 (task TR-029): key(s) {notes} outside the declared canon
+[warn] tasks.jsonl line 30 (task TR-030): key(s) {notes} outside the declared canon
+[warn] tasks.jsonl line 31 (task TR-031): key(s) {notes} outside the declared canon
+[warn] tasks.jsonl line 32 (task TR-032): key(s) {notes} outside the declared canon
+[warn] tasks.jsonl line 33 (task TR-033): key(s) {notes} outside the declared canon
+[warn] tasks.jsonl line 34 (task TR-034): key(s) {notes} outside the declared canon
+[warn] tasks.jsonl line 35 (task TR-035): key(s) {notes} outside the declared canon
+[warn] tasks.jsonl line 36 (task TR-036): key(s) {notes} outside the declared canon
+[warn] tasks.jsonl line 37 (task TR-037): key(s) {notes} outside the declared canon
+[warn] tasks.jsonl line 38 (task TR-038): key(s) {notes} outside the declared canon
+[warn] tasks.jsonl line 39 (task TR-039): key(s) {notes} outside the declared canon
+[warn] tasks.jsonl line 40 (task TR-040): key(s) {notes} outside the declared canon
+[warn] tasks.jsonl line 41 (task TR-041): key(s) {notes} outside the declared canon
+[warn] tasks.jsonl line 42 (task TR-042): key(s) {notes} outside the declared canon
+[warn] tasks.jsonl line 43 (task TR-044): key(s) {notes} outside the declared canon
+[warn] tasks.jsonl line 44 (task TR-045): key(s) {notes} outside the declared canon
+[warn] tasks.jsonl line 45 (task TR-047): key(s) {notes} outside the declared canon
+[warn] tasks.jsonl line 46 (task TR-048): key(s) {notes} outside the declared canon
+[warn] tasks.jsonl line 47 (task TR-051): key(s) {notes} outside the declared canon
+[warn] tasks.jsonl line 48 (task TR-052): key(s) {notes} outside the declared canon
+[warn] tasks.jsonl line 49 (task TR-053): key(s) {notes} outside the declared canon
+[warn] tasks.jsonl line 50 (task TR-054): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 50 (task TR-054): key(s) {created, updated} outside the declared canon
+[warn] tasks.jsonl line 51 (task TR-055): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 51 (task TR-055): key(s) {created, notes, updated} outside the declared canon
+[warn] tasks.jsonl line 52 (task TR-056): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 52 (task TR-056): key(s) {created, updated} outside the declared canon
+[warn] tasks.jsonl line 53 (task TR-057): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 53 (task TR-057): key(s) {created, updated} outside the declared canon
+[warn] tasks.jsonl line 54 (task TR-058): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 54 (task TR-058): key(s) {created, updated} outside the declared canon
+[warn] tasks.jsonl line 55 (task TR-059): title carries "P1" but priority is "P2" — the priority field wins; rewrite the title with 'boardctl update TR-059 --title', or fix the field with 'boardctl update TR-059 --priority <Pn>', or re-file the row with 'boardctl create --id TR-059 --force --priority <Pn>' if it should be re-filed
+[warn] tasks.jsonl line 55 (task TR-059): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 55 (task TR-059): key(s) {created, updated} outside the declared canon
+[warn] tasks.jsonl line 56 (task TR-060): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 56 (task TR-060): key(s) {created, updated} outside the declared canon
+[warn] tasks.jsonl line 57 (task TR-062): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 57 (task TR-062): key(s) {created, updated} outside the declared canon
+[warn] tasks.jsonl line 58 (task TR-063): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 58 (task TR-063): key(s) {created, updated} outside the declared canon
+[warn] tasks.jsonl line 59 (task TR-064): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 59 (task TR-064): key(s) {created, evidence_at, evidence_commit, evidence_run_id, updated} outside the declared canon
+[warn] tasks.jsonl line 60 (task TR-066): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 60 (task TR-066): key(s) {created, evidence_at, evidence_commit, evidence_run_id, updated} outside the declared canon
+[warn] tasks.jsonl line 61 (task TR-067): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 61 (task TR-067): key(s) {created, evidence_at, evidence_commit, evidence_run_id, updated} outside the declared canon
+[warn] tasks.jsonl line 62 (task TR-065): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 62 (task TR-065): key(s) {created, evidence_at, evidence_commit, evidence_run_id, reopened_reason, updated} outside the declared canon
+[warn] tasks.jsonl line 63 (task TR-050): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 63 (task TR-050): key(s) {created, updated} outside the declared canon
+[warn] tasks.jsonl line 64 (task TR-068): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 64 (task TR-068): key(s) {created, updated} outside the declared canon
+[warn] tasks.jsonl line 65 (task TR-049): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 65 (task TR-049): key(s) {created, reopened_reason, updated} outside the declared canon
+[warn] tasks.jsonl line 66 (task TR-070): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 66 (task TR-070): key(s) {created, updated} outside the declared canon
+[warn] tasks.jsonl line 67 (task TR-071): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 67 (task TR-071): key(s) {created, updated} outside the declared canon
+[warn] tasks.jsonl line 68 (task TR-072): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 68 (task TR-072): key(s) {created, updated} outside the declared canon
+[warn] tasks.jsonl line 69 (task TR-073): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 69 (task TR-073): key(s) {created, updated} outside the declared canon
+[warn] tasks.jsonl line 70 (task TR-074): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 70 (task TR-074): key(s) {created, updated} outside the declared canon
+[warn] tasks.jsonl line 71 (task TR-075): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 71 (task TR-075): key(s) {created, updated} outside the declared canon
+[warn] tasks.jsonl line 72 (task TR-069): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 72 (task TR-069): key(s) {created, updated} outside the declared canon
+[warn] tasks.jsonl line 73 (task TR-076): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 73 (task TR-076): key(s) {created, updated} outside the declared canon
+[warn] tasks.jsonl line 74 (task TR-043): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 74 (task TR-043): key(s) {created, updated} outside the declared canon
+[warn] tasks.jsonl line 75 (task TR-046): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 75 (task TR-046): key(s) {created, updated} outside the declared canon
+[warn] tasks.jsonl line 76 (task TR-061): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 76 (task TR-061): key(s) {created, notes, updated} outside the declared canon
+[warn] tasks.jsonl line 77 (task TR-078): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 77 (task TR-078): key(s) {created, updated} outside the declared canon
+[warn] tasks.jsonl line 78 (task TR-077): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 78 (task TR-077): key(s) {created, updated} outside the declared canon
+[warn] tasks.jsonl line 79 (task TR-079): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 79 (task TR-079): key(s) {created, updated} outside the declared canon
+[warn] tasks.jsonl line 80 (task TR-080): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 81 (task TR-081): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 82 (task TR-082): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 83 (task TR-083): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 84 (task TR-084): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 85 (task TR-085): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 86 (task TR-086): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 87 (task TR-087): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 88 (task TR-088): key(s) {actor} outside the declared canon
+[warn] tasks.jsonl line 89 (task TR-089): key(s) {actor} outside the declared canon
+[warn] tasks.jsonl line 90 (task TR-090): key(s) {actor} outside the declared canon
+[warn] tasks.jsonl line 91 (task TR-091): key(s) {actor} outside the declared canon
+[warn] tasks.jsonl line 92 (task TR-092): key(s) {actor} outside the declared canon
+[warn] tasks.jsonl line 93 (task TR-093): key(s) {actor} outside the declared canon
+[warn] tasks.jsonl line 94 (task TR-094): key(s) {actor} outside the declared canon
+[warn] tasks.jsonl line 95 (task TR-095): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 95 (task TR-095): key(s) {created, updated} outside the declared canon
+[warn] tasks.jsonl line 96 (task TR-096): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 96 (task TR-096): key(s) {created, updated} outside the declared canon
+[warn] tasks.jsonl line 97 (task TR-097): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 97 (task TR-097): key(s) {created, updated} outside the declared canon
+[warn] tasks.jsonl line 98 (task TR-098): key(s) {notes} outside the declared canon
+[warn] tasks.jsonl line 99 (task TR-099): key(s) {notes} outside the declared canon
+[warn] tasks.jsonl line 100 (task TR-100): key(s) {notes} outside the declared canon
+[warn] tasks.jsonl line 101 (task TR-101): key(s) {evidence_at, evidence_commit, evidence_run_id, updated} outside the declared canon
+[warn] tasks.jsonl line 104 (task TR-104): key(s) {notes} outside the declared canon
+[warn] tasks.jsonl line 105 (task TR-105): key(s) {notes} outside the declared canon
+[warn] tasks.jsonl line 106 (task TR-106): key(s) {notes} outside the declared canon
+[warn] tasks.jsonl line 107 (task TR-107): key(s) {notes, updated} outside the declared canon
+[warn] tasks.jsonl line 108 (task TR-108): key(s) {notes, updated} outside the declared canon
+[warn] tasks.jsonl line 109 (task TR-109): key(s) {notes} outside the declared canon
+[warn] tasks.jsonl line 112 (task TR-112): title carries "P0" but priority is "P2" — the priority field wins; rewrite the title with 'boardctl update TR-112 --title', or fix the field with 'boardctl update TR-112 --priority <Pn>', or re-file the row with 'boardctl create --id TR-112 --force --priority <Pn>' if it should be re-filed
+[warn] tasks.jsonl line 112 (task TR-112): title carries "P3" but priority is "P2" — the priority field wins; rewrite the title with 'boardctl update TR-112 --title', or fix the field with 'boardctl update TR-112 --priority <Pn>', or re-file the row with 'boardctl create --id TR-112 --force --priority <Pn>' if it should be re-filed
+[warn] tasks.jsonl line 115 (task TR-115): key(s) {evidence_run_id, resolution, updated} outside the declared canon
+[warn] tasks.jsonl line 116 (task TR-116): key(s) {resolution, updated} outside the declared canon
+[warn] tasks.jsonl line 117 (task TR-117): key(s) {blocked_on, decline, next, progress, resolution, updated} outside the declared canon
+[warn] tasks.jsonl line 123 (task TR-124): status "done" is a read alias for "complete" — canonicalize with 'boardctl update TR-124 --normalize'
+[warn] tasks.jsonl line 123 (task TR-124): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 123 (task TR-124): key(s) {commit, created, note, tags, updated, verdict} outside the declared canon
+[warn] tasks.jsonl line 124 (task TR-125): key(s) {updated} outside the declared canon
+[warn] tasks.jsonl line 131 (task TR-132): status "done" is a read alias for "complete" — canonicalize with 'boardctl update TR-132 --normalize'
+[warn] tasks.jsonl line 131 (task TR-132): key(s) {commit, note} outside the declared canon
+[warn] tasks.jsonl line 134 (task TR-135): status "done" is a read alias for "complete" — canonicalize with 'boardctl update TR-135 --normalize'
+[warn] tasks.jsonl line 138 (task TR-139): title carries "P0" but priority is "P1" — the priority field wins; rewrite the title with 'boardctl update TR-139 --title', or fix the field with 'boardctl update TR-139 --priority <Pn>', or re-file the row with 'boardctl create --id TR-139 --force --priority <Pn>' if it should be re-filed
+[warn] tasks.jsonl line 147 (task TR-148): key(s) {updated} outside the declared canon
+[warn] tasks.jsonl line 148 (task TR-149): key(s) {files, owner} outside the declared canon
+[warn] tasks.jsonl line 149 (task TR-150): key(s) {files, owner} outside the declared canon
+[warn] tasks.jsonl line 150 (task TR-151): key(s) {files, owner} outside the declared canon
+[warn] tasks.jsonl line 151 (task TR-152): key(s) {files, owner} outside the declared canon
+[warn] tasks.jsonl line 152 (task TR-153): key(s) {files, owner} outside the declared canon
+[warn] tasks.jsonl line 153 (task TR-154): key(s) {files, owner} outside the declared canon
+[warn] tasks.jsonl line 154 (task TR-155): key(s) {files, owner} outside the declared canon
+[warn] tasks.jsonl line 155 (task TR-156): key(s) {files, owner} outside the declared canon
+[warn] tasks.jsonl line 156 (task TR-157): key(s) {files, owner} outside the declared canon
+[warn] tasks.jsonl line 157 (task TR-158): key(s) {files, owner} outside the declared canon
+[warn] tasks.jsonl line 158 (task TR-159): key(s) {files, owner} outside the declared canon
+[warn] tasks.jsonl line 159 (task TR-160): key(s) {files, owner} outside the declared canon
+[warn] tasks.jsonl line 160 (task TR-161): key(s) {files, owner} outside the declared canon
+[warn] tasks.jsonl line 161 (task TR-162): key(s) {files, owner} outside the declared canon
+[warn] tasks.jsonl line 165 (task TR-166): status "done" is a read alias for "complete" — canonicalize with 'boardctl update TR-166 --normalize'
+[warn] tasks.jsonl line 165 (task TR-166): key(s) {resolution} outside the declared canon
+[warn] tasks.jsonl line 167 (task TR-168): key(s) {blocked_on} outside the declared canon
+[warn] tasks.jsonl line 168 (task TR-169): key(s) {files, owner, updated} outside the declared canon
+[warn] tasks.jsonl line 169 (task TR-170): key(s) {files, owner} outside the declared canon
+[warn] tasks.jsonl line 170 (task TR-171): key(s) {files, owner} outside the declared canon
+[warn] tasks.jsonl line 171 (task TR-172): key(s) {files, owner} outside the declared canon
+[warn] tasks.jsonl line 172 (task TR-173): key(s) {files, owner} outside the declared canon
+[warn] tasks.jsonl line 173 (task TR-174): key(s) {files, owner} outside the declared canon
+[warn] tasks.jsonl line 175 (task TR-176): key(s) {files, owner} outside the declared canon
+[warn] tasks.jsonl line 176 (task TR-177): key(s) {files, owner, verdict} outside the declared canon
+[warn] tasks.jsonl line 181 (task TR-183): key(s) {verdict_id} outside the declared canon
+[warn] tasks.jsonl line 183 (task TR-185): status "done" is a read alias for "complete" — canonicalize with 'boardctl update TR-185 --normalize'
+[warn] tasks.jsonl line 183 (task TR-185): key(s) {closed, commit} outside the declared canon
+[warn] tasks.jsonl line 184 (task TR-186): key(s) {tags} outside the declared canon
+[warn] tasks.jsonl line 185 (task TR-188): key(s) {tags} outside the declared canon
+[warn] tasks.jsonl line 186 (task TR-189): key(s) {tags} outside the declared canon
+[warn] tasks.jsonl line 187 (task TR-190): key(s) {tags} outside the declared canon
+[warn] tasks.jsonl line 188 (task TR-191): key(s) {tags} outside the declared canon
+[warn] tasks.jsonl line 189 (task TR-192): key(s) {tags} outside the declared canon
+[warn] tasks.jsonl line 190 (task TR-193): status "done" is a read alias for "complete" — canonicalize with 'boardctl update TR-193 --normalize'
+[warn] tasks.jsonl line 190 (task TR-193): key(s) {commit, tags} outside the declared canon
+[warn] tasks.jsonl line 191 (task TR-196): key(s) {tags} outside the declared canon
+[warn] tasks.jsonl line 192 (task TR-197): key(s) {tags} outside the declared canon
+[warn] tasks.jsonl line 193 (task TR-198): key(s) {tags, updated} outside the declared canon
+[warn] tasks.jsonl line 194 (task TR-199): key(s) {blocked_on, tags} outside the declared canon
+[warn] tasks.jsonl line 195 (task TR-200): key(s) {tags} outside the declared canon
+[warn] tasks.jsonl line 196 (task TR-201): key(s) {ch_trace, tags} outside the declared canon
+[warn] tasks.jsonl line 197 (task TR-202): key(s) {tags, updated} outside the declared canon
+[warn] tasks.jsonl line 198 (task TR-203): guard_result "PASS (tests leg): guard pytest 1417 passed / 1 skipped. CI-gate leg refused on INHERITED red: newest completed run 36807038103 is for 65f19e9 (foreman partial fix), which failed exactly the 4 absent-state tests this commit restores (test_absent_state_is_fail_closed_all_excluded, test_fallback_not_needed_when_deepseek_is_normal_hop, test_soft_gate_default_off_does_not_exclude_busy_models, test_missing_all_state_files_reported). Pushed with ALLOW_RED_PUSH=1 per the hook doctrine (\"fix it, or proceed deliberately\") — the landing IS the fix; CI on the new tip expected green." is free-form — not in the guard_result vocabulary {PASS,FAIL,SKIP} (valid: that vocabulary or the structured form {"status":"pass|fail|skip|pending","details":"<prose>"}; writes now enforce this; hand-edit the row or rewrite via boardctl update)
+[warn] tasks.jsonl line 198 (task TR-203): key(s) {notes, tags, updated} outside the declared canon
+[warn] tasks.jsonl line 199 (task TR-204): key(s) {notes, tags} outside the declared canon
+[warn] tasks.jsonl line 200 (task TR-205): status "done" is a read alias for "complete" — canonicalize with 'boardctl update TR-205 --normalize'
+[warn] tasks.jsonl line 201 (task TR-206): key(s) {goal, owner, tags} outside the declared canon
+[warn] tasks.jsonl line 202 (task TR-207): guard_result "N/A" is free-form — not in the guard_result vocabulary {PASS,FAIL,SKIP} (valid: that vocabulary or the structured form {"status":"pass|fail|skip|pending","details":"<prose>"}; writes now enforce this; hand-edit the row or rewrite via boardctl update)
+[warn] tasks.jsonl line 202 (task TR-207): ci_result "N/A" is free-form — not in the ci_result vocabulary {GREEN,RED,SKIP} (valid: that vocabulary or the structured form {"status":"pass|fail|skip|pending","details":"<prose>"}; writes now enforce this; hand-edit the row or rewrite via boardctl update)
+[warn] tasks.jsonl line 202 (task TR-207): key(s) {goal, owner, tags} outside the declared canon
+[warn] tasks.jsonl line 203 (task TR-209): key(s) {goal, owner, tags} outside the declared canon
+[warn] tasks.jsonl line 204 (task TR-210): key(s) {goal, owner, tags} outside the declared canon
+[warn] tasks.jsonl line 205 (task TR-211): key(s) {goal, owner, tags} outside the declared canon
+[warn] tasks.jsonl line 206 (task TR-212): key(s) {goal, owner, tags} outside the declared canon
+[warn] tasks.jsonl line 207 (task TR-213): status "done" is a read alias for "complete" — canonicalize with 'boardctl update TR-213 --normalize'
+[warn] tasks.jsonl line 207 (task TR-213): key(s) {goal, owner, tags} outside the declared canon
+[warn] tasks.jsonl line 208 (task TR-214): key(s) {goal, owner, tags} outside the declared canon
+[warn] tasks.jsonl line 209 (task TR-215): key(s) {acceptance, completion_gate, evidence_run_id, goal, owner, result, tags, witness} outside the declared canon
+[warn] tasks.jsonl line 210 (task TR-216): key(s) {acceptance, completion_gate, goal, owner, tags} outside the declared canon
+[warn] tasks.jsonl line 211 (task TR-217): key(s) {acceptance} outside the declared canon
+[warn] tasks.jsonl line 212 (task TR-218): key(s) {acceptance, decline} outside the declared canon
+[warn] tasks.jsonl line 213 (task TR-219): key(s) {acceptance, decline} outside the declared canon
+[warn] tasks.jsonl line 214 (task TR-220): key(s) {goal, owner, started_at, tags} outside the declared canon
+[warn] tasks.jsonl line 218 (task TR-224): key(s) {acceptance, result, witness} outside the declared canon
+[warn] tasks.jsonl line 219 (task TR-225): updated_at unparseable "2026-11-07T03:58Z" — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable updated_at
+[warn] tasks.jsonl line 219 (task TR-225): key(s) {blocked_on, closeout, decline, evidence_run_id, updated} outside the declared canon
+[warn] tasks.jsonl line 220 (task TR-226): key(s) {blocked_on, decline} outside the declared canon
+[warn] tasks.jsonl line 229 (task TR-235): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 229 (task TR-235): key(s) {created, updated} outside the declared canon
+[warn] tasks.jsonl line 230 (task TR-236): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 230 (task TR-236): key(s) {created, updated} outside the declared canon
+[warn] tasks.jsonl line 231 (task TR-237): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 231 (task TR-237): key(s) {created, updated} outside the declared canon
+[warn] tasks.jsonl line 232 (task TR-238): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 232 (task TR-238): key(s) {acceptance, created, evidence_run_id, handoff, updated} outside the declared canon
+[warn] tasks.jsonl line 233 (task TR-239): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 233 (task TR-239): key(s) {created, updated} outside the declared canon
+[warn] tasks.jsonl line 234 (task TR-240): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 234 (task TR-240): key(s) {closure, created, updated} outside the declared canon
+[warn] tasks.jsonl line 235 (task TR-1000657714383498): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 235 (task TR-1000657714383498): key(s) {created, decline, updated} outside the declared canon
+[warn] tasks.jsonl line 236 (task TR-241): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 236 (task TR-241): key(s) {closure, created, updated} outside the declared canon
+[warn] tasks.jsonl line 237 (task TR-242): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 237 (task TR-242): key(s) {closure, created, updated} outside the declared canon
+[warn] tasks.jsonl line 240 (task TR-245): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 240 (task TR-245): key(s) {created, updated} outside the declared canon
+[warn] tasks.jsonl line 241 (task TR-246): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 241 (task TR-246): key(s) {acceptance, blocked_on, created, decline, remeasured_2026_11_11, updated} outside the declared canon
+[warn] tasks.jsonl line 242 (task TR-247): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 242 (task TR-247): key(s) {created, updated} outside the declared canon
+[warn] tasks.jsonl line 244 (task TR-249): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 244 (task TR-249): key(s) {created, updated} outside the declared canon
+[warn] tasks.jsonl line 245 (task TR-250): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 245 (task TR-250): key(s) {created, updated} outside the declared canon
+[warn] tasks.jsonl line 246 (task TR-251): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 246 (task TR-251): key(s) {created, updated} outside the declared canon
+[warn] tasks.jsonl line 247 (task TR-252): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 247 (task TR-252): key(s) {acceptance, created, updated} outside the declared canon
+[warn] tasks.jsonl line 248 (task TR-254): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 248 (task TR-254): updated_at unparseable "2026-10-21" — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable updated_at
+[warn] tasks.jsonl line 248 (task TR-254): key(s) {acceptance, created, evidence_run_id, updated} outside the declared canon
+[warn] tasks.jsonl line 249 (task TR-253): key(s) {created, updated} outside the declared canon
+[warn] tasks.jsonl line 252 (task TR-257): key(s) {acceptance, completion_gate, evidence_run_id, result, witness} outside the declared canon
+[warn] tasks.jsonl line 253 (task TR-194): key(s) {tags} outside the declared canon
+[error] tasks.jsonl line 254 (task TR-1000657714383499): status "superseded" not in vocabulary {blocked,complete,failed,in_progress,pending,review} (accepted read aliases: closed->complete, completed->complete, done->complete, in-progress->in_progress, in_progress->in_progress, inprogress->in_progress, open->pending, reopen->pending, reopened->pending, todo->pending)
+[warn] tasks.jsonl line 254 (task TR-1000657714383499): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 254 (task TR-1000657714383499): key(s) {created, superseded_reason, updated} outside the declared canon
+[warn] tasks.jsonl line 255 (task TR-258): status "done" is a read alias for "complete" — canonicalize with 'boardctl update TR-258 --normalize'
+[warn] tasks.jsonl line 255 (task TR-258): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 255 (task TR-258): key(s) {commit, created, updated} outside the declared canon
+[warn] tasks.jsonl line 257 (task TR-1000657714383500): key(s) {acceptance, decline} outside the declared canon
+[warn] tasks.jsonl line 259 (task TR-261): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 259 (task TR-261): key(s) {created, decline, updated} outside the declared canon
+[warn] tasks.jsonl line 261 (task TR-263): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 261 (task TR-263): key(s) {created, updated} outside the declared canon
+[warn] tasks.jsonl line 262 (task TR-264): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 262 (task TR-264): key(s) {created, notes, updated} outside the declared canon
+[warn] tasks.jsonl line 263 (task TR-265): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 263 (task TR-265): key(s) {acceptance, created, updated} outside the declared canon
+[warn] tasks.jsonl line 264 (task TR-266): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 264 (task TR-266): key(s) {acceptance, blocked_on, created, decline, updated} outside the declared canon
+[warn] tasks.jsonl line 265 (task TR-267): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 265 (task TR-267): key(s) {ch_trace, created, updated} outside the declared canon
+[warn] tasks.jsonl line 266 (task TR-268): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 266 (task TR-268): key(s) {ch_trace, created, updated} outside the declared canon
+[warn] tasks.jsonl line 267 (task TR-269): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 267 (task TR-269): key(s) {created, resolution, updated} outside the declared canon
+[warn] tasks.jsonl line 268 (task TR-270): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 268 (task TR-270): key(s) {acceptance, created, result, updated} outside the declared canon
+[warn] tasks.jsonl line 269 (task TR-271): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 269 (task TR-271): key(s) {acceptance, created, updated} outside the declared canon
+[warn] tasks.jsonl line 270 (task TR-272): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 270 (task TR-272): key(s) {acceptance, created, updated} outside the declared canon
+[warn] tasks.jsonl line 271 (task TR-273): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 271 (task TR-273): key(s) {acceptance, created, updated} outside the declared canon
+[warn] tasks.jsonl line 272 (task TR-274): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 272 (task TR-274): key(s) {acceptance, completion_gate, created, evidence_run_id, result, updated, witness} outside the declared canon
+[warn] tasks.jsonl line 273 (task TR-276): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 273 (task TR-276): key(s) {acceptance, created, updated} outside the declared canon
+[warn] tasks.jsonl line 274 (task TR-275): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 274 (task TR-275): key(s) {acceptance, created, updated} outside the declared canon
+[warn] tasks.jsonl line 275 (task TR-277): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 275 (task TR-277): key(s) {created, resolution, updated} outside the declared canon
+[warn] tasks.jsonl line 276 (task TR-278): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 276 (task TR-278): key(s) {acceptance, created, updated} outside the declared canon
+[warn] tasks.jsonl line 277 (task TR-279): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 277 (task TR-279): key(s) {acceptance, created, updated} outside the declared canon
+[warn] tasks.jsonl line 278 (task TR-280): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 278 (task TR-280): key(s) {acceptance, created, updated} outside the declared canon
+[warn] tasks.jsonl line 279 (task TR-281): status "closed" is a read alias for "complete" — canonicalize with 'boardctl update TR-281 --normalize'
+[warn] tasks.jsonl line 279 (task TR-281): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 279 (task TR-281): key(s) {created, updated} outside the declared canon
+[warn] tasks.jsonl line 280 (task TR-282): ci_result "PENDING_EXACT_HEAD" is free-form — not in the ci_result vocabulary {GREEN,RED,SKIP} (valid: that vocabulary or the structured form {"status":"pass|fail|skip|pending","details":"<prose>"}; writes now enforce this; hand-edit the row or rewrite via boardctl update)
+[warn] tasks.jsonl line 280 (task TR-282): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 280 (task TR-282): key(s) {created, updated} outside the declared canon
+[warn] tasks.jsonl line 281 (task TR-285): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 281 (task TR-285): key(s) {created, resolution, updated} outside the declared canon
+[warn] tasks.jsonl line 282 (task TR-286): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 282 (task TR-286): key(s) {created, resolution, updated, witness} outside the declared canon
+[warn] tasks.jsonl line 283 (task TR-288): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 283 (task TR-288): key(s) {created, merged, supersedes, updated} outside the declared canon
+[warn] tasks.jsonl line 284 (task TR-289): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 284 (task TR-289): key(s) {created, updated} outside the declared canon
+[warn] tasks.jsonl line 285 (task TR-290): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 285 (task TR-290): key(s) {created, evidence_run_id, updated} outside the declared canon
+[warn] tasks.jsonl line 286 (task TR-291): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 286 (task TR-291): key(s) {ch_trace, created, resolution, updated} outside the declared canon
+[warn] tasks.jsonl line 287 (task TR-293): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 287 (task TR-293): key(s) {acceptance, created, updated} outside the declared canon
+[warn] tasks.jsonl line 288 (task TR-294): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 288 (task TR-294): key(s) {blocked_on, created, decline, remaining, restart_evidence, updated} outside the declared canon
+[warn] tasks.jsonl line 289 (task TR-300): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 289 (task TR-300): key(s) {created, resolution, updated} outside the declared canon
+[warn] tasks.jsonl line 290 (task TR-1000529598784699): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 290 (task TR-1000529598784699): key(s) {ch_trace, created, resolution, supersedes, updated} outside the declared canon
+[warn] tasks.jsonl line 291 (task TR-297): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 291 (task TR-297): key(s) {created, updated} outside the declared canon
+[warn] tasks.jsonl line 292 (task TR-1000253612196962): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 292 (task TR-1000253612196962): key(s) {completion_gate, created, evidence_run_id, result, supersedes, updated, witness} outside the declared canon
+[warn] tasks.jsonl line 293 (task TR-296): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 293 (task TR-296): key(s) {created, decline, updated} outside the declared canon
+[warn] tasks.jsonl line 294 (task TR-292): status "done" is a read alias for "complete" — canonicalize with 'boardctl update TR-292 --normalize'
+[warn] tasks.jsonl line 294 (task TR-292): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 294 (task TR-292): key(s) {commit, created, updated} outside the declared canon
+[warn] tasks.jsonl line 295 (task TR-298): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 295 (task TR-298): key(s) {created, updated} outside the declared canon
+[warn] tasks.jsonl line 296 (task TR-284): title carries "P4" but priority is "P0" — the priority field wins; rewrite the title with 'boardctl update TR-284 --title', or fix the field with 'boardctl update TR-284 --priority <Pn>', or re-file the row with 'boardctl create --id TR-284 --force --priority <Pn>' if it should be re-filed
+[warn] tasks.jsonl line 296 (task TR-284): depends_on is not an array (null) — treated as no dependencies
+[warn] tasks.jsonl line 296 (task TR-284): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 297 (task TR-1000269972625985): title carries "P1" but priority is "P0" — the priority field wins; rewrite the title with 'boardctl update TR-1000269972625985 --title', or fix the field with 'boardctl update TR-1000269972625985 --priority <Pn>', or re-file the row with 'boardctl create --id TR-1000269972625985 --force --priority <Pn>' if it should be re-filed
+[warn] tasks.jsonl line 297 (task TR-1000269972625985): key(s) {supersedes, updated} outside the declared canon
+[warn] tasks.jsonl line 298 (task TR-1000057325184402): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 298 (task TR-1000057325184402): key(s) {supersedes} outside the declared canon
+[warn] tasks.jsonl line 299 (task TR-318): title carries "P4" but priority is "P1" — the priority field wins; rewrite the title with 'boardctl update TR-318 --title', or fix the field with 'boardctl update TR-318 --priority <Pn>', or re-file the row with 'boardctl create --id TR-318 --force --priority <Pn>' if it should be re-filed
+[warn] tasks.jsonl line 300 (task TR-283): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 301 (task TR-299): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 302 (task TR-295): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 302 (task TR-295): key(s) {created, updated} outside the declared canon
+[warn] tasks.jsonl line 303 (task TR-287): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 303 (task TR-287): key(s) {ch_trace, commit, created, updated} outside the declared canon
+[warn] tasks.jsonl line 304 (task TR-1000518706784133): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 304 (task TR-1000518706784133): key(s) {ch_trace} outside the declared canon
+[warn] tasks.jsonl line 305 (task TR-187): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 305 (task TR-187): key(s) {updated} outside the declared canon
+[warn] tasks.jsonl line 306 (task TR-208): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 306 (task TR-208): key(s) {updated} outside the declared canon
+[warn] tasks.jsonl line 307 (task TR-195): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 307 (task TR-195): key(s) {updated} outside the declared canon
+[warn] tasks.jsonl line 309 (task TR-319): key(s) {acceptance, how_hit} outside the declared canon
+[warn] tasks.jsonl line 310 (task TR-320): key(s) {acceptance, how_hit} outside the declared canon
+[warn] tasks.jsonl line 311 (task TR-321): key(s) {acceptance, how_hit, updated} outside the declared canon
+[warn] tasks.jsonl line 312 (task TR-322): key(s) {how_hit, merged} outside the declared canon
+[warn] tasks.jsonl line 313 (task TR-323): key(s) {how_hit} outside the declared canon
+[warn] tasks.jsonl line 314 (task TR-324): depends_on is not an array (null) — treated as no dependencies
+[warn] tasks.jsonl line 315 (task TR-325): depends_on is not an array (null) — treated as no dependencies
+[warn] tasks.jsonl line 315 (task TR-325): key(s) {acceptance, evidence_run_id} outside the declared canon
+[warn] tasks.jsonl line 316 (task TR-326): depends_on is not an array (null) — treated as no dependencies
+[warn] tasks.jsonl line 316 (task TR-326): key(s) {evidence_run_id, resolution} outside the declared canon
+[warn] tasks.jsonl line 317 (task TR-339): updated_at unparseable "2026-10-17" — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable updated_at
+[warn] tasks.jsonl line 317 (task TR-339): key(s) {fix_direction, verdict_id} outside the declared canon
+[warn] tasks.jsonl line 318 (task TR-1000976681059240): status "done" is a read alias for "complete" — canonicalize with 'boardctl update TR-1000976681059240 --normalize'
+[warn] tasks.jsonl line 318 (task TR-1000976681059240): key(s) {acceptance, model, provider} outside the declared canon
+[warn] tasks.jsonl line 319 (task INT-CI-0000000003): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 319 (task INT-CI-0000000003): key(s) {closed_by_tick, completion_gate, created, evidence_run_id, result, witness} outside the declared canon
+[warn] tasks.jsonl line 320 (task INT-CI-1): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 320 (task INT-CI-1): key(s) {created, evidence_none, updated} outside the declared canon
+[warn] tasks.jsonl line 321 (task INT-CI-2): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 321 (task INT-CI-2): key(s) {created, evidence_none, updated} outside the declared canon
+[warn] tasks.jsonl line 322 (task SUP-DEPS-20261018-TR): key(s) {acceptance, completion_gate, evidence_run_id, result, witness} outside the declared canon
+[warn] tasks.jsonl line 323 (task DOC-5): title carries "P4" but priority is "P3" — the priority field wins; rewrite the title with 'boardctl update DOC-5 --title', or fix the field with 'boardctl update DOC-5 --priority <Pn>', or re-file the row with 'boardctl create --id DOC-5 --force --priority <Pn>' if it should be re-filed
+[warn] tasks.jsonl line 323 (task DOC-5): key(s) {acceptance} outside the declared canon
+[warn] tasks.jsonl line 324 (task DOC-6): title carries "P4" but priority is "P3" — the priority field wins; rewrite the title with 'boardctl update DOC-6 --title', or fix the field with 'boardctl update DOC-6 --priority <Pn>', or re-file the row with 'boardctl create --id DOC-6 --force --priority <Pn>' if it should be re-filed
+[warn] tasks.jsonl line 324 (task DOC-6): key(s) {acceptance} outside the declared canon
+[warn] tasks.jsonl line 325 (task DOC-7): title carries "P4" but priority is "P3" — the priority field wins; rewrite the title with 'boardctl update DOC-7 --title', or fix the field with 'boardctl update DOC-7 --priority <Pn>', or re-file the row with 'boardctl create --id DOC-7 --force --priority <Pn>' if it should be re-filed
+[warn] tasks.jsonl line 325 (task DOC-7): key(s) {acceptance} outside the declared canon
+[warn] tasks.jsonl line 326 (task DOC-8): title carries "P4" but priority is "P3" — the priority field wins; rewrite the title with 'boardctl update DOC-8 --title', or fix the field with 'boardctl update DOC-8 --priority <Pn>', or re-file the row with 'boardctl create --id DOC-8 --force --priority <Pn>' if it should be re-filed
+[warn] tasks.jsonl line 326 (task DOC-8): key(s) {acceptance} outside the declared canon
+[warn] tasks.jsonl line 327 (task DOC-9): title carries "P4" but priority is "P3" — the priority field wins; rewrite the title with 'boardctl update DOC-9 --title', or fix the field with 'boardctl update DOC-9 --priority <Pn>', or re-file the row with 'boardctl create --id DOC-9 --force --priority <Pn>' if it should be re-filed
+[warn] tasks.jsonl line 327 (task DOC-9): key(s) {acceptance} outside the declared canon
+[warn] tasks.jsonl line 328 (task DOC-10): title carries "P4" but priority is "P3" — the priority field wins; rewrite the title with 'boardctl update DOC-10 --title', or fix the field with 'boardctl update DOC-10 --priority <Pn>', or re-file the row with 'boardctl create --id DOC-10 --force --priority <Pn>' if it should be re-filed
+[warn] tasks.jsonl line 328 (task DOC-10): key(s) {acceptance} outside the declared canon
+[warn] tasks.jsonl line 329 (task DOC-11): title carries "P4" but priority is "P3" — the priority field wins; rewrite the title with 'boardctl update DOC-11 --title', or fix the field with 'boardctl update DOC-11 --priority <Pn>', or re-file the row with 'boardctl create --id DOC-11 --force --priority <Pn>' if it should be re-filed
+[warn] tasks.jsonl line 329 (task DOC-11): key(s) {acceptance} outside the declared canon
+[warn] tasks.jsonl line 330 (task DOC-12): title carries "P5" but priority is "P3" — the priority field wins; rewrite the title with 'boardctl update DOC-12 --title', or fix the field with 'boardctl update DOC-12 --priority <Pn>', or re-file the row with 'boardctl create --id DOC-12 --force --priority <Pn>' if it should be re-filed
+[warn] tasks.jsonl line 330 (task DOC-12): key(s) {acceptance} outside the declared canon
+[warn] tasks.jsonl line 332 (task INT-CI-4): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 332 (task INT-CI-4): key(s) {acceptance, created, files_to_modify, kind, lane, model, provider} outside the declared canon
+[warn] tasks.jsonl line 333 (task INT-CI-5): key(s) {files_to_modify, kind, lane, model, provider} outside the declared canon
+[warn] tasks.jsonl line 335 (task TR-341): title carries "P3" but priority is "P1" — the priority field wins; rewrite the title with 'boardctl update TR-341 --title', or fix the field with 'boardctl update TR-341 --priority <Pn>', or re-file the row with 'boardctl create --id TR-341 --force --priority <Pn>' if it should be re-filed
+[warn] tasks.jsonl line 336 (task TR-1000976681059241): key(s) {fix_direction} outside the declared canon
+[warn] tasks.jsonl line 337 (task TR-1000976681059242): key(s) {fix_direction} outside the declared canon
+[warn] tasks.jsonl line 338 (task TR-1000976681059243): key(s) {acceptance, fix_direction} outside the declared canon
+[warn] tasks.jsonl line 339 (task XK-404-001): key(s) {evidence_run_id} outside the declared canon
+[warn] tasks.jsonl line 340 (task TR-342): key(s) {acceptance, evidence_run_id} outside the declared canon
+[warn] tasks.jsonl line 341 (task TR-343): key(s) {evidence_run_id} outside the declared canon
+[warn] tasks.jsonl line 342 (task TR-344): key(s) {acceptance} outside the declared canon
+[warn] tasks.jsonl line 347 (task XK-404-001-R2): key(s) {completion_gate, evidence_run_id, result, witness} outside the declared canon
+[warn] tasks.jsonl line 348 (task QA-TASKROUTER-2): key(s) {acceptance, completion_gate, evidence_run_id, result, witness} outside the declared canon
+[warn] tasks.jsonl line 349 (task QA-TASKROUTER-3): key(s) {acceptance} outside the declared canon
+[warn] tasks.jsonl line 350 (task QA-TASKROUTER-4): key(s) {acceptance} outside the declared canon
+[warn] tasks.jsonl line 352 (task RELEASE-2026-10-22-001): key(s) {acceptance, blocked_on, evidence_artifact, evidence_fingerprint, evidence_run_id, notes, owner_approval, releng_refire_2026_11_15, routing, updated, verdict} outside the declared canon
+[warn] tasks.jsonl line 353 (task TR-1000976681059244): key(s) {acceptance, completion_gate, evidence_run_id, how_hit, regression_risk, result, witness} outside the declared canon
+[warn] tasks.jsonl line 354 (task XK-404-001-RESID): key(s) {completion_gate, evidence_run_id, result, witness} outside the declared canon
+[warn] tasks.jsonl line 355 (task INT-CI-6): key(s) {acceptance, completion_gate, evidence_run_id, witness} outside the declared canon
+[warn] tasks.jsonl line 356 (task TR-346): key(s) {completion_gate, evidence_run_id, result, witness} outside the declared canon
+[warn] tasks.jsonl line 357 (task TR-345): key(s) {completion_gate, evidence_run_id, how_hit, regression_risk, result, witness} outside the declared canon
+[warn] tasks.jsonl line 358 (task TR-1000439909050761): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 358 (task TR-1000439909050761): key(s) {acceptance, completion_gate, evidence_run_id, result, supersedes, updated, witness} outside the declared canon
+[warn] tasks.jsonl line 360 (task TR-347): key(s) {result, witness} outside the declared canon
+[warn] tasks.jsonl line 362 (task QA-TASKROUTER-6): key(s) {acceptance, evidence_run_id} outside the declared canon
+[warn] tasks.jsonl line 363 (task DOC-13): title carries "P4" but priority is "P3" — the priority field wins; rewrite the title with 'boardctl update DOC-13 --title', or fix the field with 'boardctl update DOC-13 --priority <Pn>', or re-file the row with 'boardctl create --id DOC-13 --force --priority <Pn>' if it should be re-filed
+[warn] tasks.jsonl line 363 (task DOC-13): key(s) {acceptance} outside the declared canon
+[warn] tasks.jsonl line 364 (task DOC-14): title carries "P4" but priority is "P3" — the priority field wins; rewrite the title with 'boardctl update DOC-14 --title', or fix the field with 'boardctl update DOC-14 --priority <Pn>', or re-file the row with 'boardctl create --id DOC-14 --force --priority <Pn>' if it should be re-filed
+[warn] tasks.jsonl line 364 (task DOC-14): key(s) {acceptance} outside the declared canon
+[warn] tasks.jsonl line 365 (task DOC-15): title carries "P4" but priority is "P3" — the priority field wins; rewrite the title with 'boardctl update DOC-15 --title', or fix the field with 'boardctl update DOC-15 --priority <Pn>', or re-file the row with 'boardctl create --id DOC-15 --force --priority <Pn>' if it should be re-filed
+[warn] tasks.jsonl line 365 (task DOC-15): key(s) {acceptance} outside the declared canon
+[warn] tasks.jsonl line 366 (task DOC-16): title carries "P4" but priority is "P3" — the priority field wins; rewrite the title with 'boardctl update DOC-16 --title', or fix the field with 'boardctl update DOC-16 --priority <Pn>', or re-file the row with 'boardctl create --id DOC-16 --force --priority <Pn>' if it should be re-filed
+[warn] tasks.jsonl line 366 (task DOC-16): key(s) {acceptance} outside the declared canon
+[error] tasks.jsonl line 367 (task DOC-17): status "superseded" not in vocabulary {blocked,complete,failed,in_progress,pending,review} (accepted read aliases: closed->complete, completed->complete, done->complete, in-progress->in_progress, in_progress->in_progress, inprogress->in_progress, open->pending, reopen->pending, reopened->pending, todo->pending)
+[warn] tasks.jsonl line 367 (task DOC-17): title carries "P4" but priority is "P3" — the priority field wins; rewrite the title with 'boardctl update DOC-17 --title', or fix the field with 'boardctl update DOC-17 --priority <Pn>', or re-file the row with 'boardctl create --id DOC-17 --force --priority <Pn>' if it should be re-filed
+[warn] tasks.jsonl line 367 (task DOC-17): key(s) {acceptance} outside the declared canon
+[warn] tasks.jsonl line 368 (task TR-348): title carries "P4" but priority is "P1" — the priority field wins; rewrite the title with 'boardctl update TR-348 --title', or fix the field with 'boardctl update TR-348 --priority <Pn>', or re-file the row with 'boardctl create --id TR-348 --force --priority <Pn>' if it should be re-filed
+[warn] tasks.jsonl line 368 (task TR-348): key(s) {acceptance} outside the declared canon
+[warn] tasks.jsonl line 369 (task TR-349): key(s) {acceptance, completion_gate} outside the declared canon
+[warn] tasks.jsonl line 370 (task README-1): title carries "P4" but priority is "P3" — the priority field wins; rewrite the title with 'boardctl update README-1 --title', or fix the field with 'boardctl update README-1 --priority <Pn>', or re-file the row with 'boardctl create --id README-1 --force --priority <Pn>' if it should be re-filed
+[warn] tasks.jsonl line 370 (task README-1): key(s) {acceptance} outside the declared canon
+[warn] tasks.jsonl line 371 (task README-1-R2): title carries "P4" but priority is "P3" — the priority field wins; rewrite the title with 'boardctl update README-1-R2 --title', or fix the field with 'boardctl update README-1-R2 --priority <Pn>', or re-file the row with 'boardctl create --id README-1-R2 --force --priority <Pn>' if it should be re-filed
+[warn] tasks.jsonl line 371 (task README-1-R2): key(s) {acceptance, decline} outside the declared canon
+[warn] tasks.jsonl line 372 (task README-2): title carries "P5" but priority is "P3" — the priority field wins; rewrite the title with 'boardctl update README-2 --title', or fix the field with 'boardctl update README-2 --priority <Pn>', or re-file the row with 'boardctl create --id README-2 --force --priority <Pn>' if it should be re-filed
+[warn] tasks.jsonl line 372 (task README-2): key(s) {acceptance} outside the declared canon
+[warn] tasks.jsonl line 373 (task README-3): title carries "P4" but priority is "P3" — the priority field wins; rewrite the title with 'boardctl update README-3 --title', or fix the field with 'boardctl update README-3 --priority <Pn>', or re-file the row with 'boardctl create --id README-3 --force --priority <Pn>' if it should be re-filed
+[warn] tasks.jsonl line 373 (task README-3): key(s) {acceptance} outside the declared canon
+[warn] tasks.jsonl line 374 (task README-4): title carries "P4" but priority is "P3" — the priority field wins; rewrite the title with 'boardctl update README-4 --title', or fix the field with 'boardctl update README-4 --priority <Pn>', or re-file the row with 'boardctl create --id README-4 --force --priority <Pn>' if it should be re-filed
+[warn] tasks.jsonl line 374 (task README-4): key(s) {acceptance} outside the declared canon
+[warn] tasks.jsonl line 375 (task INT-CI-10): key(s) {acceptance, evidence_artifact, evidence_run_id} outside the declared canon
+[warn] tasks.jsonl line 376 (task INT-CI-11): key(s) {acceptance, evidence_artifact, evidence_run_id} outside the declared canon
+[warn] tasks.jsonl line 377 (task TR-REV-20261027-01): key(s) {acceptance, completion_gate, evidence_run_id, result, witness} outside the declared canon
+[warn] tasks.jsonl line 378 (task TR-REV-20261027-02): key(s) {acceptance} outside the declared canon
+[warn] tasks.jsonl line 380 (task TR-REV2-20261027-02): key(s) {evidence_artifact, evidence_fingerprint, evidence_run_id} outside the declared canon
+[warn] tasks.jsonl line 383 (task TR-350): key(s) {acceptance} outside the declared canon
+[warn] tasks.jsonl line 384 (task TR-351): key(s) {acceptance} outside the declared canon
+[warn] tasks.jsonl line 385 (task TR-352): key(s) {acceptance, witness} outside the declared canon
+[warn] tasks.jsonl line 387 (task TR-354): title carries "P1" but priority is "P0" — the priority field wins; rewrite the title with 'boardctl update TR-354 --title', or fix the field with 'boardctl update TR-354 --priority <Pn>', or re-file the row with 'boardctl create --id TR-354 --force --priority <Pn>' if it should be re-filed
+[warn] tasks.jsonl line 388 (task TR-355): key(s) {evidence_artifact, evidence_fingerprint, evidence_run_id} outside the declared canon
+[warn] tasks.jsonl line 389 (task INT-CI-12): key(s) {completion_gate, evidence_run_id, result, witness} outside the declared canon
+[warn] tasks.jsonl line 390 (task TR-356): key(s) {evidence_run_id, witness} outside the declared canon
+[warn] tasks.jsonl line 391 (task TR-357): key(s) {acceptance} outside the declared canon
+[warn] tasks.jsonl line 393 (task INT-CI-13): key(s) {completion_gate, evidence_run_id, result, witness} outside the declared canon
+[warn] tasks.jsonl line 394 (task INT-CI-14): key(s) {completion_gate, evidence_run_id, result, witness} outside the declared canon
+[warn] tasks.jsonl line 395 (task TR-359): key(s) {decline} outside the declared canon
+[warn] tasks.jsonl line 396 (task INT-CI-15): key(s) {evidence_run_id, witness} outside the declared canon
+[warn] tasks.jsonl line 399 (task QA-TASK-ROUTER-FOREMAN-1): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 401 (task QA-TASK-ROUTER-FOREMAN-2): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 402 (task RELEASE-2026-11-03-001): key(s) {acceptance, evidence_artifact, evidence_fingerprint, evidence_run_id} outside the declared canon
+[warn] tasks.jsonl line 404 (task TR-380): key(s) {decline, touched} outside the declared canon
+[warn] tasks.jsonl line 405 (task TR-362): key(s) {evidence_artifact, evidence_fingerprint, evidence_run_id} outside the declared canon
+[warn] tasks.jsonl line 406 (task TR-363): key(s) {evidence_artifact, evidence_fingerprint, evidence_run_id} outside the declared canon
+[warn] tasks.jsonl line 407 (task TR-364): key(s) {evidence_artifact, evidence_fingerprint, evidence_run_id} outside the declared canon
+[warn] tasks.jsonl line 408 (task TR-365): key(s) {evidence_artifact, evidence_fingerprint, evidence_run_id} outside the declared canon
+[warn] tasks.jsonl line 412 (task TR-369): key(s) {evidence_artifact, evidence_fingerprint, evidence_run_id} outside the declared canon
+[warn] tasks.jsonl line 413 (task TR-370): key(s) {evidence_artifact, evidence_fingerprint, evidence_run_id} outside the declared canon
+[warn] tasks.jsonl line 414 (task TR-377): key(s) {evidence_artifact, evidence_fingerprint, evidence_run_id, lane, updated} outside the declared canon
+[warn] tasks.jsonl line 415 (task TR-378): updated_at unparseable "2026-11-07T03:45Z" — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable updated_at
+[warn] tasks.jsonl line 415 (task TR-378): key(s) {blocked_on, evidence_artifact, evidence_fingerprint, evidence_run_id, lane, updated} outside the declared canon
+[warn] tasks.jsonl line 416 (task TR-371): key(s) {lane} outside the declared canon
+[warn] tasks.jsonl line 417 (task TR-372): key(s) {lane} outside the declared canon
+[warn] tasks.jsonl line 418 (task TR-373): key(s) {lane} outside the declared canon
+[warn] tasks.jsonl line 419 (task TR-374): key(s) {lane} outside the declared canon
+[warn] tasks.jsonl line 420 (task TR-375): key(s) {blocked_on, lane} outside the declared canon
+[warn] tasks.jsonl line 421 (task TR-376): key(s) {blocked_on, lane} outside the declared canon
+[warn] tasks.jsonl line 422 (task TR-381): key(s) {evidence_artifact, evidence_fingerprint, evidence_run_id} outside the declared canon
+[warn] tasks.jsonl line 423 (task TR-DISK-001): key(s) {lane} outside the declared canon
+[warn] tasks.jsonl line 424 (task TR-382): key(s) {acceptance, board_type, notes, owner, related} outside the declared canon
+[error] tasks.jsonl line 425 (task TR-1000727060851072): status "superseded" not in vocabulary {blocked,complete,failed,in_progress,pending,review} (accepted read aliases: closed->complete, completed->complete, done->complete, in-progress->in_progress, in_progress->in_progress, inprogress->in_progress, open->pending, reopen->pending, reopened->pending, todo->pending)
+[warn] tasks.jsonl line 425 (task TR-1000727060851072): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 425 (task TR-1000727060851072): key(s) {created, updated} outside the declared canon
+[error] tasks.jsonl line 426 (task TR-1000868439592165): status "superseded" not in vocabulary {blocked,complete,failed,in_progress,pending,review} (accepted read aliases: closed->complete, completed->complete, done->complete, in-progress->in_progress, in_progress->in_progress, inprogress->in_progress, open->pending, reopen->pending, reopened->pending, todo->pending)
+[warn] tasks.jsonl line 426 (task TR-1000868439592165): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 426 (task TR-1000868439592165): key(s) {created, updated} outside the declared canon
+[error] tasks.jsonl line 427 (task TR-1000874277244119): status "superseded" not in vocabulary {blocked,complete,failed,in_progress,pending,review} (accepted read aliases: closed->complete, completed->complete, done->complete, in-progress->in_progress, in_progress->in_progress, inprogress->in_progress, open->pending, reopen->pending, reopened->pending, todo->pending)
+[warn] tasks.jsonl line 427 (task TR-1000874277244119): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 427 (task TR-1000874277244119): key(s) {created, updated} outside the declared canon
+[error] tasks.jsonl line 428 (task TR-1000075566052410): status "superseded" not in vocabulary {blocked,complete,failed,in_progress,pending,review} (accepted read aliases: closed->complete, completed->complete, done->complete, in-progress->in_progress, in_progress->in_progress, inprogress->in_progress, open->pending, reopen->pending, reopened->pending, todo->pending)
+[warn] tasks.jsonl line 428 (task TR-1000075566052410): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 428 (task TR-1000075566052410): key(s) {created, updated} outside the declared canon
+[error] tasks.jsonl line 429 (task TR-1000562831072393): status "superseded" not in vocabulary {blocked,complete,failed,in_progress,pending,review} (accepted read aliases: closed->complete, completed->complete, done->complete, in-progress->in_progress, in_progress->in_progress, inprogress->in_progress, open->pending, reopen->pending, reopened->pending, todo->pending)
+[warn] tasks.jsonl line 429 (task TR-1000562831072393): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 429 (task TR-1000562831072393): key(s) {created, updated} outside the declared canon
+[error] tasks.jsonl line 430 (task TR-DISK-1000234647874129): status "superseded" not in vocabulary {blocked,complete,failed,in_progress,pending,review} (accepted read aliases: closed->complete, completed->complete, done->complete, in-progress->in_progress, in_progress->in_progress, inprogress->in_progress, open->pending, reopen->pending, reopened->pending, todo->pending)
+[warn] tasks.jsonl line 430 (task TR-DISK-1000234647874129): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 430 (task TR-DISK-1000234647874129): key(s) {created, updated} outside the declared canon
+[warn] tasks.jsonl line 431 (task TR-383): key(s) {notes} outside the declared canon
+[warn] tasks.jsonl line 434 (task TR-386): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 434 (task TR-386): key(s) {created, updated} outside the declared canon
+[warn] tasks.jsonl line 435 (task TR-387): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 435 (task TR-387): key(s) {created, updated} outside the declared canon
+[warn] tasks.jsonl line 436 (task TR-1000242751831738): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 436 (task TR-1000242751831738): key(s) {blocked_on, created, decline, updated} outside the declared canon
+[warn] tasks.jsonl line 438 (task TR-RESIDUE-001): key(s) {ci_run_id, evidence_artifact, evidence_fingerprint, evidence_run_id, witness} outside the declared canon
+[warn] tasks.jsonl line 447 (task INT-CI-19): key(s) {decline} outside the declared canon
+[warn] tasks.jsonl line 448 (task INT-CI-20): title carries "P4" but priority is "P1" — the priority field wins; rewrite the title with 'boardctl update INT-CI-20 --title', or fix the field with 'boardctl update INT-CI-20 --priority <Pn>', or re-file the row with 'boardctl create --id INT-CI-20 --force --priority <Pn>' if it should be re-filed
+[warn] tasks.jsonl line 448 (task INT-CI-20): key(s) {blocked_on} outside the declared canon
+[warn] tasks.jsonl line 449 (task INT-CI-21): title carries "P5" but priority is "P1" — the priority field wins; rewrite the title with 'boardctl update INT-CI-21 --title', or fix the field with 'boardctl update INT-CI-21 --priority <Pn>', or re-file the row with 'boardctl create --id INT-CI-21 --force --priority <Pn>' if it should be re-filed
+[warn] tasks.jsonl line 451 (task QA-TASKROUTER-7): key(s) {blocked_on, decline, updated} outside the declared canon
+[warn] tasks.jsonl line 452 (task QA-TASKROUTER-8): key(s) {blocked_on, decline, updated} outside the declared canon
+[warn] tasks.jsonl line 453 (task QA-TASKROUTER-9): key(s) {blocked_on, decline, updated} outside the declared canon
+[warn] tasks.jsonl line 454 (task QA-TASKROUTER-10): key(s) {blocked_on, decline, updated} outside the declared canon
+[warn] tasks.jsonl line 455 (task QA-TASKROUTER-11): key(s) {blocked_on, decline, updated} outside the declared canon
+[warn] tasks.jsonl line 456 (task QA-TASKROUTER-12): key(s) {blocked_on, decline, updated} outside the declared canon
+[warn] tasks.jsonl line 462 (task TR-390): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 462 (task TR-390): key(s) {created, updated} outside the declared canon
+[warn] tasks.jsonl line 463 (task TR-392): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 463 (task TR-392): key(s) {created, updated} outside the declared canon
+[warn] tasks.jsonl line 464 (task TR-394): non-deferred row carries defer_reason or defer_review_by — defer the row or remove the stale fields
+[warn] tasks.jsonl line 464 (task TR-394): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 464 (task TR-394): key(s) {created, evidence_run_id, updated} outside the declared canon
+[error] tasks.jsonl line 465 (task TR-395): status "superseded" not in vocabulary {blocked,complete,failed,in_progress,pending,review} (accepted read aliases: closed->complete, completed->complete, done->complete, in-progress->in_progress, in_progress->in_progress, inprogress->in_progress, open->pending, reopen->pending, reopened->pending, todo->pending)
+[warn] tasks.jsonl line 465 (task TR-395): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 465 (task TR-395): key(s) {created, updated} outside the declared canon
+[warn] tasks.jsonl line 466 (task TR-391): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 466 (task TR-391): key(s) {created, updated} outside the declared canon
+[warn] tasks.jsonl line 467 (task TR-393): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 467 (task TR-393): key(s) {created, updated} outside the declared canon
+[warn] tasks.jsonl line 468 (task TR-1000599737158536): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 468 (task TR-1000599737158536): key(s) {created, decline, updated} outside the declared canon
+[warn] tasks.jsonl line 469 (task TR-389): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 469 (task TR-389): key(s) {created, updated} outside the declared canon
+[warn] tasks.jsonl line 473 (task TR-1000397261104277): key(s) {decline} outside the declared canon
+[warn] tasks.jsonl line 475 (task INT-CI-23): guard_result "local: full suite 2996 passed / 1 failed (pricing-audit evidence phrase, fixed same tick, re-run green); 3 red files 67->104 passed across fix waves" is free-form — not in the guard_result vocabulary {PASS,FAIL,SKIP} (valid: that vocabulary or the structured form {"status":"pass|fail|skip|pending","details":"<prose>"}; writes now enforce this; hand-edit the row or rewrite via boardctl update)
+[warn] tasks.jsonl line 475 (task INT-CI-23): ci_result "pass: run 42372275927 (green on dcabd27, 2026-11-07T12:4xZ)" is free-form — not in the ci_result vocabulary {GREEN,RED,SKIP} (valid: that vocabulary or the structured form {"status":"pass|fail|skip|pending","details":"<prose>"}; writes now enforce this; hand-edit the row or rewrite via boardctl update)
+[warn] tasks.jsonl line 475 (task INT-CI-23): title carries "P1" but priority is "P2" — the priority field wins; rewrite the title with 'boardctl update INT-CI-23 --title', or fix the field with 'boardctl update INT-CI-23 --priority <Pn>', or re-file the row with 'boardctl create --id INT-CI-23 --force --priority <Pn>' if it should be re-filed
+[warn] tasks.jsonl line 483 (task TR-403): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 483 (task TR-403): key(s) {acceptance, created, updated} outside the declared canon
+[warn] tasks.jsonl line 484 (task TR-398): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 484 (task TR-398): key(s) {acceptance, created, updated} outside the declared canon
+[warn] tasks.jsonl line 485 (task TR-399): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 485 (task TR-399): key(s) {acceptance, created, evidence_run_id, summary, updated} outside the declared canon
+[warn] tasks.jsonl line 486 (task TR-400): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 486 (task TR-400): key(s) {acceptance, created, updated} outside the declared canon
+[warn] tasks.jsonl line 487 (task TR-402): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 487 (task TR-402): key(s) {acceptance, created, updated} outside the declared canon
+[warn] tasks.jsonl line 488 (task TR-401): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 488 (task TR-401): key(s) {acceptance, created, updated} outside the declared canon
+[warn] tasks.jsonl line 490 (task RELEASE-2026-11-08-001): key(s) {releng_refire_2026_11_15} outside the declared canon
+[warn] tasks.jsonl line 495 (task INT-CI-0000000024): key(s) {acceptance} outside the declared canon
+[warn] tasks.jsonl line 496 (task QA-TASKROUTER-23): key(s) {acceptance} outside the declared canon
+[warn] tasks.jsonl line 497 (task README-1000022374340374): title carries "P4" but priority is "P3" — the priority field wins; rewrite the title with 'boardctl update README-1000022374340374 --title', or fix the field with 'boardctl update README-1000022374340374 --priority <Pn>', or re-file the row with 'boardctl create --id README-1000022374340374 --force --priority <Pn>' if it should be re-filed
+[warn] tasks.jsonl line 497 (task README-1000022374340374): key(s) {acceptance, decline} outside the declared canon
+[warn] tasks.jsonl line 498 (task README-5): title carries "P4" but priority is "P3" — the priority field wins; rewrite the title with 'boardctl update README-5 --title', or fix the field with 'boardctl update README-5 --priority <Pn>', or re-file the row with 'boardctl create --id README-5 --force --priority <Pn>' if it should be re-filed
+[warn] tasks.jsonl line 498 (task README-5): key(s) {acceptance} outside the declared canon
+[warn] tasks.jsonl line 499 (task README-6): title carries "P4" but priority is "P3" — the priority field wins; rewrite the title with 'boardctl update README-6 --title', or fix the field with 'boardctl update README-6 --priority <Pn>', or re-file the row with 'boardctl create --id README-6 --force --priority <Pn>' if it should be re-filed
+[warn] tasks.jsonl line 500 (task README-1-R1000891469114093): title carries "P4" but priority is "P3" — the priority field wins; rewrite the title with 'boardctl update README-1-R1000891469114093 --title', or fix the field with 'boardctl update README-1-R1000891469114093 --priority <Pn>', or re-file the row with 'boardctl create --id README-1-R1000891469114093 --force --priority <Pn>' if it should be re-filed
+[warn] tasks.jsonl line 500 (task README-1-R1000891469114093): key(s) {acceptance, decline} outside the declared canon
+[warn] tasks.jsonl line 501 (task README-1000393629214837): title carries "P4" but priority is "P3" — the priority field wins; rewrite the title with 'boardctl update README-1000393629214837 --title', or fix the field with 'boardctl update README-1000393629214837 --priority <Pn>', or re-file the row with 'boardctl create --id README-1000393629214837 --force --priority <Pn>' if it should be re-filed
+[warn] tasks.jsonl line 501 (task README-1000393629214837): key(s) {acceptance, decline} outside the declared canon
+[warn] tasks.jsonl line 502 (task DOC-18): title carries "P4" but priority is "P3" — the priority field wins; rewrite the title with 'boardctl update DOC-18 --title', or fix the field with 'boardctl update DOC-18 --priority <Pn>', or re-file the row with 'boardctl create --id DOC-18 --force --priority <Pn>' if it should be re-filed
+[warn] tasks.jsonl line 502 (task DOC-18): key(s) {notes} outside the declared canon
+[warn] tasks.jsonl line 503 (task README-1-R1000870782712523): title carries "P4" but priority is "P3" — the priority field wins; rewrite the title with 'boardctl update README-1-R1000870782712523 --title', or fix the field with 'boardctl update README-1-R1000870782712523 --priority <Pn>', or re-file the row with 'boardctl create --id README-1-R1000870782712523 --force --priority <Pn>' if it should be re-filed
+[warn] tasks.jsonl line 503 (task README-1-R1000870782712523): key(s) {acceptance, decline} outside the declared canon
+[warn] tasks.jsonl line 504 (task README-1000288418016617): title carries "P4" but priority is "P3" — the priority field wins; rewrite the title with 'boardctl update README-1000288418016617 --title', or fix the field with 'boardctl update README-1000288418016617 --priority <Pn>', or re-file the row with 'boardctl create --id README-1000288418016617 --force --priority <Pn>' if it should be re-filed
+[warn] tasks.jsonl line 504 (task README-1000288418016617): key(s) {acceptance, decline} outside the declared canon
+[warn] tasks.jsonl line 505 (task README-1000489997499220): title carries "P4" but priority is "P3" — the priority field wins; rewrite the title with 'boardctl update README-1000489997499220 --title', or fix the field with 'boardctl update README-1000489997499220 --priority <Pn>', or re-file the row with 'boardctl create --id README-1000489997499220 --force --priority <Pn>' if it should be re-filed
+[warn] tasks.jsonl line 505 (task README-1000489997499220): key(s) {acceptance, decline} outside the declared canon
+[warn] tasks.jsonl line 508 (task TR-404): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 508 (task TR-404): key(s) {created, updated} outside the declared canon
+[warn] tasks.jsonl line 510 (task TR-405): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 510 (task TR-405): key(s) {created, updated} outside the declared canon
+[warn] tasks.jsonl line 545 (task DOC-20): title carries "P4" but priority is "P3" — the priority field wins; rewrite the title with 'boardctl update DOC-20 --title', or fix the field with 'boardctl update DOC-20 --priority <Pn>', or re-file the row with 'boardctl create --id DOC-20 --force --priority <Pn>' if it should be re-filed
+[warn] tasks.jsonl line 546 (task DOC-21): title carries "P4" but priority is "P3" — the priority field wins; rewrite the title with 'boardctl update DOC-21 --title', or fix the field with 'boardctl update DOC-21 --priority <Pn>', or re-file the row with 'boardctl create --id DOC-21 --force --priority <Pn>' if it should be re-filed
+[warn] tasks.jsonl line 547 (task README-1000811586570595): title carries "P4" but priority is "P3" — the priority field wins; rewrite the title with 'boardctl update README-1000811586570595 --title', or fix the field with 'boardctl update README-1000811586570595 --priority <Pn>', or re-file the row with 'boardctl create --id README-1000811586570595 --force --priority <Pn>' if it should be re-filed
+[warn] tasks.jsonl line 548 (task README-1000489997499221): title carries "P5" but priority is "P3" — the priority field wins; rewrite the title with 'boardctl update README-1000489997499221 --title', or fix the field with 'boardctl update README-1000489997499221 --priority <Pn>', or re-file the row with 'boardctl create --id README-1000489997499221 --force --priority <Pn>' if it should be re-filed
+[warn] tasks.jsonl line 549 (task README-1000489997499222): title carries "P4" but priority is "P3" — the priority field wins; rewrite the title with 'boardctl update README-1000489997499222 --title', or fix the field with 'boardctl update README-1000489997499222 --priority <Pn>', or re-file the row with 'boardctl create --id README-1000489997499222 --force --priority <Pn>' if it should be re-filed
+[warn] tasks.jsonl line 550 (task DOC-23): title carries "P4" but priority is "P3" — the priority field wins; rewrite the title with 'boardctl update DOC-23 --title', or fix the field with 'boardctl update DOC-23 --priority <Pn>', or re-file the row with 'boardctl create --id DOC-23 --force --priority <Pn>' if it should be re-filed
+[warn] tasks.jsonl line 551 (task DOC-22): title carries "P4" but priority is "P3" — the priority field wins; rewrite the title with 'boardctl update DOC-22 --title', or fix the field with 'boardctl update DOC-22 --priority <Pn>', or re-file the row with 'boardctl create --id DOC-22 --force --priority <Pn>' if it should be re-filed
+[warn] tasks.jsonl line 552 (task DOC-25): title carries "P4" but priority is "P3" — the priority field wins; rewrite the title with 'boardctl update DOC-25 --title', or fix the field with 'boardctl update DOC-25 --priority <Pn>', or re-file the row with 'boardctl create --id DOC-25 --force --priority <Pn>' if it should be re-filed
+[warn] tasks.jsonl line 553 (task DOC-26): title carries "P4" but priority is "P3" — the priority field wins; rewrite the title with 'boardctl update DOC-26 --title', or fix the field with 'boardctl update DOC-26 --priority <Pn>', or re-file the row with 'boardctl create --id DOC-26 --force --priority <Pn>' if it should be re-filed
+[warn] tasks.jsonl line 554 (task DOC-27): title carries "P4" but priority is "P3" — the priority field wins; rewrite the title with 'boardctl update DOC-27 --title', or fix the field with 'boardctl update DOC-27 --priority <Pn>', or re-file the row with 'boardctl create --id DOC-27 --force --priority <Pn>' if it should be re-filed
+[warn] tasks.jsonl line 555 (task DOC-28): title carries "P4" but priority is "P3" — the priority field wins; rewrite the title with 'boardctl update DOC-28 --title', or fix the field with 'boardctl update DOC-28 --priority <Pn>', or re-file the row with 'boardctl create --id DOC-28 --force --priority <Pn>' if it should be re-filed
+[warn] tasks.jsonl line 556 (task DOC-30): title carries "P4" but priority is "P3" — the priority field wins; rewrite the title with 'boardctl update DOC-30 --title', or fix the field with 'boardctl update DOC-30 --priority <Pn>', or re-file the row with 'boardctl create --id DOC-30 --force --priority <Pn>' if it should be re-filed
+[warn] tasks.jsonl line 557 (task DOC-29): title carries "P4" but priority is "P3" — the priority field wins; rewrite the title with 'boardctl update DOC-29 --title', or fix the field with 'boardctl update DOC-29 --priority <Pn>', or re-file the row with 'boardctl create --id DOC-29 --force --priority <Pn>' if it should be re-filed
+[warn] tasks.jsonl line 558 (task DOC-31): title carries "P4" but priority is "P3" — the priority field wins; rewrite the title with 'boardctl update DOC-31 --title', or fix the field with 'boardctl update DOC-31 --priority <Pn>', or re-file the row with 'boardctl create --id DOC-31 --force --priority <Pn>' if it should be re-filed
+[warn] tasks.jsonl line 559 (task DOC-32): title carries "P4" but priority is "P3" — the priority field wins; rewrite the title with 'boardctl update DOC-32 --title', or fix the field with 'boardctl update DOC-32 --priority <Pn>', or re-file the row with 'boardctl create --id DOC-32 --force --priority <Pn>' if it should be re-filed
+[warn] tasks.jsonl line 560 (task DOC-34): title carries "P5" but priority is "P3" — the priority field wins; rewrite the title with 'boardctl update DOC-34 --title', or fix the field with 'boardctl update DOC-34 --priority <Pn>', or re-file the row with 'boardctl create --id DOC-34 --force --priority <Pn>' if it should be re-filed
+[warn] tasks.jsonl line 561 (task DOC-33): title carries "P4" but priority is "P3" — the priority field wins; rewrite the title with 'boardctl update DOC-33 --title', or fix the field with 'boardctl update DOC-33 --priority <Pn>', or re-file the row with 'boardctl create --id DOC-33 --force --priority <Pn>' if it should be re-filed
+[warn] tasks.jsonl line 562 (task DOC-35): title carries "P4" but priority is "P3" — the priority field wins; rewrite the title with 'boardctl update DOC-35 --title', or fix the field with 'boardctl update DOC-35 --priority <Pn>', or re-file the row with 'boardctl create --id DOC-35 --force --priority <Pn>' if it should be re-filed
+[warn] tasks.jsonl line 563 (task DOC-24): title carries "P4" but priority is "P3" — the priority field wins; rewrite the title with 'boardctl update DOC-24 --title', or fix the field with 'boardctl update DOC-24 --priority <Pn>', or re-file the row with 'boardctl create --id DOC-24 --force --priority <Pn>' if it should be re-filed
+[warn] tasks.jsonl line 564 (task DOC-37): title carries "P4" but priority is "P3" — the priority field wins; rewrite the title with 'boardctl update DOC-37 --title', or fix the field with 'boardctl update DOC-37 --priority <Pn>', or re-file the row with 'boardctl create --id DOC-37 --force --priority <Pn>' if it should be re-filed
+[warn] tasks.jsonl line 565 (task DOC-38): title carries "P5" but priority is "P3" — the priority field wins; rewrite the title with 'boardctl update DOC-38 --title', or fix the field with 'boardctl update DOC-38 --priority <Pn>', or re-file the row with 'boardctl create --id DOC-38 --force --priority <Pn>' if it should be re-filed
+[warn] tasks.jsonl line 566 (task DOC-36): title carries "P4" but priority is "P3" — the priority field wins; rewrite the title with 'boardctl update DOC-36 --title', or fix the field with 'boardctl update DOC-36 --priority <Pn>', or re-file the row with 'boardctl create --id DOC-36 --force --priority <Pn>' if it should be re-filed
+[warn] tasks.jsonl line 567 (task DOC-40): title carries "P4" but priority is "P3" — the priority field wins; rewrite the title with 'boardctl update DOC-40 --title', or fix the field with 'boardctl update DOC-40 --priority <Pn>', or re-file the row with 'boardctl create --id DOC-40 --force --priority <Pn>' if it should be re-filed
+[warn] tasks.jsonl line 568 (task DOC-39): title carries "P4" but priority is "P3" — the priority field wins; rewrite the title with 'boardctl update DOC-39 --title', or fix the field with 'boardctl update DOC-39 --priority <Pn>', or re-file the row with 'boardctl create --id DOC-39 --force --priority <Pn>' if it should be re-filed
+[warn] tasks.jsonl line 569 (task DOC-41): title carries "P4" but priority is "P3" — the priority field wins; rewrite the title with 'boardctl update DOC-41 --title', or fix the field with 'boardctl update DOC-41 --priority <Pn>', or re-file the row with 'boardctl create --id DOC-41 --force --priority <Pn>' if it should be re-filed
+[warn] tasks.jsonl line 570 (task DOC-43): title carries "P5" but priority is "P3" — the priority field wins; rewrite the title with 'boardctl update DOC-43 --title', or fix the field with 'boardctl update DOC-43 --priority <Pn>', or re-file the row with 'boardctl create --id DOC-43 --force --priority <Pn>' if it should be re-filed
+[warn] tasks.jsonl line 571 (task DOC-42): title carries "P4" but priority is "P3" — the priority field wins; rewrite the title with 'boardctl update DOC-42 --title', or fix the field with 'boardctl update DOC-42 --priority <Pn>', or re-file the row with 'boardctl create --id DOC-42 --force --priority <Pn>' if it should be re-filed
+[warn] tasks.jsonl line 572 (task DOC-45): title carries "P4" but priority is "P3" — the priority field wins; rewrite the title with 'boardctl update DOC-45 --title', or fix the field with 'boardctl update DOC-45 --priority <Pn>', or re-file the row with 'boardctl create --id DOC-45 --force --priority <Pn>' if it should be re-filed
+[warn] tasks.jsonl line 573 (task DOC-46): title carries "P4" but priority is "P3" — the priority field wins; rewrite the title with 'boardctl update DOC-46 --title', or fix the field with 'boardctl update DOC-46 --priority <Pn>', or re-file the row with 'boardctl create --id DOC-46 --force --priority <Pn>' if it should be re-filed
+[warn] tasks.jsonl line 574 (task DOC-44): title carries "P4" but priority is "P3" — the priority field wins; rewrite the title with 'boardctl update DOC-44 --title', or fix the field with 'boardctl update DOC-44 --priority <Pn>', or re-file the row with 'boardctl create --id DOC-44 --force --priority <Pn>' if it should be re-filed
+[warn] tasks.jsonl line 577 (task TR-406): non-deferred row carries defer_reason or defer_review_by — defer the row or remove the stale fields
+[warn] tasks.jsonl line 581 (task TR-407): key(s) {acceptance, blocked_on, initiative} outside the declared canon
+[warn] tasks.jsonl line 588 (task INT-CI-31): key(s) {evidence_run_id} outside the declared canon
+[warn] tasks.jsonl line 594 (task TR-412): key(s) {body} outside the declared canon
+[warn] tasks.jsonl line 596 (task TR-414): status "todo" is a read alias for "pending" — canonicalize with 'boardctl update TR-414 --normalize'
+[warn] tasks.jsonl line 597 (task TR-415): status "todo" is a read alias for "pending" — canonicalize with 'boardctl update TR-415 --normalize'
+[warn] tasks.jsonl line 598 (task TR-416): status "todo" is a read alias for "pending" — canonicalize with 'boardctl update TR-416 --normalize'
+[warn] tasks.jsonl line 605 (task TR-TAG-001): depends_on is not an array (null) — treated as no dependencies
+[warn] tasks.jsonl line 605 (task TR-TAG-001): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 614 (task TR-1000976681059315): title carries "P0" but priority is "P2" — the priority field wins; rewrite the title with 'boardctl update TR-1000976681059315 --title', or fix the field with 'boardctl update TR-1000976681059315 --priority <Pn>', or re-file the row with 'boardctl create --id TR-1000976681059315 --force --priority <Pn>' if it should be re-filed
+[warn] events.jsonl line 44: event has no id field (legacy shape tolerated)
+[warn] events.jsonl line 45: event has no id field (legacy shape tolerated)
+[warn] events.jsonl line 46: event has no id field (legacy shape tolerated)
+[warn] events.jsonl line 47: event has no id field (legacy shape tolerated)
+[warn] events.jsonl line 48: event has no id field (legacy shape tolerated)
+[warn] events.jsonl line 49: event has no id field (legacy shape tolerated)
+[warn] events.jsonl line 50: event has no id field (legacy shape tolerated)
+[warn] events.jsonl line 51: event has no id field (legacy shape tolerated)
+[warn] events.jsonl line 52: event has no id field (legacy shape tolerated)
+[warn] events.jsonl line 53: event has no id field (legacy shape tolerated)
+[warn] events.jsonl line 54: event has no id field (legacy shape tolerated)
+[warn] events.jsonl line 55: event has no id field (legacy shape tolerated)
+[warn] events.jsonl line 56: event has no id field (legacy shape tolerated)
+[warn] events.jsonl line 194: event has no id field (legacy shape tolerated)
+[error] events.jsonl line 213: event id 1789971776 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 214: event id 1789971777 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 215: event id 1789971778 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 216: event id 1789971779 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 217: event id 1789971780 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 218: event id 1789971781 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 219: event id 1789971782 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 220: event id 1789971783 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 221: event id 1789971784 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 222: event id 1789971785 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 223: event id 1789971786 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 224: event id 1789971787 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 225: event id 1789971788 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 226: event id 1789971789 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 227: event id 1789971790 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 228: event id 1789971791 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 229: event id 1789971792 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 230: event id 1789971793 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 231: event id 1789971794 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 232: event id 1789971795 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 233: event id 1789971796 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 234: event id 1789971797 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 235: event id 1789971798 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 236: event id 1789971799 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 237: event id 1789971800 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 238: event id 1789971801 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 239: event id 1789971802 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 240: event id 1789971803 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 241: event id 1789971808 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 242: event id 1789971809 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 243: event id 1789971810 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 244: event id 1789971811 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 245: event id 1789971812 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 246: event id 1789971813 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 247: event id 1789971814 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 248: event id 1789971815 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 249: event id 1789971816 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 250: event id 1789971817 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 251: event id 1000196812743933 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 252: event id 1789971818 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 253: event id 1789971819 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 254: event id 1789971820 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 255: event id 1789971821 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 256: event id 1789971822 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 257: event id 1789971823 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 258: event id 1789971824 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 259: event id 1789971825 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 260: event id 1789971826 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 261: event id 1789971827 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 262: event id 1789971828 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 263: event id 1789971829 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 264: event id 1789971830 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 265: event id 1789971831 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 266: event id 1789971832 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 267: event id 1789971833 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 268: event id 1789971834 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 269: event id 1789971835 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 270: event id 1789971836 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 271: event id 1789971837 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 272: event id 1789971838 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 273: event id 1789971839 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 274: event id 1789971840 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 275: event id 1789971841 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 276: event id 1789971842 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 277: event id 1789971843 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 278: event id 1789971844 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 279: event id 1789971845 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 280: event id 1789971846 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 281: event id 1789971847 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 282: event id 1789971848 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 283: event id 1789971849 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 284: event id 1789971850 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 285: event id 1789971851 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 286: event id 1789971852 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 287: event id 1789971853 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 288: event id 1789971854 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 289: event id 1789971855 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 290: event id 1789971856 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 291: event id 1789971857 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 292: event id 1789971858 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 293: event id 1789971859 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 294: event id 1789971860 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 295: event id 1789971861 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 296: event id 1789971862 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 297: event id 1789971863 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 298: event id 1789971864 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 299: event id 1789971865 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 300: event id 20260926040000 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 301: event id 20260926040001 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 302: event id 20260926040002 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 303: event id 20260926040003 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 304: event id 20260926040004 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 305: event id 20260926040005 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 306: event id 20260926040006 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 307: event id 20260926040007 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 308: event id 20260926040008 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 309: event id 20260926040009 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 310: event id 20260926040010 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 311: event id 20260926040011 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 312: event id 20260926040012 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 313: event id 20260926040013 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 314: event id 20260926040014 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 315: event id 20260926040015 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 316: event id 20260926040016 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 317: event id 20260926040017 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 318: event id 20260926040018 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 319: event id 20260926040019 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 320: event id 20260926040020 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 321: event id 20260926040021 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 322: event id 20260926040022 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 323: event id 20260926040023 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 324: event id 20260926040024 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 325: event id 20260926070357 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 326: event id 20260926070358 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 327: event id 20260926070359 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 328: event id 20260926070360 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 329: event id 20260926070361 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 330: event id 20260926070362 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 331: event id 20260926070363 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 332: event id 20260926070364 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 333: event id 20260926070365 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 334: event id 20260926070366 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 335: event id 20260926070367 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 336: event id 20260926070368 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 337: event id 20260926070369 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 338: event id 20260926070370 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 339: event id 20260926070371 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 340: event id 20260926070372 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 341: event id 20260926070373 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 342: event id 20260926070374 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 343: event id 20260926070375 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 344: event id 20260926070376 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 345: event id 20260926070377 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 346: event id 20260926070378 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 347: event id 20260926070379 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 348: event id 20260926070380 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 349: event id 20260926070381 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 350: event id 20260926070382 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 351: event id 20260926070383 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 352: event id 20260926070384 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 353: event id 20260926070385 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 354: event id 20260926070386 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 355: event id 20260926070387 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 356: event id 20260926070388 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 357: event id 20260926070389 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 358: event id 20260926070390 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 359: event id 20260926070391 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 360: event id 20260926070392 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 361: event id 20260926070393 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 362: event id 20260926070394 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 363: event id 20260926070395 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 364: event id 20260926070396 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 365: event id 20260926070397 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 366: event id 20260926070398 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 367: event id 20260926070399 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 368: event id 20260926070400 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 369: event id 20260926070401 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 370: event id 20260926070402 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 371: event id 20260926070403 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 372: event id 20260926070404 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 373: event id 20260926070405 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 374: event id 20260926070406 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 375: event id 20260926070407 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 376: event id 20260926070408 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 377: event id 20260926070409 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 378: event id 20260926070410 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 379: event id 20260926070411 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 380: event id 20260926070412 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 381: event id 20260926070413 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 382: event id 20260926070414 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 383: event id 20260926070415 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 384: event id 20260926070416 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 385: event id 20260926070417 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 386: event id 20260926070418 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 387: event id 20260926070419 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 388: event id 20260926070420 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 389: event id 20260926070421 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 390: event id 20260926070422 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 391: event id 20260926070423 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 392: event id 20260926202956 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 393: event id 20260926202957 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 394: event id 20260926202958 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 395: event id 20260926202959 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 396: event id 20260926202960 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 397: event id 20260926202961 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 398: event id 20260926202962 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 399: event id 20260926202963 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 400: event id 20260926202964 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 401: event id 20260926202965 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 402: event id 20260926202966 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 403: event id 20260926202967 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 404: event id 20260926202968 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 405: event id 20260926202969 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 406: event id 20260926202970 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 407: event id 20260926202971 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 408: event id 20260926202972 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 409: event id 20260926202973 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 410: event id 20260926202974 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 411: event id 20260926202975 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 412: event id 20260926202976 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 413: event id 20260926202977 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 414: event id 20260926202978 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 415: event id 20260926202979 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 416: event id 20260926202980 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 417: event id 20260926202981 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 418: event id 20260926202982 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 419: event id 20260926202983 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 420: event id 20260926202984 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 421: event id 20260927015500 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 422: event id 20260927015501 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 423: event id 20260927015502 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 424: event id 20260927015503 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 425: event id 20260927015504 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 426: event id 20260927015505 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 427: event id 20260927015506 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 428: event id 20260927015507 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 429: event id 20260927015508 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 430: event id 20260927015509 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 431: event id 20260927015510 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 432: event id 20260927015511 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 433: event id 20260927015512 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 434: event id 20260927015513 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 435: event id 20260927015514 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 436: event id 20260927015515 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 437: event id 20260927015516 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 438: event id 20260927015517 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 439: event id 20260927015518 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 440: event id 20260927015519 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 441: event id 20260927015520 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 442: event id 20260927015521 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 443: event id 20260927015522 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 444: event id 20260927015523 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 445: event id 20260927083000 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 446: event id 20260927083001 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 447: event id 20260927083002 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 448: event id 20260927083003 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 449: event id 20260927083004 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 450: event id 20260927083005 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 451: event id 20260927083006 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 452: event id 20260927083007 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 453: event id 20260927083008 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 454: event id 20260927083009 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 455: event id 20260927083010 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 456: event id 20260927083011 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 457: event id 20260927083012 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 458: event id 20260927083013 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 459: event id 20260927083014 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 460: event id 20260927083015 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 461: event id 20260927083016 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 462: event id 20260927083017 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 463: event id 20260927083018 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 464: event id 20260927083019 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 465: event id 20260927083020 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 466: event id 20260927083021 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 467: event id 20260927083022 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 468: event id 20260928000808 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 469: event id 20260928000809 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 470: event id 20260928000810 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 471: event id 20260928000811 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 472: event id 20260928000812 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 473: event id 20260928000813 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[warn] events.jsonl line 474: event id "TR-235" is not a JSON number (legacy shape tolerated)
+[warn] events.jsonl line 475: event id "TR-238" is not a JSON number (legacy shape tolerated)
+[warn] events.jsonl line 476: event has no id field (legacy shape tolerated)
+[warn] events.jsonl line 477: event has no id field (legacy shape tolerated)
+[error] events.jsonl line 478: event id 20260928000814 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 479: event id 20260928000815 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 480: event id 20260928000816 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 481: event id 20260928000817 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 482: event id 1790695363000 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 483: event id 1790698592000 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 484: event id 1790711000000 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 485: event id 1790711000001 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 486: event id 20260928000818 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 487: event id 20260928000819 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 488: event id 20260928000820 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[warn] events.jsonl line 489: event id "TR-217" is not a JSON number (legacy shape tolerated)
+[warn] events.jsonl line 490: event id "TR-1000233763351329" is not a JSON number (legacy shape tolerated)
+[warn] events.jsonl line 491: event id "INT-CI-20260929-02" is not a JSON number (legacy shape tolerated)
+[error] events.jsonl line 492: event id 20260928000821 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 493: event id 20260930021001 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 494: event id 20260930021002 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 495: event id 20260930021003 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 496: event id 20260930021004 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 497: event id 20260930021005 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 498: event id 20260930021006 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 499: event id 20260930021007 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 500: event id 20260930021008 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 501: event id 20260930021009 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 502: event id 20260930021010 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 503: event id 20260930021011 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 504: event id 20260930021012 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 505: event id 20260930021013 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 506: event id 20260930021014 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 507: event id 20260930021015 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 508: event id 20260930021016 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 509: event id 20260930021017 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 510: event id 20260930021018 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 511: event id 20260930021019 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 512: event id 20260930021020 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 513: event id 20260930021021 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 514: event id 20260930021022 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 515: event id 20260930021023 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 516: event id 20260930021024 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 517: event id 20260930021025 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 518: event id 20260930021026 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 519: event id 20261003142500 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 520: event id 20261003164500 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 521: event id 20261003164501 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 522: event id 20261003164502 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 523: event id 20261003164503 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 524: event id 20261003205252 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 525: event id 20261003205253 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 526: event id 20261003205254 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 527: event id 20261003205255 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 528: event id 20261003205256 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 529: event id 20261003205257 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 530: event id 20261003205258 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 531: event id 20261003205259 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 532: event id 20261003205260 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 533: event id 20261003205261 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 534: event id 20261003205262 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 535: event id 20261003205263 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 536: event id 20261003205264 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 537: event id 20261003205265 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 538: event id 20261003205266 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 539: event id 20261003205267 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 540: event id 20261003205268 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 541: event id 20261003205269 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 542: event id 20261003205270 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 543: event id 20261003205271 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 544: event id 20261003205272 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 545: event id 20261003205273 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 546: event id 20261003205274 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 547: event id 20261003205275 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 548: event id 20261003205276 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 549: event id 20261003205277 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 550: event id 20261003205278 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 551: event id 20261003205279 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 552: event id 20261003205280 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 553: event id 20261004214755 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 554: event id 20261004214756 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 555: event id 20261004214757 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 556: event id 20261004214758 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 557: event id 20261004214759 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 558: event id 20261006170001 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 559: event id 20261006170002 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[warn] events.jsonl line 560: event id "TR-1000269972625985" is not a JSON number (legacy shape tolerated)
+[error] events.jsonl line 561: event id 1791314878350 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 562: event id 20261006170003 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 563: event id 20261006170004 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 564: event id 20261006213000 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[warn] events.jsonl line 565: event has no id field (legacy shape tolerated)
+[warn] events.jsonl line 566: event has no id field (legacy shape tolerated)
+[warn] events.jsonl line 567: event id "EVT-DOC4-CLOSE" is not a JSON number (legacy shape tolerated)
+[warn] events.jsonl line 568: event has no id field (legacy shape tolerated)
+[warn] events.jsonl line 569: event id "EVT-20261007-wave1" is not a JSON number (legacy shape tolerated)
+[warn] events.jsonl line 570: event id "DOC-2" is not a JSON number (legacy shape tolerated)
+[warn] events.jsonl line 571: event has no id field (legacy shape tolerated)
+[error] events.jsonl line 572: event id 20261006213001 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 573: event id 20261006213002 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 574: event id 20261006213003 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 575: event id 20261006213004 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 576: event id 20261006213005 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 577: event id 20261006213006 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 578: event id 20261006213007 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 579: event id 20261006213008 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 580: event id 20261006213009 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 581: event id 20261006213010 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 582: event id 20261011092001 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 583: event id 20261011092002 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 584: event id 20261011092003 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 585: event id 20261011092004 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 586: event id 20261011092005 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 587: event id 20261011092006 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 588: event id 20261011092007 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 589: event id 20261011092008 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 590: event id 20261011092009 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 591: event id 20261011092010 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 592: event id 20261011092011 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 593: event id 20261011092012 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 594: event id 20261011092013 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 595: event id 20261011092014 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 596: event id 20261011092015 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 597: event id 20261011092016 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 598: event id 20261011092017 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 599: event id 20261011092018 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 600: event id 20261011092019 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 601: event id 20261011092020 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 602: event id 20261011092021 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 603: event id 20261011092022 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 604: event id 20261011092023 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 605: event id 20261011092024 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 606: event id 20261011092025 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 607: event id 20261011092026 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 608: event id 20261011092027 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 609: event id 20261011092028 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 610: event id 20261011092029 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 611: event id 20261011092030 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 612: event id 20261011092031 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 613: event id 20261013084001 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 614: event id 20261013084701 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 615: event id 20261013105201 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 616: event id 20261013105202 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 617: event id 20261013105203 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 618: event id 20261013105204 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 619: event id 20261014010001 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 620: event id 20261014060001 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 621: event id 20261014070001 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 622: event id 20261014070003 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 623: event id 20261014070002 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 624: event id 20261014203939 descends below earlier id 1000733261642013 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 626: event id 20261015220201 descends below earlier id 1000733261642014 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 627: event id 20261015220300 descends below earlier id 1000733261642014 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 645: event id 20261019235701 descends below earlier id 1000733261642031 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 646: event id 20261019235702 descends below earlier id 1000733261642031 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 647: event id 20261019235703 descends below earlier id 1000733261642031 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 648: event id 20261019235704 descends below earlier id 1000733261642031 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 649: event id 20261019235705 descends below earlier id 1000733261642031 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 650: event id 20261019235706 descends below earlier id 1000733261642031 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 651: event id 20261019235707 descends below earlier id 1000733261642031 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 652: event id 20261019235708 descends below earlier id 1000733261642031 (ids must ascend; gaps tolerated)
+[warn] events.jsonl line 726: event has no id field (legacy shape tolerated)
+[warn] events.jsonl line 754: event has no id field (legacy shape tolerated)
+[warn] events.jsonl line 761: event has no id field (legacy shape tolerated)
+[error] events.jsonl line 787: event id 1793245121415 descends below earlier id 1000733261642162 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 788: event id 1793245551003 descends below earlier id 1000733261642162 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 790: event id 1793246526572 descends below earlier id 1000733261642163 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 812: event id 1000733261642184 descends below earlier id 1000733261642185 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 814: event id 1000349610906126 descends below earlier id 1000733261642186 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 826: event id 1000335982916859 descends below earlier id 1000889452787156 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 896: event id 1000002032545086 descends below earlier id 1000889452787225 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 899: event id 1000398161540274 descends below earlier id 1000889452787227 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 940: event id 1794023444402325347 descends below earlier id 1794023444513318107 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 942: event id 1794016420454250962 descends below earlier id 1794023508019127817 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 943: event id 1794016420454250966 descends below earlier id 1794023508019127817 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 944: event id 1794016420454250967 descends below earlier id 1794023508019127817 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 945: event id 1794016420454250963 descends below earlier id 1794023508019127817 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 946: event id 1794016420454250964 descends below earlier id 1794023508019127817 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 947: event id 1794016420454250965 descends below earlier id 1794023508019127817 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 948: event id 1794016420454250968 descends below earlier id 1794023508019127817 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 949: event id 1794016420454250969 descends below earlier id 1794023508019127817 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 950: event id 1794016420454250971 descends below earlier id 1794023508019127817 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 951: event id 1794016420454250972 descends below earlier id 1794023508019127817 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 952: event id 1794016420454250970 descends below earlier id 1794023508019127817 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 953: event id 1794016420454250973 descends below earlier id 1794023508019127817 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 954: event id 1794016420454250974 descends below earlier id 1794023508019127817 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 955: event id 1794016420454250975 descends below earlier id 1794023508019127817 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 956: event id 1794016420454250976 descends below earlier id 1794023508019127817 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 957: event id 1000710050675169 descends below earlier id 1794023508019127817 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 958: event id 1000910956821885 descends below earlier id 1794023508019127817 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 959: event id 1794016420454250977 descends below earlier id 1794023508019127817 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 960: event id 1794016420454250978 descends below earlier id 1794023508019127817 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 961: event id 1000816016281391 descends below earlier id 1794023508019127817 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 962: event id 1000915093914950 descends below earlier id 1794023508019127817 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 963: event id 1000588742948605 descends below earlier id 1794023508019127817 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 964: event id 1000036723955783 descends below earlier id 1794023508019127817 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 969: event id 1000485040955060 descends below earlier id 1794023508019127821 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 973: event id 1000242312117641 descends below earlier id 1794023508019127824 (ids must ascend; gaps tolerated)
+[warn] events.jsonl line 999: event has no id field (legacy shape tolerated)
+[error] events.jsonl line 1020: event id 1000030188345407 descends below earlier id 1794082887258446164 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 1021: event id 1000774533293257 descends below earlier id 1794082887258446164 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 1023: event id 1794082887258446166 descends below earlier id 1794082887258446167 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 1024: event id 1794082887258446165 descends below earlier id 1794082887258446167 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 1025: event id 1000043204127924 descends below earlier id 1794082887258446167 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 1112: event id 1000945205010399 descends below earlier id 1794115000000000066 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 1115: event id 1000832916123063 descends below earlier id 1794115000000000068 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 1116: event id 1000065737100427 descends below earlier id 1794115000000000068 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 1117: event id 1000812506209852 descends below earlier id 1794115000000000068 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 1118: event id 1000382625867756 descends below earlier id 1794115000000000068 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 1119: event id 1000808691916719 descends below earlier id 1794115000000000068 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 1120: event id 1000889847347295 descends below earlier id 1794115000000000068 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 1190: event id 1000403673182219 descends below earlier id 1794115000000000137 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 1201: event id 1000011025624647 descends below earlier id 1794115000000000147 (ids must ascend; gaps tolerated)
+[error] events.jsonl line 1202: event id 1000310731439450 descends below earlier id 1794115000000000147 (ids must ascend; gaps tolerated)
+RESULT: FAIL (465 error(s), 630 warning(s))
+boardctl: validation failed

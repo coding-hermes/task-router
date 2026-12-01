@@ -1,0 +1,4 @@
+== asked: which turn_context lines carry this tick label (deduped by stamp) ==
+2026-12-01 01:54:50,984 agent.turn_context: conversation
+2026-12-01 02:28:42,447 agent.turn_context: conversation
+2026-12-01 02:51:57,379 agent.turn_context: conversation

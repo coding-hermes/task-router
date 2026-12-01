@@ -2173,3 +2173,88 @@ ran, so no SKIPPED-install row is needed, and the test red is not refiled.
 JSON, hyperfine captures, cold-import timing, ask test output, `install-bunker.jsonl`).
 No product code, existing board-row status, visibility, permission or credential
 changes. The owner data files remain modified and UNSTAGED.
+## 2026-12-01 — Run 51 fire 2: provenance close, all AC pins live, install leg covered
+
+Tick `task-router-dogfood-2026-12-01-06-54-43`, third fire of the label and a
+**records-only provenance close**: fires 1–2 of this label each completed a fresh
+product arm (fresh consumer at `71608737`; the ask-loop TTL contract) and neither left
+an open clause, so this delivery does not re-walk a walked surface and files no new
+product row.
+
+**Dispatch plane first.** At the first read the tick row
+`task-router-dogfood-2026-12-01-06-54-43` was `status=running`, `spawned_at`
+`2026-12-01T01:54:43-05:00`, `completed_at` empty, `session_id` `""`, `tokens_in` 0,
+`tokens_out` 0, `worker_count` 0, `cost_usd` 0; it closed `failed` at
+`2026-12-01T03:04:52-05:00` while this fire was still running. The label's delivery
+lines are `01:54:50,984` (history=0, cline-pass/kimi-k3), `02:28:42,447` (history=125,
+continuation turn in the same session) and `02:51:57,379` (history=0, gpt-6.1-sol) — two
+history=0 dispatches, so this is the third fire. All three task-router dogfood tick rows
+in the window are `failed` (`06-54-43`, `03-03-09`, `11-30-22-01-19`): the re-dispatch
+engine is the tick-close path marking a session that did run and did push records as
+failed, not a product fault, and it is reported here rather than filed against
+task-router.
+
+**Tested tree and product delta.** Tested commit
+`716087372d3d253b8bdc66b37d4152a7e52f472b` (HEAD at fire start
+`34701f79a167c3814f43c2106351ef3732f561ef`). Mid-fire the `task-router-qa` lane landed
+`e215846ff7fbec8ca77ae111f012aeb1f05245f5` (`qa(task-router-qa): full clean-machine
+battery on tip fdcaaa33; annotate 9 QA owners + INT-CI-19`, 10 board row rewrites, no
+product path), and this fire fast-forwarded onto it before writing. The product delta
+`71608737..e215846f` is **empty** under the quoted allowlist — every path except
+`.coding-hermes/**`, `docs/dogfood/**` and `skills/task-router-usage/**` — so the walked
+surface is byte-identical to the tested commit (55 changed paths in the range, all
+records, evidence or docs). Command and empty stdout:
+`.coding-hermes/evidence/dogfood-20261201-run51-fire2/product-delta.txt`.
+
+**AC-pin decay check, all live.** `TASKROUTER-DOGFOOD-1` is still `pending`, unclaimed
+(`worktree` and `branch` null). Its anchors still hold at HEAD:
+`docs/configuration.md:117` documents the 900 s default, `scripts/router_ask.py:135-143`
+parses `recall_ttl_s`, `scripts/router_ask.py:586` still reads
+`cache = cache if cache is not None else RecallCache(ttl_s=ttl_s)`, and
+`grep load_config scripts/router_ask.py` has no hit inside `recall()` — the config value
+is still never consulted, so a correct fix will not grade FAIL on a drifted pin. The
+row's cited evidence (`ask-loop-probe.json`, `ask-loop-probe.py`) resolves in the
+committed tree. Full capture:
+`.coding-hermes/evidence/dogfood-20261201-run51-fire2/ac-pin-check.txt`.
+
+**Install leg is covered, not silent.** The inherited battery at `71608737`
+(agent `eee04b54` @ bunker-mvp) is terminal: `fresh-install OK` (`duckdb-2.0.1`,
+`pyyaml-6.0.4`, `task-router-0.3.0`), tests `1 failed, 958 passed, 10 skipped in
+680.24 s` at `tests/test_metrics_endpoint.py::test_peer_is_loopback_fails_closed`
+(owned by `QA-TASKROUTER-14`). The product surface is unchanged since that commit, so no
+battery was relaunched and no SKIPPED-install row is due.
+
+**Performance: nothing a user would feel.** No re-measurement (identical tree); the
+stored run-51 numbers are re-read from the committed evidence by field query, not from
+memory: `router_jev.py --text` 367.0 ms mean / 329.0 ms min / 411.1 ms max over 10
+hyperfine runs, import+classify cold 37.8 ms, candidate-cache hit 32.7 ms mean / 29.3 ms
+min. No PERF row.
+
+**Board census (committed tree at the new tip).** `tasks.jsonl` 616 rows / 616 ids /
+0 duplicate id classes; `events.jsonl` 1223 rows / 1199 ids / 0 duplicate id classes /
+24 id-less rows counted separately; `fixtures.jsonl` 3 / 3 / 0. `TASKROUTER-DOGFOOD-1`
+carries exactly one `task_created` event (`1794115000000000168`). `boardctl validate`
+remains the pre-existing `FAIL (465 error(s), 630 warning(s))` from descending event
+ordinals, with no error naming this row. **Rows filed by this fire: 0.**
+
+**Records defects disclosed, prior entries left unedited.** (1) Run 51's entry calls
+itself "first delivery of this label", but the label's first dispatch was `01:54:50`,
+which recorded itself under the older label `03-03-09` as run 50 delivery 6 — run 51 is
+the label's second dispatch and this fire the third. (2) The fire at `02:51:57` wrote no
+DuckBrain key of its own (it only amended run 50's terminal-battery records in
+`34701f79`); the `-close`/`-final` keys belong to the run-51 fire. (3) Run 51's "16
+tests in 3.15 s" is `summary.json` `tests.wall_s`; pytest printed `16 passed in 0.47s`
+(`ask-tests.txt`) — same run, two measures.
+
+**Run record:** DuckBrain `task-router` namespace
+`/dogfood/ticks/task-router/task-router-dogfood-2026-12-01-06-54-43-fire2`
+(record `513a9651-514d-4564-bd02-785112b0f760`, partition `event/2026-12/`, verified by
+grep on the partition file).
+
+**Left in the repo:** `.coding-hermes/evidence/dogfood-20261201-run51-fire2/`
+(`summary.json`, `product-delta.txt`, `product-delta-paths.txt`, `ac-pin-check.txt`,
+`board-census.txt`, `board-validate.log`, `dispatch-plane.txt`, `delivery-census.txt`,
+`head-state.txt`) and this entry. No product code, board-row status, visibility,
+permission or credential change. The five owner data files (`data/lifecycle.jsonl`,
+`data/tables/{model_perf,model_tier,models,providers}.jsonl`) remain modified and
+UNSTAGED.

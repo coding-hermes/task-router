@@ -1,0 +1,107 @@
+{
+  "run": "task-router dogfood — tick task-router-dogfood-2026-12-01-06-54-43, fire 2 (records-only provenance)",
+  "tick": "task-router-dogfood-2026-12-01-06-54-43",
+  "fire": 2,
+  "mode": "records-only provenance close (no fresh product arm: fires 1-2 of this label each completed one and left no open clause)",
+  "tested_commit": "716087372d3d253b8bdc66b37d4152a7e52f472b",
+  "head_at_start": "34701f79a167c3814f43c2106351ef3732f561ef",
+  "head_after_sibling": "e215846ff7fbec8ca77ae111f012aeb1f05245f5",
+  "product_delta": {
+    "range": "71608737..e215846f",
+    "allowlist": [
+      "everything except .coding-hermes/**",
+      "everything except docs/dogfood/**",
+      "everything except skills/task-router-usage/**"
+    ],
+    "command": "git diff --stat 71608737..HEAD -- . ':(exclude).coding-hermes' ':(exclude)docs/dogfood' ':(exclude)skills/task-router-usage'",
+    "stdout_bytes": 0,
+    "changed_paths_total": 55,
+    "conclusion": "empty product delta — every changed path is a dogfood record, evidence file, docs/dogfood page or the usage skill"
+  },
+  "ac_pin_decay": {
+    "row": "TASKROUTER-DOGFOOD-1",
+    "status": "pending",
+    "claimed": false,
+    "worktree": null,
+    "branch": null,
+    "pins_checked": [
+      "docs/configuration.md:117 still documents recall_ttl_s default 900s",
+      "scripts/router_ask.py:135-143 still parses recall_ttl_s in load_config",
+      "scripts/router_ask.py:586 still builds RecallCache(ttl_s=ttl_s) from the argument only",
+      "grep load_config scripts/router_ask.py has no hit inside recall() (lines 576-601)"
+    ],
+    "verdict": "all pins live; defect unchanged at HEAD",
+    "evidence": ".coding-hermes/evidence/dogfood-20261201-run51-fire2/ac-pin-check.txt"
+  },
+  "performance": {
+    "remeasured": false,
+    "why": "product surface byte-identical to the tested commit; a re-run would restate the same numbers",
+    "cited_from": ".coding-hermes/evidence/dogfood-20261201-run51/summary.json",
+    "jev_cli_ms": {"mean": 367.0, "min": 329.0, "max": 411.1, "runs": 10},
+    "cold_import_classify_ms": 37.8,
+    "candidate_cache_hit_ms": {"mean": 32.7, "min": 29.3, "runs": 10},
+    "user_noticeable": false,
+    "perf_row_filed": false
+  },
+  "install_leg": {
+    "status": "covered by the inherited terminal battery at the tested commit",
+    "head": "716087372d3d253b8bdc66b37d4152a7e52f472b",
+    "agent": "eee04b54",
+    "server": "bunker-mvp",
+    "fresh_install": "duckdb-2.0.1 pyyaml-6.0.4 task-router-0.3.0",
+    "tests": "1 failed, 958 passed, 10 skipped in 680.24s at tests/test_metrics_endpoint.py::test_peer_is_loopback_fails_closed (owned by QA-TASKROUTER-14)",
+    "relaunched": false,
+    "skipped_row_filed": false,
+    "evidence": ".coding-hermes/evidence/dogfood-20261201-run51/install-bunker.jsonl"
+  },
+  "board": {
+    "tasks_jsonl": {"rows": 616, "ids_present": 616, "distinct_ids": 616, "duplicate_id_classes": 0, "id_less_rows": 0},
+    "events_jsonl": {"rows": 1223, "ids_present": 1199, "distinct_ids": 1199, "duplicate_id_classes": 0, "id_less_rows": 24},
+    "fixtures_jsonl": {"rows": 3, "ids_present": 3, "distinct_ids": 3, "duplicate_id_classes": 0},
+    "pending": 186,
+    "validate": "FAIL (465 error(s), 630 warning(s)) — pre-existing descending event-id class, no error names TASKROUTER-DOGFOOD-1",
+    "rows_filed_this_fire": 0
+  },
+  "dispatch_plane": {
+    "tick_row": {
+      "id": "task-router-dogfood-2026-12-01-06-54-43",
+      "spawned_at": "2026-12-01T01:54:43-05:00",
+      "state_at_first_read": "running, completed_at empty, session_id \"\", tokens_in 0, tokens_out 0, worker_count 0, cost_usd 0",
+      "state_later_in_fire": "failed, completed_at 2026-12-01T03:04:52-05:00"
+    },
+    "delivery_lines": [
+      "2026-12-01 01:54:50,984 history=0 model=cline-pass/kimi-k3",
+      "2026-12-01 02:28:42,447 history=125 model=~moonshotai/kimi-latest (continuation turn in the same session)",
+      "2026-12-01 02:51:57,379 history=0 model=gpt-6.1-sol"
+    ],
+    "dispatch_count": 2,
+    "this_fire": "third fire of the label",
+    "sibling_activity": [
+      "task-router-qa landed e215846f at 03:11:31 (records-only: 10 board row rewrites — 9 QA owners + INT-CI-19)",
+      "a concurrent dogfood fire for label task-router-dogfood-2026-12-01-03-03-09 wrote /dogfood/ticks/task-router/task-router-dogfood-2026-12-01-03-03-09-delivery6 at 2026-12-01T07:58:18Z"
+    ],
+    "prior_tick_rows_all_failed": [
+      "task-router-dogfood-2026-12-01-06-54-43 failed",
+      "task-router-dogfood-2026-12-01-03-03-09 failed",
+      "task-router-dogfood-2026-11-30-22-01-19 failed"
+    ]
+  },
+  "project_row": {"name": "task-router-dogfood", "enabled": true, "cooldown_s": 259200, "admission_mode": "cooldown", "disabled_at": ""},
+  "records_defects_disclosed": [
+    "Run 51's entry says 'first delivery of this label'; the label's FIRST dispatch was 01:54:50 (that fire recorded itself under the older label 03-03-09 as run 50 delivery 6), so run 51 is the label's second dispatch and this fire the third.",
+    "The fire at 02:51:57 wrote no DuckBrain key of its own (it only amended run 50's terminal-battery records in commit 34701f79); base/-close/-final keys exist from the prior fire.",
+    "Run 51's '16 tests in 3.15 s' is the wall clock in summary.json tests.wall_s; pytest itself printed '16 passed in 0.47s' (ask-tests.txt). Both figures are real, different measures."
+  ],
+  "verdict": "PROMISING-BUT-ROUGH (unchanged, surface-scoped) — records-only fire: no new product evidence, no new rows",
+  "evidence_files": [
+    "summary.json",
+    "product-delta.txt",
+    "product-delta-paths.txt",
+    "ac-pin-check.txt",
+    "board-census.txt",
+    "board-validate.log",
+    "dispatch-plane.txt",
+    "delivery-census.txt",
+    "head-state.txt"
+  ]
+}

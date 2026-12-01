@@ -1,0 +1,27 @@
+== AC pins for TASKROUTER-DOGFOOD-1 at HEAD 34701f79 ==
+-- row status --
+{"id":"TASKROUTER-DOGFOOD-1","status":"pending","priority":"P2","worktree":null,"branch":null}
+-- pin 1: docs/configuration.md:117 --
+  `(query, corpus version)` with a TTL (`recall_ttl_s`, default 900s). The ~20s
+-- pin 2: scripts/router_ask.py load_config reads recall_ttl_s (135-143) --
+        if file_cfg.get('recall_ttl_s') is not None:
+            try:
+                ttl = float(file_cfg['recall_ttl_s'])
+            except (TypeError, ValueError):
+                cfg['problems'].append(
+                    f"ask config recall_ttl_s {file_cfg['recall_ttl_s']!r} is not a number; "
+                    f'using {DEFAULT_RECALL_TTL_S}s')
+            else:
+                cfg['recall_ttl_s'] = ttl if ttl >= 0 else DEFAULT_RECALL_TTL_S
+-- pin 3: scripts/router_ask.py:586 recall() constructs the cache without config --
+    cache = cache if cache is not None else RecallCache(ttl_s=ttl_s)
+-- pin 4: recalls load_config inside recall()? (expect empty) --
+11:  * GENERATOR — pluggable, JEV stays the DEFAULT. `load_config()` reads an
+119:def load_config(path: Any=None, environ: Any=None) -> dict:
+157:    cfg = load_config() if config is None else dict(config)
+313:    cfg = config if config is not None else load_config()
+506:    cfg = config if config is not None else load_config()
+609:    cfg = load_config(args.config)
+-- evidence cited by the row exists in the committed tree --
+present:ask-loop-probe.json
+present:ask-loop-probe.py

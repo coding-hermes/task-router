@@ -1,0 +1,8 @@
+== board census per file (committed tree at origin/main) ==
+tasks.jsonl: rows=616 ids_present=616 distinct_ids=616 duplicate_id_classes=0 id_less_rows=0 unparseable_lines=0
+events.jsonl: rows=1223 ids_present=1199 distinct_ids=1199 duplicate_id_classes=0 id_less_rows=24 unparseable_lines=0
+fixtures.jsonl: rows=3 ids_present=3 distinct_ids=3 duplicate_id_classes=0 id_less_rows=0 unparseable_lines=0
+== status map (tasks.jsonl, committed) ==
+{"blocked": 8, "closed": 1, "complete": 389, "done": 11, "failed": 3, "pending": 186, "review": 6, "superseded": 9, "todo": 3}
+== task_created / any event for TASKROUTER-DOGFOOD-1 (committed events.jsonl) ==
+task_created	event_id=1794115000000000168
