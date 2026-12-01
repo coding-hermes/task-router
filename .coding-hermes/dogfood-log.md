@@ -2784,3 +2784,79 @@ UNSTAGED, as their owner rulings require. Left in the repo:
 `.coding-hermes/evidence/dogfood-20261201-refire7/` (`delivery-census.txt`,
 `ac-pins.txt`, `seed-docs-probe.txt`, `ingress-docs-check.txt`,
 `perf-quickstart.txt`, `summary.json`) and this entry.
+
+## 2026-12-01 — 03-03-09 label fire 7 (ninth delivery): records-only provenance at the fire6 tip
+
+Tick `task-router-dogfood-2026-12-01-03-03-09`, **dispatch 9 of 9 stamps**
+(04:36:31 -0500, session `9b09a2e3…`). Census re-derived from `agent.turn_context`
+lines across `agent.log` + rotated members: stamps 22:03:22 (prev. day) through
+04:07:06 match fire 6's census; the only stamp new since then is 04:36:31 = this
+fire. Delivery→entry map: stamps 1–8 are covered by the label's committed entries
+(fire2 `956edaba`, re-fire4 `7618af97`, fire5 `a2ffea43`, fire6 `cc945387`); stamp 9
+is this entry. No undocumented dispatch. One session (`9b09a2e3…`) throughout ⇒ no
+foreign live owner for this label.
+
+**Attribution of the tip advance.** Since fire 6's tip `a2ffea43`, two commits
+landed: `a44c46a1` (board harvester from tick task-router-foreman-…-08-20-20,
+SCHED-GAP-17041 — board rows + events only) and `f74428e4` (the older tick label
+`…06-54-43` fire 7 closeout, committed 04:40:06 -0500 — log + evidence only). Neither
+is this fire's work; every path in `a2ffea43..f74428e4` is a record path (board
+JSONL, dogfood log, docs/dogfood reports, skills/task-router-usage, evidence dirs).
+The older-label lane's session (`cdc9de9d…`) wrapped before this close
+(background review complete 04:50:20) — no live sibling.
+
+**Tested tree / parity:** HEAD == `origin/main` == `f74428e4` at this close. Board
+census at the tip blob: `tasks.jsonl` **618 rows / 618 distinct ids / 0 duplicate
+ids / 188 pending**, `events.jsonl` 1225 rows; `DOC-47` and `DOC-48` each carry
+exactly one `task_created` event (`1794115000000000169`/`…170`), and
+`TASKROUTER-DOGFOOD-1`'s event `…168` is present. No row status changed.
+
+**Install leg: covered, not silent.** The run-50 battery at `71608737`
+(`fresh-install OK` duckdb-2.0.1/pyyaml-6.0.4/task-router-0.3.0; tests `1 failed`
+[owned by `QA-TASKROUTER-14`], `958 passed, 10 skipped`) remains authoritative:
+the product allowlist diff `71608737..f74428e4` is only `docs/dogfood/*.md`
+reports + `skills/task-router-usage/SKILL.md` (record paths). Zero product
+source/data/packaging changes; no battery relaunched, no SKIPPED-install-bunker row due.
+
+**AC pins re-derived live at tip `f74428e4` (never inherited).**
+`PERF-5` — `scripts/router_server.py:6128` still `timeout_s=10,`,
+`router_classify.py:312/319` both 60 s lane defaults (line numbers drifted from
+the fire6 `:346` anchor, content intent identical), README zero
+`ROUTER_CLASSIFIER_TIMEOUT_S` and zero `agent-class`, and a grep of the product
+source cites no in-source fix (only docs/dogfood mentions) — PERF-5 is live,
+not already-satisfied. `TR-1000976681059314` — README:339 still "live-tested
+2026-09-21", zero `agent-class`. `TR-1000976681059311` — checked against the
+**committed** tree (`git show`): `providers.jsonl` `xkiro` still
+`plan "$200 coding", archive=false, valid_to null`; the DROPPED 2026-11-30
+ruling lives only in the unstaged working-tree copy (owner-file discipline
+respected, not inherited as fact). `TR-1000976681059315` — `xkiro-2`
+`archive=true, valid_to 2026-11-16`, premium children live, unchanged from the
+refire7 reading. `TASKROUTER-DOGFOOD-1` — `scripts/router_ask.py:586` still
+`RecallCache(ttl_s=ttl_s)`, `recall_ttl_s` still only read at `:135` and never
+applied to the cache; `docs/configuration.md` 900 s default doc unchanged.
+Owner rows `PERF-5`, `TR-…311/314/315`, `QA-TASKROUTER-14`,
+`TASKROUTER-DOGFOOD-1` all still `pending`. Commands/outputs:
+`.coding-hermes/evidence/dogfood-20261201-03-03-09-fire7/ac-pins.txt`.
+
+**Performance.** Nothing re-measured — product tree identical to run 51's
+numbers (`router_jev.py --text` 367.0 ms mean, cold import 37.8 ms, cache hit
+32.7 ms). No number a user could feel, no PERF row.
+
+**Rows filed by this fire: 0.** Dispatch plane: `/api/v1/projects` page-two
+read; `task-router-dogfood` `enabled=true`, no `disabled_at`/`disabled_by` — not
+parked.
+
+**Run record:** DuckBrain namespace `task-router`, key
+`/dogfood/ticks/task-router/task-router-dogfood-2026-12-01-03-03-09-fire7`
+(record `1a187c4c-7ef3-43b8-b153-2747753faa8b`, partition `raw_note/2026-12/`),
+disk-verified by grep BEFORE this append (key count 1, record-id count 1 in
+`~/duckbrain/namespaces/task-router/raw_note/2026-12/current.jsonl`).
+
+**Verdict: PROVENANCE-CLEAN (records-only duplicate delivery); zero product
+rows.** No code, board-row status, visibility, permission or credential change.
+The five owner data files (`data/lifecycle.jsonl`,
+`data/tables/{model_perf,model_tier,models,providers}.jsonl`) stay modified and
+UNSTAGED, as their owner rulings require. Left in the repo:
+`.coding-hermes/evidence/dogfood-20261201-03-03-09-fire7/`
+(`summary.txt`, `delivery-census.txt`, `product-delta.txt`, `ac-pins.txt`) and
+this entry.

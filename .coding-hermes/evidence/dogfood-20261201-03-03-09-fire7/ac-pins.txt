@@ -1,0 +1,35 @@
+AC pins re-derived live at tip f74428e4 (never inherited). Time ~2026-12-01 04:4x-04:5x -0500.
+
+PERF-5 (pending owner row):
+  scripts/router_server.py:6128:                timeout_s=10,            <- anchor unchanged
+  scripts/router_classify.py:312: 'timeout': _env_float('ROUTER_CLASSIFIER_TIMEOUT_S', 60.0)}
+  scripts/router_classify.py:319: 'timeout': _env_float('ROUTER_CLASSIFIER_FALLBACK_TIMEOUT_S', 60.0)})
+    (60 s lane defaults unchanged; line numbers drifted vs the fire6 anchor which cited :346, content identical intent)
+  README.md: grep -c ROUTER_CLASSIFIER_TIMEOUT_S -> 0; grep -c agent-class -> 0   <- README anchor unchanged
+  grep -rn 'PERF-5' in product source (scripts/, README, docs/ excl. .coding-hermes): only docs/dogfood/*.md mentions
+    -> no in-source fix landed; PERF-5 is live, not already-satisfied.
+
+TR-1000976681059314 (pending):
+  README.md:339:  "### Verified recipe (live-tested 2026-09-21 on :9391, real requests)"
+  README.md: grep -c agent-class -> 0
+    -> anchor unchanged.
+
+TR-1000976681059311 (pending) — verified against the COMMITTED tree (the
+  five owner data files stay modified + UNSTAGED by owner ruling):
+  git show f74428e4:data/tables/providers.jsonl:
+    xkiro    plan "$200 coding"  archive=false  valid_to=null   <- anchor unchanged
+    (the DROPPED 2026-11-30 Bane ruling exists ONLY in the unstaged working tree copy)
+
+TR-1000976681059315 (pending): committed tree xkiro-2 archive=true,
+  valid_to=2026-11-16, premium children all archive=false / valid_to null / disabled null.
+    -> anchor unchanged (same as refire7's reading at a44c46a1).
+
+TASKROUTER-DOGFOOD-1 (pending):
+  scripts/router_ask.py:586:     cache = cache if cache is not None else RecallCache(ttl_s=ttl_s)
+    -> anchor line 586 unchanged; cfg['recall_ttl_s'] is read at :135 but the
+    recall cache still never applies it (the row's premise stands).
+  docs/configuration.md still documents the 900 s recall default (lines 74/106/117).
+
+Owner row statuses at tip (all still pending, none claimed): PERF-5,
+TR-1000976681059311, TR-1000976681059314, TR-1000976681059315,
+QA-TASKROUTER-14, TASKROUTER-DOGFOOD-1.

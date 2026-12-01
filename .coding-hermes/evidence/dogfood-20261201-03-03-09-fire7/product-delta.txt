@@ -1,0 +1,15 @@
+Product allowlist delta, re-derived at the CURRENT tip (never inherited):
+battery tree 71608737 (run 50 install battery, fresh-install OK
+duckdb-2.0.1 / pyyaml-6.0.4 / task-router-0.3.0; tests 1 failed [QA-TASKROUTER-14],
+958 passed, 10 skipped) .. f74428e4 (HEAD == origin/main at this fire):
+  git diff --name-only 71608737..f74428e4 excluding .coding-hermes/ and .gitreins/:
+    docs/dogfood/2026-12-01-run50-delivery6-diagnostics.md
+    docs/dogfood/2026-12-01-run50-delivery6-integration.md
+    docs/dogfood/2026-12-01-run51-diagnostics.md
+    docs/dogfood/2026-12-01-run51-integration.md
+    skills/task-router-usage/SKILL.md
+All five are dogfood record paths (integration/diagnostics reports + the
+shipped usage skill). Zero product source, data, or packaging changes ->
+the 71608737 battery remains authoritative; no battery relaunched; the
+install leg is covered, NOT a silent pass, and no SKIPPED-install-bunker
+row is due. The tree f74428e4 names at launch was used for the AC pins.

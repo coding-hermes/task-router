@@ -1,0 +1,22 @@
+DOGFOOD FIRE 7 SUMMARY — tick task-router-dogfood-2026-12-01-03-03-09
+
+Verdict: PROVENANCE-CLEAN (records-only duplicate delivery); zero product rows.
+Dispatch 9 of 9 stamps; log ordinal fire 7 (prior: fire2, re-fire4, fire5, fire6).
+Tested HEAD == origin/main == f74428e4. Board re-censused at tip:
+  tasks.jsonl 618 rows / 618 distinct ids / 0 duplicate ids / 188 pending
+  events.jsonl 1225 rows; DOC-47 + DOC-48 each exactly one task_created event
+  (1794115000000000169 / ...170); TASKROUTER-DOGFOOD-1 event ...168 present.
+No row status changed. Nothing re-walked: the label's fresh product arm was
+completed by run 51 and left no open clause, so per the duplicate-delivery
+doctrine this delivery is a provenance check.
+Install leg: covered, not silent (battery 71608737; product allowlist delta
+empty — see product-delta.txt). No SKIPPED-install-bunker row.
+Performance: nothing re-measured; product tree identical to run 51's numbers
+(router_jev.py --text 367.0 ms mean / cold import 37.8 ms / cache hit 32.7 ms).
+No number a user could feel, no PERF row.
+AC pins: all live at tip (see ac-pins.txt). Owner data files stay unstaged.
+Run record: DuckBrain ns task-router, key
+/dogfood/ticks/task-router/task-router-dogfood-2026-12-01-03-03-09-fire7
+(record 1a187c4c-7ef3-43b8-b153-2747753faa8b, partition raw_note/2026-12/),
+disk-verified BEFORE the log append (key count 1, record id count 1).
+No code, board-row status, visibility, permission or credential change.
