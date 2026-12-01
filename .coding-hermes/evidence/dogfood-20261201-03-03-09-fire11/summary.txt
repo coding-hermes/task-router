@@ -1,0 +1,51 @@
+Tick task-router-dogfood-2026-12-01-03-03-09 — fire 11 close summary (13th delivery)
+Run this: 2026-12-01 05:39:08 delivery (gateway session 9b09a2e3-…)
+
+Verdict: PROVENANCE-CLEAN (records-only duplicate delivery); zero product rows.
+
+The label's committed walk was completed by the earlier deliveries; this fire
+is a provenance check. No product walk was repeated, no timing re-taken, no
+row minted, no row status changed.
+
+State at close:
+  tip          0f6c151e == origin/main (parity 0 0)
+  board        tasks 618 / distinct 618 / duplicate ids 0 / pending 186
+               events 1225 rows
+  owner files  ELEVEN data paths modified and UNSTAGED (owner rulings; grew
+               from fire 10's six — this fire never staged/reverted them)
+  install leg  covered — run-50 battery at 71608737 (fresh-install OK; tests
+               1 failed owned by QA-TASKROUTER-14, 958 passed, 10 skipped);
+               product allowlist diff 71608737..HEAD EMPTY; no
+               SKIPPED-install-bunker row due
+  rows filed   0; no row status changed by this fire
+  boardctl validate not re-run (no row appended; the standing baseline of
+               legacy event-ordinal errors is unchanged and does not name
+               this label — never "fixed" to make it green)
+
+AC pins re-derived live at HEAD (ac-pins.txt), all still open: PERF-5,
+TR-1000976681059311 (committed xkiro row still un-dropped),
+TR-1000976681059315 (xkiro-2 archived 2026-11-16; this fire's reading over
+data/tables/models.jsonl with the resolver predicate finds 27 unretired
+xkiro child model rows — a different-source count from fire 10's seven,
+which came from data/catalogs/commandcode.json; both support the row's
+claim, unretired children exist), TR-1000976681059314 (README:339
+2026-09-21 citation), QA-TASKROUTER-14 anchor, TASKROUTER-DOGFOOD-1
+(recall_ttl_s parsed at :135-143, never applied; RecallCache defaults to
+900 s; docs/configuration.md:74 unchanged).
+
+Performance: nothing re-measured — the product tree is byte-identical to
+run 51's numbers (router_jev.py --text 367.0 ms mean / cold import 37.8 ms /
+cache hit 32.7 ms). No number a user could feel; PERF-5 remains the only
+perf work owed.
+
+Records left in the repo:
+  .coding-hermes/evidence/dogfood-20261201-03-03-09-fire11/{ac-pins.sh,
+  ac-pins.txt, delivery-census.txt, product-delta.txt, summary.txt} and the
+  fire-11 entry in .coding-hermes/dogfood-log.md.
+Memory: DuckBrain ns task-router key
+  /dogfood/ticks/task-router/task-router-dogfood-2026-12-01-03-03-09-fire11
+  (record 45d4382b-adb4-4ff0-8993-eb0ff6b055f6, event/2026-12/), verified by
+  exact-key recall and on-disk grep BEFORE this entry (key count 1, record-id
+  count 1 in ~/duckbrain/namespaces/task-router/event/2026-12/current.jsonl).
+
+No code, board-row status, visibility, permission or credential change.

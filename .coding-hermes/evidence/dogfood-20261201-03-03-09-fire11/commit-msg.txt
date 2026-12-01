@@ -1,0 +1,30 @@
+records(dogfood): 03-03-09 label fire 11 provenance close, 0 rows, product delta empty
+
+Tick task-router-dogfood-2026-12-01-03-03-09, 13th delivery (log ordinal
+fire 11). Records-only duplicate delivery: the committed walk was completed
+by earlier deliveries; this fire verified the current tip instead.
+
+Verified live (commands/artifacts in
+.coding-hermes/evidence/dogfood-20261201-03-03-09-fire11/):
+- HEAD == origin/main == 0f6c151e, parity 0 0.
+- Product allowlist diff 71608737..HEAD EMPTY; run-50 install battery at
+  71608737 stays authoritative (install leg covered, no SKIPPED row).
+- Board at tip: 618 rows / 618 distinct ids / 0 duplicate ids / 186 pending;
+  events.jsonl 1225 rows. Rows filed: 0; no row status changed.
+- AC pins re-derived live at tip, all still open: PERF-5,
+  TR-1000976681059311, TR-1000976681059314, TR-1000976681059315,
+  QA-TASKROUTER-14, TASKROUTER-DOGFOOD-1 (plus TR-266 / TR-1000242751831738
+  still blocked, TR-117 / INT-CI-20 still pending). New reading this fire:
+  models.jsonl provider==xkiro, predicate archive=false AND disabled!=true
+  AND valid_to null/empty/future finds 27 unretired child rows (fire 10's
+  seven came from data/catalogs/commandcode.json — different source, same
+  conclusion: unretired xkiro children exist).
+- Nothing re-measured (product tree byte-identical to run 51's numbers).
+- DuckBrain run record key
+  /dogfood/ticks/task-router/task-router-dogfood-2026-12-01-03-03-09-fire11
+  (record 45d4382b-adb4-4ff0-8993-eb0ff6b055f6, event/2026-12/), verified on
+  disk before this entry.
+
+No code, board-row status, visibility, permission or credential change.
+Eleven owner-data files stay modified and UNSTAGED on purpose (owner
+rulings); this commit stages only the log entry and the fire11 evidence dir.

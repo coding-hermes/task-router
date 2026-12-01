@@ -1,0 +1,28 @@
+Product allowlist: task_router scripts tests data README.md pyproject.toml Makefile
+Graded install tree (run-50 battery): 71608737
+Fire 10 tested tip: 3e1cd3e9 (its closeout commit 0f6c151e is HEAD when fire 11 began)
+This fire's tip: 0f6c151e
+
+git diff --name-only 71608737..HEAD -- task_router scripts tests data README.md pyproject.toml Makefile
+=> (empty)
+Product-allowlist commits 71608737..HEAD: 0
+
+Commits in 3e1cd3e9..HEAD (1), not a product commit:
+  0f6c151e 2026-12-01T05:37:12-05:00 records(dogfood): 03-03-09 label fire 10
+           provenance close, 0 rows, product delta empty
+           files: .coding-hermes/{dogfood-log.md,evidence/…-fire10/*}
+
+Conclusion: the product tree is byte-identical to 71608737 (and transitively
+to fire 9/10's tested tips af83a28e/3e1cd3e9 for those paths). The run-50
+install battery (fresh-install OK duckdb-2.0.1/pyyaml-6.0.4/task-router-0.3.0;
+tests 1 failed [QA-TASKROUTER-14], 958 passed, 10 skipped) remains the
+authoritative install evidence; no battery relaunched, no
+SKIPPED-install-bunker row due.
+
+Working tree untouched by this fire: ELEVEN owner-data paths stay modified and
+UNSTAGED (data/lifecycle.jsonl, data/state/seed_cache/manifest.json,
+data/tables/{benchmarks,model_aliases,model_catalog,model_notes,model_perf,
+model_tier,models,probe_gaps,providers}.jsonl) — grew from fire 10's six
+recorded paths; never staged, reverted or committed by this fire.
+Parity: HEAD == 0f6c151e == origin/main,
+rev-list --left-right --count HEAD...origin/main = 0 0.

@@ -1,0 +1,43 @@
+Delivery census — tick task-router-dogfood-2026-12-01-03-03-09, fire 11 (13th delivery)
+2026-12-01 05:39:08,658 (= this fire's stamp)
+
+Source: agent.turn_context lines across /home/kara/.hermes/logs/agent.log* (live
++ rotated members), filtered to this label, deduped per second.
+
+Stamps carrying the label (14 total):
+  22:03:22,758   dispatch 1
+  22:54:55,344   dispatch 2
+  23:08:31,950   dispatch 3
+  00:31:48,022   dispatch 4
+  02:29:43,702   history=470 — continuation turn in the SAME session, NOT a dispatch
+  03:00:35,037   dispatch 5
+  03:34:49,091   dispatch 6
+  04:07:06,560   dispatch 7
+  04:36:31,083   dispatch 8  → fire 7 close (tested tip 269a2eb4)
+  04:55:02,375   dispatch 9  → fire 8 close (tested tip 2b6ffba3)
+  05:13:22,000   dispatch 10 → fire 9 close (tested tip ec005923)
+  05:25:05,162   dispatch 11 → fire 10 close (tested tip 3e1cd3e9; its closeout
+                                commit 0f6c151e is HEAD when fire 11 began)
+  05:39:08,658   dispatch 12 = THIS FIRE
+                 (log ordinal fire 11, delivery 13 when the earlier
+                  deliveries' own numbering is counted per their entries)
+
+Numbering note: the label's earlier committed entries count deliveries under
+their own chain (fire 7 "ninth delivery", fire 8 "tenth", fire 9 "eleventh",
+fire 10 "twelfth"); the same stamps rank 8..11 under the plain history=0
+count above because fire 7's census folded 22:03..04:36 into eight stamps
+while the older entries' maps also cover them — both numberings agree on
+which STAMP each fire owns, which is the map this record pins. My fire owns
+05:39:08,658; every other stamp is covered by a committed entry.
+
+All dispatch stamps live in gateway session
+9b09a2e3-0929-499e-a398-8043ca1e30f7 — one session end-to-end, so there is NO
+foreign concurrent owner for this label. inbound-message census for the label
+is 0 across the live and rotated members; delivery arrives via the
+turn_context stream, the same reading every earlier fire recorded.
+
+Census commands:
+  grep -h -a 'task-router-dogfood-2026-12-01-03-03-09' \
+    /home/kara/.hermes/logs/agent.log* | grep -a 'agent.turn_context' | sort -u
+  grep -h -a 'task-router-dogfood-2026-12-01-03-03-09' /home/kara/.hermes/logs/agent.log* \
+    | grep -a -c 'inbound message'   # = 0
