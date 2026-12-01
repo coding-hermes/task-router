@@ -1,0 +1,28 @@
+DOGFOOD RE-FIRE 7 — PERFORMANCE OF THE HEADLINE OPERATION (fresh-install quickstart + daily resolve)
+Host: 16 cores, /proc/loadavg 14.66 34.31 38.53 at measurement time (moderate-high load).
+Tree: git archive of HEAD 94423e3a. Interpreter: task-router/.venv (duckdb 2.0.0). No code changed.
+
+COLD seed (fresh archive, no seed cache) — the whole first-run wait a new user pays:
+$ /usr/bin/time -f 'WALL=%e USER=%U SYS=%S MAXRSS_KB=%M' python scripts/router_seed.py
+RC=0   WALL=48.71  USER=43.08  SYS=4.63  MAXRSS_KB=224332
+(previously documented PERF-3 baseline: 93.7-96.8 s wall at loadavg 48/16c — the 48.7 s here is at
+loadavg 14.66, so it is a load-confounded comparison, not a proven 2x speedup)
+
+WARM seed (same tree, seed cache present):
+$ python scripts/router_seed.py
+RC=0   WALL=0.36  MAXRSS_KB=75704   SEED CACHE HIT 73d6dddd0c98 (34 input tables unchanged)
+
+router validate --json after seed:
+RC=0   WALL=0.19  MAXRSS_KB=78048   {"valid": true, ...}
+
+router spawn P1_CODING --format json --quiet (x3, warm):
+WALL 0.39 / 0.35 / 0.34 s   MAXRSS_KB 93792 / 93304 / 92812
+chain 14 hops, source registry.json, head deepseek-duckbrain-sync/deepseek-flash
+head differs from run 49's xkiro hop 1 because this run read LIVE gates: exclusions[0] =
+  {"hop":1,"provider":"xkiro","model":"openai/gpt-6-luna","why":["health DOWN (2026-12-01T08:57:26+00:00)"],"codes":["health-down"]}
+and stderr warned "quota-state paths diverge ... spawn read ~/.hermes/model-router/quota-state.json".
+That is the documented behaviour — a fresh archive is NOT gate-isolated unless ROUTER_STATE_DIR is exported.
+
+VERDICT: nothing here is slow enough for a user to feel. Sub-second resolve, sub-second warm seed,
+and the only second-scale cost is the one-time derivation (48.7 s cold, in line with the documented
+1-2 minute budget). No PERF row filed; no profiler launched, because no number justifies one.

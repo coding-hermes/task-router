@@ -1,0 +1,34 @@
+DOGFOOD RE-FIRE 7 — INGRESS DOCS CHECK (skill claim vs shipped source at HEAD 94423e3a)
+
+CLAIM A (skills/task-router-usage/SKILL.md:225-230):
+  "a resolver error (profile not in registry) does NOT refuse — forward still fires the HTTP call with
+   no model field and the target may 400; the real cause is only in null_reasons.model_chosen (TR-323).
+   And `forward` exits 1 on a resolver-error failure but 0 on every other ledgered failure — check the
+   ledger row, not the exit code, to judge outcome (fix pending, see row)."
+
+SOURCE at HEAD:
+$ sed -n '453,459p' scripts/router_ingress.py
+def resolve_model(...) -> tuple:
+    """Ask the ROUTER which pair should serve this request (never the caller).
+    ...
+    caller's: on a model:'router' endpoint it is now a named refusal
+    (``model-unresolved``, TR-323) and the hop is never fired; on an endpoint
+    that declared model=none the hop simply goes out without a model field.
+$ sed -n '1433p' scripts/router_ingress.py
+            return finish("refused", "model-unresolved: %s" % model_reason)
+$ sed -n '1907,1913p' scripts/router_ingress.py
+    # TR-323: the ledger IS the outcome surface. A refused / failed / timed-out
+    # forward that wrote its row exits 0 — matching every other ledgered
+    # failure in this tool and the fail-open contract — so a caller reads the
+    # row instead of parsing stderr. Nonzero means NO row was written (the CLI
+    # never reached the ledger).
+    return 0 if out.get("ledger") is not None else 1
+
+BOARD: TR-323 status=complete (P1, "INGRESS forward fires a doomed call when the router cannot resolve
+a model — resolver error is not in the refusal set, contradicting the contract").
+
+=> The skill describes the PRE-TR-323 behavior as current ("does NOT refuse", "still fires the HTTP
+call", "exits 1 on a resolver-error failure") and labels a COMPLETE row "fix pending". An integrator
+following it will (a) expect rc=1 to distinguish a resolver failure from other ledgered failures — it
+no longer does, every ledgered failure returns 0 — and (b) expect the target endpoint to receive a
+model-less request that can 400 — it never receives one; the hop is refused as model-unresolved.

@@ -1,0 +1,45 @@
+DOGFOOD RE-FIRE 7 — AC PIN RE-DERIVATION AT HEAD 94423e3a (== origin/main, 0 0)
+All commands run in /home/kara/task-router.
+
+[PERF-5] timeout pin
+$ grep -n "timeout_s=10" scripts/router_server.py | head -3
+6128:                timeout_s=10,
+$ sed -n '312p;319p' scripts/router_classify.py
+312:              'timeout': _env_float('ROUTER_CLASSIFIER_TIMEOUT_S', 60.0)}]
+319:                      'timeout': _env_float('ROUTER_CLASSIFIER_FALLBACK_TIMEOUT_S', 60.0)})
+$ grep -c ROUTER_CLASSIFIER_TIMEOUT_S README.md
+0
+=> PIN LIVE (floor-and-ceiling both 60 s, undocumented in README).
+
+[TR-1000976681059314] README "live-tested" recipe without agent-class
+$ grep -n "live-tested" README.md
+339:### Verified recipe (live-tested 2026-09-21 on :9391, real requests)
+$ grep -c "agent-class" README.md
+0
+=> PIN LIVE.
+
+[TR-1000976681059311] xkiro still advertised at HEAD (owner drop uncommitted)
+$ git show HEAD:data/tables/providers.jsonl | jq -r 'select(.id=="xkiro") | {archive,valid_to,plan}'
+{"archive": false, "valid_to": null, "plan": "$200 coding"}
+=> PIN LIVE. Working tree carries archive=true plan "DROPPED 2026-11-30 ..." (owner ruling; left UNSTAGED).
+
+[TR-1000976681059315] xkiro-2 four premium children unretired at HEAD
+$ git show HEAD:data/tables/providers.jsonl | jq -r 'select(.id=="xkiro-2") | {archive,valid_to}'
+{"archive": true, "valid_to": "2026-11-16"}
+$ git show HEAD:data/tables/models.jsonl | jq -r 'select(.provider=="xkiro-2" and (.archive//false)==false and .disabled!=true and (.valid_to==null or .valid_to>"2026-12-01")) | .model'
+openai/gpt-6.2-astra
+openai/gpt-6.2-sol
+z-ai/glm-5.3-flashx
+z-ai/glm-5.3-flashx-legal
+=> PIN LIVE (all four still rank behind an archived provider row).
+
+[TASKROUTER-DOGFOOD-1] recall_ttl_s not applied
+$ sed -n '577,586p' scripts/router_ask.py
+577: def recall(query, provider, corpus_version='', cache=None, ttl_s=None) -> dict:
+586:     cache = cache if cache is not None else RecallCache(ttl_s=ttl_s)
+$ grep -n "recall_ttl_s" scripts/*.py
+126/135/137/140/143 — only load_config assignment; no consumer reads cfg['recall_ttl_s']
+=> PIN LIVE (row still pending, unclaimed: worktree/branch null).
+
+[BOARD] rows 616 / distinct ids 616 / duplicates 0 / pending 186; events 1223 rows.
+boardctl validate: pre-existing FAIL (465 errors, 630 warnings) from descending event ordinals — no error names this fire.

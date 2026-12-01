@@ -1,0 +1,61 @@
+{
+  "tick": "task-router-dogfood-2026-12-01-06-54-43",
+  "fire": 7,
+  "kind": "provenance-check + one un-touched documented surface (usage skill read as integrator)",
+  "tested_head": "a44c46a15dbf3a4b0554c1c27816bef6836754a5",
+  "product_delta_since_install_grading": "empty",
+  "product_allowlist": [":!.coding-hermes", ":!docs/dogfood", ":!skills"],
+  "install_leg": {
+    "state": "inherited-covered",
+    "graded_commit": "716087372d3d253b8bdc66b37d4152a7e52f472b",
+    "agent": "eee04b54 @ bunker-mvp",
+    "fresh_install": "OK (duckdb-2.0.1, pyyaml-6.0.4, task-router-0.3.0)",
+    "tests": "1 failed, 958 passed, 10 skipped in 680.24 s",
+    "known_red_owner": "QA-TASKROUTER-14 (tests/test_metrics_endpoint.py::test_peer_is_loopback_fails_closed)",
+    "skipped_row_due": false
+  },
+  "rows_filed": [
+    {
+      "id": "DOC-47",
+      "priority": "P3",
+      "type": "bug",
+      "finding": "usage skill documents the pre-atomic seed refusal that no longer happens",
+      "anchors": ["skills/task-router-usage/SKILL.md:44-48", "scripts/router_seed.py:2328-2337", "scripts/router_seed.py:2562", "README.md:52-53"],
+      "measurement": {"flagless_seed_rc": 0, "make_seed_rc": 0, "satisfiability": "918/918", "registry_bytes": 10823791}
+    },
+    {
+      "id": "DOC-48",
+      "priority": "P3",
+      "type": "bug",
+      "finding": "usage skill documents the pre-TR-323 ingress contract as current",
+      "anchors": ["skills/task-router-usage/SKILL.md:225-230", "scripts/router_ingress.py:456-458", "scripts/router_ingress.py:1433", "scripts/router_ingress.py:1913"],
+      "owner_row_status": "TR-323 complete"
+    }
+  ],
+  "stale_row_note": {
+    "id": "TR-1000976681059246",
+    "status": "pending P1",
+    "note": "premise (flagless seed refuses) no longer reproduces at HEAD; not edited, no sibling minted; measurement gap still tracked by TR-384"
+  },
+  "performance": {
+    "host": "16 cores, loadavg 14.66",
+    "cold_seed": {"wall_s": 48.71, "user_s": 43.08, "sys_s": 4.63, "maxrss_kb": 224332},
+    "warm_seed_cache_hit": {"wall_s": 0.36, "maxrss_kb": 75704},
+    "validate": {"wall_s": 0.19, "valid": true},
+    "spawn_p1_coding": {"wall_s": [0.39, 0.35, 0.34], "hops": 14, "source": "registry.json", "maxrss_kb": [93792, 93304, 92812]},
+    "verdict": "nothing a user would feel; no PERF row, no profile"
+  },
+  "board": {
+    "rows": 618,
+    "distinct_ids": 618,
+    "duplicate_ids": 0,
+    "pending": 188,
+    "events": 1225,
+    "validate": "FAIL (465 error(s), 630 warning(s)) - pre-existing descending event ordinals, unchanged",
+    "rows_committed_by_harvester": "a44c46a1 (SCHED-GAP-17041) carried DOC-47/DOC-48 into the board; this fire's own commit is log + evidence only"
+  },
+  "sibling_commits_mid_fire": ["cc945387", "a2ffea43", "a44c46a1"],
+  "memory_record": {"namespace": "task-router", "key": "/dogfood/ticks/task-router/task-router-dogfood-2026-12-01-06-54-43-fire7", "id": "5b3df447-d954-417a-b1a1-ecee16696f70", "partition": "event/2026-12/", "readback": "1 occurrence on disk in current.jsonl"},
+  "verdict": "DOCS-STALE: the shipped usage skill contradicts the code it ships with; two rows filed",
+  "mutations": {"code": false, "row_status": false, "visibility": false, "permissions": false, "credentials": false}
+}

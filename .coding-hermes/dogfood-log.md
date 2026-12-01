@@ -2660,3 +2660,124 @@ and UNSTAGED, as their owner rulings require. Left in the repo:
 `.coding-hermes/evidence/dogfood-20261201-03-03-09-fire6/`
 (`summary.txt`, `delivery-census.txt`, `product-delta.txt`, `ac-pins.txt`)
 and this entry.
+
+## 2026-12-01 — Re-fire 7 (dispatch 7): DOCS-STALE — the usage skill contradicts the code it ships with; two rows
+
+Tick `task-router-dogfood-2026-12-01-06-54-43`, **dispatch 7** of the label, tested
+commit **`a44c46a15dbf3a4b0554c1c27816bef6836754a5`** (HEAD == `origin/main`,
+`git rev-list --left-right --count HEAD...origin/main` = `0 0`). Fire 1 completed the
+fresh product arm (run 51); fires 2-6 were records-only. This delivery is a provenance
+check plus **one documented surface no prior fire of this tick had walked**: the shipped
+usage skill, read as an integrator and adjudicated against itself, the README and the
+shipped source. That walk found two live contradictions, so the fire is not another
+zero-row receipt.
+
+**Delivery census.** `agent.turn_context` lines carrying the label: `01:54:50` (1, the
+product arm), `02:28:42` (history=125 continuation), `02:51:57` (2), `03:23:55` (3),
+`03:37:44` (5, no receipt — disclosed by re-fire 6), `03:41:31` (6, commit `94423e3a`
+@ `03:50:26`) and `03:52:36` (7, this fire). All seven are one gateway session
+`cdc9de9d-e2e9-4d18-ae07-298f5748ab57`; no foreign owner. Tick row remains terminal
+`failed` (gateway HTTP 502); the lane is enabled and not parked.
+Capture: `.coding-hermes/evidence/dogfood-20261201-refire7/delivery-census.txt`.
+
+**Product delta empty.** Allowlist diff `git diff --stat 71608737..HEAD --
+':!.coding-hermes' ':!docs/dogfood' ':!skills'` prints nothing: no path under
+`task_router/`, `scripts/`, `tests/`, `pyproject.toml` or `Makefile` changed since the
+install battery graded `71608737`.
+
+**Finding 1 — `DOC-47` (P3, bug): the seed guidance describes a refusal that no longer
+happens.** `skills/task-router-usage/SKILL.md:44-48`, the primary "Run commands" block,
+says flagless `router seed` "EXITS 1 on the committed tree", "STILL writes registry.json
+and rewrites 2 tracked data/tables files before it refuses" (citing
+`TR-1000976681059248`, now **complete**) and that "`make seed` (Makefile:60) passes no
+flag and fails". Measured on a `git archive` of HEAD with the repo venv
+(duckdb 2.0.0): flagless seed **rc=0**, `SATISFIABILITY OK: all 918 rating(s) in the emit
+domain are servable by at least one routable lane`, `registry.json` 10570.1 KB written;
+`make seed` **rc=0**. The math hole is handled by **withdrawing** the ratings — seed
+output: `math levels 0..5 WITHDRAWN from the emit domain` / `DECLARED UNMEASURED` — so
+the gate finds nothing unsatisfiable and publishes. The write-before-check half is also
+already fixed in source: `scripts/router_seed.py:2328-2337` stages every output outside
+the repo ("A refused run publishes nothing") and the REFUSE `sys.exit(1)` at `:2562`
+precedes `_publish_run`. `README.md:52-53` says "A checkout's `make seed && make
+validate` passes with no env vars at all" — the skill contradicts the README, the source
+and its own run-42/run-46 sections. Evidence:
+`.coding-hermes/evidence/dogfood-20261201-refire7/seed-docs-probe.txt`.
+
+**Finding 2 — `DOC-48` (P3, bug): the ingress section documents the pre-TR-323 contract
+as current.** `SKILL.md:225-230` says a resolver error "does NOT refuse — forward still
+fires the HTTP call with no model field and the target may 400", that "`forward` exits 1
+on a resolver-error failure but 0 on every other ledgered failure", and labels it "fix
+pending". HEAD says the opposite on all three: `scripts/router_ingress.py:456-458` — "a
+null choice ... is now a named refusal (`model-unresolved`, TR-323) and the hop is never
+fired"; `:1433` `return finish("refused", "model-unresolved: %s" % model_reason)`;
+`:1913` `return 0 if out.get("ledger") is not None else 1`. Board `TR-323` is
+**complete**. Evidence:
+`.coding-hermes/evidence/dogfood-20261201-refire7/ingress-docs-check.txt`.
+
+**Stale-row note (no row minted).** `TR-1000976681059246` ("router_seed.py refuses
+flaglessly") is still pending P1, but its premise no longer reproduces at HEAD: flagless
+seed exits 0 on a clean archive. The underlying measurement gap stays tracked by
+`TR-384`. Recorded for that row's owner; the row was not edited.
+
+**Install leg: inherited-covered, explicitly.** Committed run-51 evidence records the
+terminal battery at `71608737` (agent `eee04b54` @ bunker-mvp): `fresh-install OK`
+(`duckdb-2.0.1`, `pyyaml-6.0.4`, `task-router-0.3.0`); tests
+`1 failed, 958 passed, 10 skipped in 680.24 s` at
+`tests/test_metrics_endpoint.py::test_peer_is_loopback_fails_closed`, owned by
+`QA-TASKROUTER-14`. The product tree is byte-identical to that commit, so no battery was
+relaunched and no SKIPPED-install row is due.
+
+**Performance: measured, nothing a user would feel, no PERF row.** 16 cores, loadavg
+14.66: cold derivation seed **48.71 s** wall / 43.08 user / 224 MB RSS (PERF-3's
+93.7-96.8 s baseline was at loadavg 48 — a load-confounded comparison, not a proven 2x);
+warm cache-hit seed **0.36 s**; `router validate --json` **0.19 s**, `valid=true`; warm
+`router spawn P1_CODING --format json` **0.39 / 0.35 / 0.34 s**, 14 hops,
+`source: registry.json`. The fresh archive read LIVE gates (hop-1 xkiro excluded
+`health-down`; stderr warned `quota-state paths diverge`) — documented behaviour, not a
+defect. Numbers: `.coding-hermes/evidence/dogfood-20261201-refire7/perf-quickstart.txt`.
+
+**AC pins re-verified live at HEAD.** `PERF-5`: `scripts/router_server.py:6128`
+`timeout_s=10`; `scripts/router_classify.py:312/319` both default 60 s; `README.md` zero
+`ROUTER_CLASSIFIER_TIMEOUT_S`. `TR-1000976681059314`: `README.md:339` still
+"live-tested 2026-09-21", zero `agent-class`. `TR-1000976681059311`: HEAD
+`providers.jsonl` `xkiro` `archive=false`, `valid_to=null`, plan `$200 coding`; the
+owner DROPPED ruling exists only in the unstaged tree. `TR-1000976681059315`:
+`xkiro-2` archived at `valid_to=2026-11-16` while all four premium children
+(`openai/gpt-6.2-astra`, `openai/gpt-6.2-sol`, `z-ai/glm-5.3-flashx`,
+`z-ai/glm-5.3-flashx-legal`) remain `archive=false`, `valid_to=null`,
+`disabled=null`. `TASKROUTER-DOGFOOD-1`: `scripts/router_ask.py:586` still builds
+`RecallCache(ttl_s=ttl_s)` and no script reads `cfg['recall_ttl_s']`. Commands and
+outputs: `.coding-hermes/evidence/dogfood-20261201-refire7/ac-pins.txt`.
+
+**Sibling commits landed mid-fire (attributed, not mine).** Between this fire's first fetch
+and its closeout, a second dogfood lane on the same board — tick label
+`task-router-dogfood-2026-12-01-03-03-09` — landed two records commits (`cc945387`
+"03-03-09 label fire 6", `a2ffea43` fire 5), and the board harvester then landed
+`a44c46a1` "chore(board): harvest stranded board rows from tick
+task-router-foreman-2026-12-01-08-20-20 (SCHED-GAP-17041)". Every path in
+`94423e3a..a44c46a1` is a record path (board JSONL, log, evidence dirs). The product
+allowlist diff was re-derived at the NEW tip and is still empty. **Disclosure:** the
+harvest commit `a44c46a1` is what put `DOC-47` and `DOC-48` (and their `task_created`
+events) into the committed board — this fire's own closeout commit therefore carries only
+the log entry and the evidence directory, and it does not re-add board rows.
+
+**Board.** At HEAD `a44c46a1`: `tasks.jsonl` **618 rows / 618 distinct ids / 0 duplicate
+ids / 188 pending**; `events.jsonl` 1225 rows; `DOC-47` and `DOC-48` each carry exactly
+one `task_created` event. `boardctl validate` remains the pre-existing **`FAIL (465
+error(s), 630 warning(s))`** from descending event ordinals — no error names either new
+row. **Rows filed by this fire: 2 (`DOC-47`, `DOC-48`).** No row status changed.
+
+**Run record:** DuckBrain namespace `task-router`, key
+`/dogfood/ticks/task-router/task-router-dogfood-2026-12-01-06-54-43-fire7`
+(record `5b3df447-d954-417a-b1a1-ecee16696f70`, partition `event/2026-12/`), read back
+on disk: exactly one occurrence of the record id in
+`event/2026-12/current.jsonl`.
+
+**Verdict: DOCS-STALE — the shipped usage skill contradicts the code it ships with; two
+rows filed.** No code, board-row status, visibility, permission or credential change.
+The five owner data files (`data/lifecycle.jsonl`,
+`data/tables/{model_perf,model_tier,models,providers}.jsonl`) stay modified and
+UNSTAGED, as their owner rulings require. Left in the repo:
+`.coding-hermes/evidence/dogfood-20261201-refire7/` (`delivery-census.txt`,
+`ac-pins.txt`, `seed-docs-probe.txt`, `ingress-docs-check.txt`,
+`perf-quickstart.txt`, `summary.json`) and this entry.

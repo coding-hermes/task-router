@@ -1,0 +1,54 @@
+DOGFOOD RE-FIRE 7 — SEED REFUSAL PROBE (the docs claim vs the shipped tree)
+Tree: git archive HEAD (94423e3a) into a scratch dir, interpreter /home/kara/task-router/.venv/bin/python (duckdb 2.0.0).
+The shipped skill (skills/task-router-usage/SKILL.md:44-48) states, in the primary "Run commands"
+section, that flagless `router seed` EXITS 1 on the committed tree and "STILL writes registry.json and
+rewrites 2 tracked data/tables files before it refuses" and that "`make seed` (Makefile:60) passes no
+flag and fails".
+
+ARM 1 — flagless seed, no flags, no env overrides
+$ cd $S/src && /home/kara/task-router/.venv/bin/python scripts/router_seed.py
+RC=0
+SATISFIABILITY OK: all 918 rating(s) in the emit domain are servable by at least one routable lane
+exported tables to /home/kara/.local/share/task-router/scratch/ns/routing
+wrote <scratch>/src/registry.json (10570.1 KB)
+synced data/tables -> <scratch>/src/data/tables
+seed cache: stored 73d6dddd0c98 (14 tables)
+
+ARM 2 — the documented quickstart target itself
+$ cd $S/src && make seed
+RC=0
+(wrote registry.json 10570.1 KB; synced data/tables; seed cache hit path)
+
+ARM 3 — cold derivation timing (fresh archive, no seed cache)
+$ /usr/bin/time -f 'WALL=%e USER=%U SYS=%S MAXRSS_KB=%M' python scripts/router_seed.py
+RC=0
+WALL=48.71 USER=43.08 SYS=4.63 MAXRSS_KB=224332
+SATISFIABILITY OK: all 918 rating(s) in the emit domain are servable by at least one routable lane
+
+WHY there is no refusal at HEAD (seed output, verbatim):
+  unmeasured: math levels 0..5 WITHDRAWN from the emit domain (6 level row(s)) — no routable lane can
+  hold math >= 0: the only lane that ever held a math tier (ollama-cloud/qwen3.5:397b, bench AIME26 1.0)
+  was retired 2026-09-25 and is disabled + unpriced, leaving a ONE-VALUE live population — glm-5.2 at
+  perf 0.992 ... Levels -5..-1 stay published
+  DECLARED UNMEASURED: math levels 0..5 — no routable lane can hold math >= 0 ...
+The math hole is handled by WITHDRAWING the ratings from the emit domain, so the satisfiability gate
+finds no unsatisfiable rating and the run publishes.
+
+WHY the "writes before it refuses" half is also stale in source:
+$ sed -n '2328,2337p' scripts/router_seed.py
+# satisfiability gate. The old shape wrote registry.json, the ns mirror and
+# data/tables right here and only THEN ran the gate (bottom-of-module), so a
+# REFUSED seed exited 1 with a freshly published registry + re-synced tables
+# behind it ... Now the run builds its outputs into a run-unique staging directory
+# OUTSIDE the repo (tempfile.mkdtemp), the gate grades exactly those staged bytes,
+# and only a passing (or explicitly allowed) gate publishes them verbatim. A
+# refused run publishes nothing.
+Gate order at HEAD: scripts/router_seed.py:2546-2568 prints SATISFIABILITY FAIL / "Seeding REFUSED"
+and sys.exit(1) BEFORE the `_publish_run(_doc, _staging)` call that follows the gate.
+Board: TR-1000976681059248 (the write-before-refuse row this text cites) is status=complete.
+Board: TR-1000976681059246 (the "flagless seed refuses" row) is pending but its premise no longer
+reproduces at HEAD — flagless seed exits 0 on a clean archive.
+
+NOTE on the probe environment: ARM 1/2 ran without TASK_ROUTER_HOME, so the run exported its scratch
+ns mirror to ~/.local/share/task-router/scratch/ns/routing (the documented default), not into the repo.
+No repository file was modified; the archive dir is a git-archive (no .git).
