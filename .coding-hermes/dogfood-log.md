@@ -1649,3 +1649,107 @@ printed `CI GATE: SKIP — CI state unknowable` (gh not authenticated),
 = 1. The remote integration report begins with the fire-6 heading. This
 correction entry is the only follow-up commit. The gate degradation is noted,
 not used: no `ALLOW_RED_PUSH` was set and nothing was overridden.
+## Run 49, fire 7 — 2026-12-01 — AC-pin decay verification, one stale row found
+
+Tick `task-router-dogfood-2026-11-30-22-01-19`, seventh delivery. Tested HEAD
+`2dc26201e6c92f8f168b6a80af017201767fc94c`, `HEAD == origin/main` (0 ahead / 0
+behind after fetch). Consumer: the fire-5 `git archive` extraction at
+`4abcd527` reused unchanged as the control arm (venv 3.14.5, seeded registry).
+
+**Census: 7 deliveries, same gateway session, no foreign owner.** Re-derived with
+`grep -h -a` over the `agent.turn_context` family in `agent.log`/`agent.log.1`
+(`history=0`): 17:01:23, 17:46:58, 18:27:27, 18:40:50, 19:01:59, 19:28:39,
+19:52:48 local — all session `13f1a1e4-0e0e-44db-8af8-a38afc1c443c`. Models
+rotated kimi-k3 → kimi-latest → gpt-6.1-sol → gpt-5.6-terra across fires.
+
+**The re-dispatch engine is the scheduler.** This tick's row is `status=failed`,
+`spawned_at 17:01:19`, `completed_at 18:11:26`, error verbatim `gateway HTTP 502
+and exec fallback disabled: gateway POST: HTTP 502: timed out`. The sibling
+`task-router-qa-2026-11-30-18-34-35` row carries the same 502 text, so the
+failure mode is lane-family wide. Owner is scheduler/gateway, not this board.
+All 11 `task-router%` projects were `enabled=1` with empty
+`disabled_at`/`disabled_by` at delivery (census needed
+`?limit=500&offset=0/500`; the list reports `total=732`, so one page hides rows).
+Nothing parked, nothing woken, no cooldown touched.
+
+**Why no new product arm.** `git diff --stat 7bfd4e88..HEAD` is two paths —
+`.coding-hermes/dogfood-log.md` and fire 6's `push-verify-records-7bfd4e88.txt`
+— a records-only delta with the product byte-identical. Fire 6 already completed
+this tick's last untouched documented surface (`router decide`, ACP-ROUTER-001)
+and left no open product clause, so this delivery is a provenance + decay check.
+Install leg stays covered by fire 2's terminal battery on the same product tree;
+`ci-act` was narrowed (below), not silently passed.
+
+**Decay check over every pending row run 49 filed — six pins live, one stale.**
+
+- `TR-1000976681059311` LIVE: committed `providers.jsonl` still has xkiro
+  `archive=false`/`valid_to=null` and `spawn P1_CODING` still heads
+  `xkiro/openai/gpt-6-luna`; the owner's 2026-11-30 retirement is still
+  UNCOMMITTED (working tree only: 80 lines across `models.jsonl`, `archive=true`,
+  `valid_to=2026-11-30`).
+- `TR-1000976681059312` LIVE by manifest: fingerprint still
+  `8505e3b90c90fc76…`, `source_hash` still `e91747871b47…` at HEAD; the
+  derivation itself was not re-run this fire (~90 s of shared host for a
+  byte-identical manifest).
+- `TR-1000976681059313` LIVE: `circuit record-failure nosuch-provider
+  nosuch-model` is still rc 0, still prints `OPEN … 1/2 pairs failing` and
+  still renders the phantom pair first-class in `circuit status --json`.
+- `TR-1000976681059-1` LIVE: `estimate --format text` still ends
+  `chain total (all 22 priced hops): $5.8550 · payg 2 · subscription 19` while
+  JSON `totals.unknown_billing_hops=1`.
+- `PERF-4` LIVE, re-measured: un-bootstrapped `decide` rc 1
+  `RECEIPT_KEY_UNAVAILABLE` in 1.1292/0.7751/0.7138 s against control
+  `INVALID_REQUEST` 0.1226/0.2296 s (host loadavg 36/16c).
+- `PERF-1/2/3` unchanged and NOT re-derived (no product delta; the seed derive
+  alone is ~90 s). `QA-TASKROUTER-14` open and not reproduced — its premise is
+  CPython 3.12.3-specific and this host answers
+  `::ffff:127.0.0.1`.is_loopback True on 3.14.9, so that fire neither confirms
+  nor refutes it.
+
+**The finding: `TR-1000976681059309` is already satisfied in-tree.** The row's
+own criterion is "a fresh home shows zero policy-gate-missing-row exclusions for
+registry-known providers". The committed code fixes exactly that and names the
+row id in its comment: `scripts/state_dir.py:226-245` `model_provider_ids()` —
+*"Providers named ONLY by the registry's models table
+(TR-1000976681059309)"* — feeds `bootstrap_quota_state()`'s `provider_ids_list`,
+so the first-run sample is seeded from `models.jsonl` providers too. That matters
+because `deepseek-duckbrain-sync` has 0 rows in committed `providers.jsonl` and 1
+in `models.jsonl`: table-only seeding could never include it. Fresh repro (state
+dir file count 0, empty HOME): `spawn P1_CODING` rc 0,
+`policy-gate-missing-row` count **0**, hop 2
+`deepseek-duckbrain-sync/deepseek-flash` present and routable, bootstrap note
+still `first-run bootstrap: all providers OPEN`. So the row is a stale record —
+recorded as an `audit` event on it, not rewritten, not duplicated. Residual
+(lane still bills `unknown`/`plan: null` for want of a providers.jsonl lifecycle
+row) was deliberately NOT filed: the billing-count reconciliation is already
+`TR-1000976681059-1`, `unknown_billing_hops` is a first-class JSON field, and the
+per-hop text line honestly prints `unknown`, so there is no user-visible lie.
+
+**`ci-act`: narrowed, still UNVERIFIED at execution.** `act --list` rc 0 (one
+job `test`, `ci.yml`, events push/pull_request/workflow_dispatch) and
+`act -n push --pull=false` rc 0 binding all 18 stage entries through
+`🏁 Job succeeded`; runner image `catthehacker/ubuntu:act-latest` is present
+locally so no pull is needed. Execution was NOT run: the job runs the full
+pytest suite and then `scripts/gitreins-guard-tests.sh` re-runs it (~917 s per
+suite by the file's own header, 75-min cap) and the host sat at loadavg
+36.06/35.51/38.99 on 16 cores. The blocker is runtime budget on this host, not
+workflow structure. `gh` is unauthenticated here, which is why the pre-push gate
+degrades to `CI GATE: SKIP — CI state unknowable`.
+
+**Rig disclosures (my probes, not the product).** (1) `decide --request-json` is
+not a flag — my invention; rc 2 usage dump, corrected to the documented
+`--request PATH` before any conclusion. (2) My first census called 4 ids
+duplicates by counting `.id` across `tasks.jsonl` and `events.jsonl` in one pass;
+per-file recount: `tasks.jsonl` 610 rows / 610 distinct / **0 duplicate ids**,
+`events.jsonl` 1190 distinct / 0 — the hits were task ids carried in event rows.
+(3) `QA-TASKROUTER-14`'s probe ran on system 3.14.9, not the consumer venv or the
+row's 3.12.3.
+
+**Verdict: PROVENANCE-CLEAN, zero new rows filed.** Zero product code, board-row
+status, visibility, permission or credential changes. Left in the repo:
+`docs/dogfood/2026-12-01-run49-fire7-decay-verification.md`, the evidence dir
+`.coding-hermes/evidence/dogfood-20261201-run49-fire7/` (probe scripts and every
+captured output; `f7-summary.json` machine-readable), and five `audit` events
+(ids 1794115000000000160-164) on `TR-1000976681059309`,
+`TR-1000976681059311`, `TR-1000976681059313`, `TR-1000976681059-1`, `PERF-4`.
+Memory key: `/dogfood/ticks/task-router/task-router-dogfood-2026-11-30-22-01-19-fire7`.

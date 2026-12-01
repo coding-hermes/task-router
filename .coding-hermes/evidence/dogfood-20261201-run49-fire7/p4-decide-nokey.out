@@ -1,0 +1,6 @@
+usage: router_decision.py [-h] [--request PATH] [--verify PATH]
+                          [--now RFC3339] [--expect-parent-run RUN_ID]
+                          [--expect-step STEP_ID] [--expect-generation N]
+                          [--expect-head PROVIDER/MODEL] [--init-receipt-key]
+                          [--format {json}]
+router_decision.py: error: unrecognized arguments: --request-json {"profile":"P1_CODING","task_class":"coding"}

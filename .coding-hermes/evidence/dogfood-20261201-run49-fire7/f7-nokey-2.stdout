@@ -1,0 +1,12 @@
+{
+ "version": 1,
+ "error": "receipt cannot be signed: no signing key at /home/kara/.hermes/cache/scratch/tr-df-f7/state-nokey-fire7/decision-receipt.key (FileNotFoundError) \u2014 issuing and verifying receipts require the operator bootstrap step: router_decision.py --init-receipt-key",
+ "code": "RECEIPT_KEY_UNAVAILABLE",
+ "retryable": false,
+ "problems": [
+  {
+   "field": "signing_key",
+   "problem": "no signing key at /home/kara/.hermes/cache/scratch/tr-df-f7/state-nokey-fire7/decision-receipt.key (FileNotFoundError) \u2014 issuing and verifying receipts require the operator bootstrap step: router_decision.py --init-receipt-key"
+  }
+ ]
+}

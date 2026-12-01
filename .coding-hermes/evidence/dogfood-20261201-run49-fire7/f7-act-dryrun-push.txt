@@ -1,0 +1,44 @@
+time="2026-11-30T20:07:20-05:00" level=info msg="Using docker host 'unix:///var/run/docker.sock', and daemon socket 'unix:///var/run/docker.sock'"
+*DRYRUN* [ci/test] ⭐ Run Set up job
+*DRYRUN* [ci/test] 🚀  Start image=catthehacker/ubuntu:act-latest
+*DRYRUN* [ci/test]   🐳  docker pull image=catthehacker/ubuntu:act-latest platform= username= forcePull=false
+*DRYRUN* [ci/test]   🐳  docker create image=catthehacker/ubuntu:act-latest platform= entrypoint=["tail" "-f" "/dev/null"] cmd=[] network="host"
+*DRYRUN* [ci/test]   🐳  docker run image=catthehacker/ubuntu:act-latest platform= entrypoint=["tail" "-f" "/dev/null"] cmd=[] network="host"
+*DRYRUN* [ci/test]   ✅  Success - Set up job
+*DRYRUN* [ci/test]   ☁  git clone 'https://github.com/actions/setup-python' # ref=v5
+*DRYRUN* [ci/test] ⭐ Run Main actions/checkout@v4
+*DRYRUN* [ci/test]   ✅  Success - Main actions/checkout@v4 [28.402067ms]
+*DRYRUN* [ci/test] ⭐ Run Main Router state plane at the default path (ci-mirror)
+*DRYRUN* [ci/test]   ✅  Success - Main Router state plane at the default path (ci-mirror) [96.510381ms]
+*DRYRUN* [ci/test] ⭐ Run Main actions/setup-python@v5
+*DRYRUN* [ci/test]   ✅  Success - Main actions/setup-python@v5 [30.259286ms]
+*DRYRUN* [ci/test] ⭐ Run Main Install test deps
+*DRYRUN* [ci/test]   ✅  Success - Main Install test deps [84.739757ms]
+*DRYRUN* [ci/test] ⭐ Run Main Seed registry (registry.json is gitignored — CI must generate it)
+*DRYRUN* [ci/test]   ✅  Success - Main Seed registry (registry.json is gitignored — CI must generate it) [73.038071ms]
+*DRYRUN* [ci/test] ⭐ Run Main Full test suite (pure JSON — no duckdb needed)
+*DRYRUN* [ci/test]   ✅  Success - Main Full test suite (pure JSON — no duckdb needed) [86.515986ms]
+*DRYRUN* [ci/test] ⭐ Run Main Guard test command (gitreins parity)
+*DRYRUN* [ci/test]   ✅  Success - Main Guard test command (gitreins parity) [65.814768ms]
+*DRYRUN* [ci/test] ⭐ Run Main Fresh-clone resolve smoke (stdlib, hermetic state)
+*DRYRUN* [ci/test]   ✅  Success - Main Fresh-clone resolve smoke (stdlib, hermetic state) [97.840262ms]
+*DRYRUN* [ci/test] ⭐ Run Main Registry integrity
+*DRYRUN* [ci/test]   ✅  Success - Main Registry integrity [174.572304ms]
+*DRYRUN* [ci/test] ⭐ Run Main Null-debt invariants (TR-201)
+*DRYRUN* [ci/test]   ✅  Success - Main Null-debt invariants (TR-201) [80.279428ms]
+*DRYRUN* [ci/test] ⭐ Run Main Chain-diversity gate (TR-368)
+*DRYRUN* [ci/test]   ✅  Success - Main Chain-diversity gate (TR-368) [72.396494ms]
+*DRYRUN* [ci/test] ⭐ Run Main TR-251 boundary gate
+*DRYRUN* [ci/test]   ✅  Success - Main TR-251 boundary gate [86.589593ms]
+*DRYRUN* [ci/test] ⭐ Run Main TR-251 evidence replay
+*DRYRUN* [ci/test]   ✅  Success - Main TR-251 evidence replay [79.661125ms]
+*DRYRUN* [ci/test] ⭐ Run Main outcome_probes check-all + reference-gate (TR-339-05)
+*DRYRUN* [ci/test]   ✅  Success - Main outcome_probes check-all + reference-gate (TR-339-05) [77.394026ms]
+*DRYRUN* [ci/test] ⭐ Run Main Proxy harness guard (compile + no-live-harness tripwire)
+*DRYRUN* [ci/test]   ✅  Success - Main Proxy harness guard (compile + no-live-harness tripwire) [77.341208ms]
+*DRYRUN* [ci/test] ⭐ Run Post actions/setup-python@v5
+*DRYRUN* [ci/test]   ✅  Success - Post actions/setup-python@v5 [23.439038ms]
+*DRYRUN* [ci/test] ⭐ Run Complete job
+*DRYRUN* [ci/test] Cleaning up container for job test
+*DRYRUN* [ci/test]   ✅  Success - Complete job
+*DRYRUN* [ci/test] 🏁  Job succeeded

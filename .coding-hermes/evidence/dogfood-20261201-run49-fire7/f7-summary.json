@@ -1,0 +1,52 @@
+{
+  "consumer_head": "4abcd527c9981cb3cbf11de4a20f68519f11cf41",
+  "estimate_text": {
+    "rc": 0,
+    "stdout_bytes": 702
+  },
+  "fire": 7,
+  "perf4_control_invalid": [
+    {
+      "code": "INVALID_REQUEST",
+      "elapsed_s": 0.1226,
+      "rc": 2,
+      "run": 1
+    },
+    {
+      "code": "INVALID_REQUEST",
+      "elapsed_s": 0.2296,
+      "rc": 2,
+      "run": 2
+    }
+  ],
+  "perf4_nokey": [
+    {
+      "code": "RECEIPT_KEY_UNAVAILABLE",
+      "elapsed_s": 1.1292,
+      "key_exists": false,
+      "ledger_dir_exists": false,
+      "rc": 1,
+      "run": 1
+    },
+    {
+      "code": "RECEIPT_KEY_UNAVAILABLE",
+      "elapsed_s": 0.7751,
+      "key_exists": false,
+      "ledger_dir_exists": false,
+      "rc": 1,
+      "run": 2
+    },
+    {
+      "code": "RECEIPT_KEY_UNAVAILABLE",
+      "elapsed_s": 0.7138,
+      "key_exists": false,
+      "ledger_dir_exists": false,
+      "rc": 1,
+      "run": 3
+    }
+  ],
+  "qa14": {
+    "is_loopback_ffff_127": true,
+    "python": "3.14.9"
+  }
+}

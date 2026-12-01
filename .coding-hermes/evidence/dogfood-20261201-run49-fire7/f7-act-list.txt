@@ -1,0 +1,5 @@
+time="2026-11-30T20:07:17-05:00" level=info msg="Using docker host 'unix:///var/run/docker.sock', and daemon socket 'unix:///var/run/docker.sock'"
+Stage  Job ID  Job name  Workflow name  Workflow file  Events                             
+0      test    test      ci             ci.yml         push,pull_request,workflow_dispatch
+
+level=info msg=️📣 A newer version of 'act' is available - consider ugrading to 0.2.99.
