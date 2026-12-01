@@ -3452,3 +3452,51 @@ fire's own update had set).
 Evidence: `.coding-hermes/evidence/dogfood-20261201-03-03-09-fire13/` (summary.md with the
 full trail, fresh-tree pytest result, spawn transcripts, warm/cold timings; secret scan clean).
 Row status recheck at pre-commit: TR-1000976681059316 pending, unclaimed, no worktree/branch.
+## 2026-12-01 — fire 14: records-only provenance at HEAD 9e079b61, zero rows
+
+tick task-router-dogfood-2026-12-01-03-03-09
+
+Fire 14 of the tick (this delivery = 17th turn_context stamp, 2026-12-01 09:09:06, in the
+same session that ran fire 13 at 08:28:42; full census 17 distinct stamps across agent.log*
+from 2026-11-30 22:03 to 2026-12-01 09:09 — none missed by fire 13's count of 16, which named
+itself the 16th). Delivery→entry map is clean: fire 13's receipt covers stamp 16, this entry
+covers stamp 17). Receipt tip at start: HEAD 9e079b61 == fire 13's closeout tip; working tree
+clean; origin/main 479a29de, 4 local records commits ahead / 0 behind (fire 13's own records
+commits stranded behind the CI-1 red-main push gate).
+
+Provenance re-derivation (records-only arm — fire 13 completed this tick's product arm, so no
+fresh surface is owed):
+
+- Product delta 7ea10444..HEAD is EMPTY outside the allowlist (.coding-hermes, .gitreins,
+  AGENTS.md): the product surface fire 13's battery graded (7ea10444) is still the tip
+  content. Install leg stays COVERED by fire 13's fresh-install PASS — no new bunker battery
+  launched and no SKIPPED row filed.
+- Carried pending rows re-derived from the committed tree, both PENDING/unclaimed with LIVE
+  pins:
+  - CI-1 (P1): GH Actions 'main ci' latest run 46655602801 on 479a29d concluded failure
+    2026-12-01T13:22Z — the usability-ratchet fix has NOT landed; every push to main still
+    refused by scripts/ci_gate_check.py. Anchor test still red (CI is the authority).
+  - TR-1000976681059316 (P3): scripts/router_spawn.py:5894-5898 re-read at HEAD — the
+    `_err('WARNING: --profile-req ignored ...')` branch still fires only when args.adhoc is
+    also set; a bare `--profile X --prompt y` still demotes with zero signal. Mechanism
+    unchanged; row premise intact.
+- DuckBrain run record: namespace `task-router`, key
+  `/dogfood/ticks/task-router/task-router-dogfood-2026-12-01-03-03-09-fire14`
+  (record `eaa70853-ee8f-4775-a146-e0f8655793c7`, partition `event/2026-12/`), verified by
+  exact-key read-back 200 with matching id, default-ns control 404, and one on-disk grep hit.
+  keys.json index lags (still shows only through fire9 — same lag prior fires' disks already
+  showed). Writer note: MCP `remember` rejected FOUR correctly-built payloads with the
+  transport-fault signature (`Extra data` ~30 chars before payload end); switched to the
+  file-backed HTTP POST (foreman-status token, read-gate → POST → read-back pair) per
+  duckbrain-http-write.
+- Board census at tip: tasks.jsonl 620 rows / 620 distinct ids / 0 duplicate ids; statuses
+  blocked=15 closed=1 complete=389 done=11 failed=3 pending=183 review=6 superseded=9 todo=3.
+  events.jsonl 1228 rows, no duplicate event ids (the single "null" uniq-d hit is rows keyed
+  on event_type, not id — not a fault).
+- Perf (Step 2b): nothing re-measured — no product delta, fire 13's warm/cold resolve numbers
+  (0.30s/0.37s wall, nothing a user notices, no PERF row) still grade the identical tree.
+
+Verdict: PROVENANCE-CLEAN (records-only duplicate delivery); zero product rows. No code,
+board-row status, visibility, permission or credential change. The records commit lands locally;
+push remains blocked by CI-1's red main run (owner row CI-1) — records-on-red-main law, left
+stranded and disclosed.
