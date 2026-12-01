@@ -3425,6 +3425,13 @@ Arms walked (one named carried clause + real use):
   finding).
 
 Findings filed:
+- CI-1 (P1, new): CI red on main since 479a29de — GH run 46655602801 'Full test suite'
+  X at tests/test_tr403_backfill_plan.py::test_committed_baseline_is_not_stale: 'usability
+  baseline allows 158 defects but only 152 exist'. 7ea10444 fixed 6 usability defects
+  without re-ratcheting the committed baseline, so scripts/ci_gate_check.py refuses every
+  push to main — including this fire's own records push (attempted once, refused, left
+  stranded per the records-on-red-main rule). Acceptance pins the mechanical --ratchet
+  fix and the monotone-decrease property.
 - TR-1000976681059316 (P5, new): `'--profile X --prompt y'` silently drops the profile —
   scripts/router_spawn.py:5898 promotes prompt-scored adhoc requirements over the passed
   --profile, and the warning branch (5896-5898) fires only when --profile-req was also
