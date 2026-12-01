@@ -1,0 +1,12 @@
+{
+ "version": 1,
+ "ok": true,
+ "checked_at": "2026-12-01T00:45:39Z",
+ "wall_checked_at": null,
+ "receipt_digest": "8ee7b73b1a920c00070cd62871c26ce9fc9aa6f591bcf4e7679b13536ef7797b",
+ "receipt_id": "6bea36f6a5added90851f25b90d64e7a0c1c9eb1f8b6ebcd48c1c13e4229b6cf",
+ "valid_until": "2026-12-01T00:50:30Z",
+ "problems": [],
+ "signature_ok": true,
+ "issued": true
+}

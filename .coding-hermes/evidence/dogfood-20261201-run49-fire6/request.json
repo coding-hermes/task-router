@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "parent_run_id": "dogfood-fire6-run-20261201",
+  "step_id": "step-1",
+  "generation": 0,
+  "brief_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "context_refs": [
+    {"name": "repo-readme", "digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"}
+  ],
+  "required_levels": {"reasoning": 1, "code_gen": 1},
+  "required_context_limit": 100000,
+  "policy_labels": ["dogfood"],
+  "required_connector_capabilities": ["acp"],
+  "budget_ceiling_usd": 2.5,
+  "budget_remaining_usd": 1.25,
+  "requester": "task-router-dogfood-fire6"
+}

@@ -1,0 +1,12 @@
+{
+ "version": 1,
+ "error": "invalid execution-decision request",
+ "code": "INVALID_REQUEST",
+ "retryable": false,
+ "problems": [
+  {
+   "field": "not_a_contract_field",
+   "problem": "unknown field(s) \u2014 the v1 request is closed"
+  }
+ ]
+}

@@ -1,0 +1,109 @@
+{
+  "checks": {
+    "decide_1": {
+      "candidate_count": 75,
+      "elapsed_s": 1.0688,
+      "eligible": true,
+      "error": null,
+      "exclusion_count": 3,
+      "head": {
+        "hop": 4,
+        "model": "openai/gpt-6-luna",
+        "provider": "xkiro"
+      },
+      "key_id": "bf8dd23043e7cb0e7697adda24a153e6",
+      "ledger_rows_after": 1,
+      "rc": 0,
+      "receipt_digest": "8ee7b73b1a920c00070cd62871c26ce9fc9aa6f591bcf4e7679b13536ef7797b",
+      "refusal": null,
+      "signature_alg": "hmac-sha256-v1",
+      "valid_until": "2026-12-01T00:50:30Z"
+    },
+    "decide_2_same_clock": {
+      "byte_identical": true,
+      "elapsed_s": 0.9337,
+      "ledger_delta": 0,
+      "ledger_rows_after": 1,
+      "rc": 0,
+      "receipt_digest": "8ee7b73b1a920c00070cd62871c26ce9fc9aa6f591bcf4e7679b13536ef7797b"
+    },
+    "decide_before_init": {
+      "elapsed_s": 5.4728,
+      "error_code": "RECEIPT_KEY_UNAVAILABLE",
+      "error": "receipt cannot be signed: no signing key at /home/kara/.hermes/cache/scratch/tr-df-20261201-f5/state/decision-receipt.key (FileNotFoundError) — issuing and verifying receipts require the operator bootstrap step: router_decision.py --init-receipt-key",
+      "key_exists_after": false,
+      "ledger_rows_after": 0,
+      "receipt_dir_exists_after": false,
+      "rc": 1
+    },
+    "decide_extra_field": {
+      "code": "INVALID_REQUEST",
+      "elapsed_s": 0.1175,
+      "ledger_delta": 0,
+      "rc": 2
+    },
+    "decide_unknown_previous": {
+      "code": "PREVIOUS_ROUTE_UNKNOWN",
+      "elapsed_s": 0.1026,
+      "ledger_delta": 0,
+      "rc": 1
+    },
+    "key_bootstrap": {
+      "first_elapsed_s": 0.1072,
+      "first_rc": 0,
+      "key_bytes": 32,
+      "key_exists": true,
+      "key_mode": "0o600",
+      "mtime_unchanged_by_second_call": true,
+      "second_elapsed_s": 0.1312,
+      "second_rc": 0
+    },
+    "pre_state": {
+      "key_exists": false,
+      "ledger_rows": 0,
+      "receipt_dir_exists": false
+    },
+    "verify_good": {
+      "code": null,
+      "elapsed_s": 0.1146,
+      "ok": true,
+      "rc": 0,
+      "signature_ok": true
+    },
+    "verify_tampered": {
+      "code": "DIGEST_MISMATCH",
+      "problem_codes": ["DIGEST_MISMATCH", "RECEIPT_SIGNATURE_INVALID", "HEAD_MISMATCH"],
+      "ok": false,
+      "rc": 1,
+      "signature_ok": false
+    },
+    "verify_wrong_parent": {
+      "code": "RECEIPT_IDENTITY_MISMATCH",
+      "problem_codes": ["RECEIPT_IDENTITY_MISMATCH"],
+      "ok": false,
+      "rc": 1
+    },
+    "unbootstrapped_refusal_warm": {
+      "state_dir": "/home/kara/.hermes/cache/scratch/tr-df-20261201-f5/state-nokey-fire6",
+      "runs_s": [1.0212, 1.0518, 1.1094],
+      "rc_each": 1,
+      "code_each": "RECEIPT_KEY_UNAVAILABLE",
+      "key_created": false,
+      "ledger_dir_created": false,
+      "other_refusals_s": {"invalid_request": 0.1175, "unknown_previous": 0.1026},
+      "evidence": "nokey-refusal-summary.json + nokey-{1,2,3}.stdout"
+    }
+  },
+  "consumer_root": "/home/kara/.hermes/cache/scratch/tr-df-20261201-f5",
+  "fire": 6,
+  "ledger": {
+    "path": "/home/kara/.hermes/cache/scratch/tr-df-20261201-f5/state/decision-receipts/202612.jsonl",
+    "rows": 1,
+    "size_bytes": 721
+  },
+  "now_injected": "2026-12-01T00:45:30Z",
+  "perf_note": "Host loadavg 34.47/37.70/42.65 on 16 cores at measurement time. First successful decide (cold process / cold registry) 1.0688s; same-clock repeat 0.9337s; verify 0.1146s. The un-bootstrapped refusal still resolves the full chain before checking the key: 1.02-1.11s warm (3 runs) and 5.4728s on the first cold call, versus 0.10-0.12s for refusals that short-circuit before resolution.",
+  "surface": "router decide / ACP-ROUTER-001",
+  "tested_head": "e89e217493def435fc17ed621ca3830158dc44e4",
+  "tick": "task-router-dogfood-2026-11-30-22-01-19"
+}

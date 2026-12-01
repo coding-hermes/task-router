@@ -1,0 +1,12 @@
+{
+ "version": 1,
+ "error": "previous_route_digest dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd has no issuance record on this router \u2014 the chain link cannot be verified (a first attempt must declare no previous route)",
+ "code": "PREVIOUS_ROUTE_UNKNOWN",
+ "retryable": false,
+ "problems": [
+  {
+   "field": "previous_route_digest",
+   "problem": "no issuance record for this digest on this router"
+  }
+ ]
+}

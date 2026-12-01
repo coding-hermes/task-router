@@ -1,0 +1,31 @@
+{
+  "now_injected": "2026-12-01T00:46:17Z",
+  "runs": [
+    {
+      "code": "RECEIPT_KEY_UNAVAILABLE",
+      "elapsed_s": 1.0212,
+      "key_exists": false,
+      "ledger_dir_exists": false,
+      "rc": 1,
+      "run": 1
+    },
+    {
+      "code": "RECEIPT_KEY_UNAVAILABLE",
+      "elapsed_s": 1.0518,
+      "key_exists": false,
+      "ledger_dir_exists": false,
+      "rc": 1,
+      "run": 2
+    },
+    {
+      "code": "RECEIPT_KEY_UNAVAILABLE",
+      "elapsed_s": 1.1094,
+      "key_exists": false,
+      "ledger_dir_exists": false,
+      "rc": 1,
+      "run": 3
+    }
+  ],
+  "state_dir": "/home/kara/.hermes/cache/scratch/tr-df-20261201-f5/state-nokey-fire6",
+  "surface": "router decide un-bootstrapped refusal"
+}

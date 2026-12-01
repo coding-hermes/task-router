@@ -505,3 +505,38 @@ Budget ~95 s for any seed that actually derives, and never treat a 0.8 s seed as
 timing baseline — it is the cache, and the shipped manifest rarely matches a fresh
 consumer's derivation fingerprint (TR-1000976681059312).
 
+## `router decide` — one real decision, end to end (run 49 fire 6, verified live)
+
+Bootstrap the state dir once with `router decide --init-receipt-key`: it creates a
+32-byte `decision-receipt.key` at mode `0600` and a second call is idempotent (same
+mtime). Never copy, print or commit the key; every state dir that issues receipts
+needs its own.
+
+```bash
+# request.json is the CLOSED v1 shape: parent_run_id, step_id, generation,
+# brief_digest (64 hex), required_levels, required_context_limit, budgets, requester
+router decide --request request.json --now 2026-12-01T00:45:30Z --format json > receipt.json
+router decide --verify receipt.json \
+  --expect-parent-run dogfood-fire6-run-20261201 \
+  --expect-step step-1 --expect-generation 0 --format json
+```
+
+What the live run proved: an eligible decision returns the ordered chain with its
+head and exclusions (75 candidates, head `xkiro/openai/gpt-6-luna` at hop 4) and
+appends exactly one row to `$ROUTER_STATE_DIR/decision-receipts/<YYYYMM>.jsonl`.
+Re-issuing the SAME request at the SAME injected clock is byte-identical and adds no
+second row, so a retry is safe. Verify is rc 0 / `ok=true` only when the receipt is
+genuine AND the expected parent/step/generation match; a tampered head returns rc 1
+with `DIGEST_MISMATCH` + `RECEIPT_SIGNATURE_INVALID` + `HEAD_MISMATCH`, and a wrong
+parent returns rc 1 with `RECEIPT_IDENTITY_MISMATCH` while `signature_ok` stays true
+— identity and integrity are separate verdicts. The request is closed: one unknown
+field is rc 2 `INVALID_REQUEST`, and an unknown `previous_route_digest` is rc 1
+`PREVIOUS_ROUTE_UNKNOWN`; neither writes a ledger row.
+
+**Expect the no-key refusal to be slow (PERF-4).** Before `--init-receipt-key`, a
+valid decision exits 1 `RECEIPT_KEY_UNAVAILABLE` and writes nothing, but it resolves
+the full chain before checking the key: 1.02–1.11 s warm and 5.47 s on the first cold
+call, against ~0.10–0.12 s for request refusals that short-circuit. That wait is the
+known order defect, not a hang; do not retry it in a loop. A bootstrapped decision is
+~1 s warm and verify ~0.11 s.
+

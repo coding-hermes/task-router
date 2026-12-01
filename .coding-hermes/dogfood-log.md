@@ -1571,3 +1571,71 @@ outputs, circuit-arm JSON transcript, spawn chains, product-delta), board rows
 `PERF-3` and `TR-1000976681059313`, and two `task_evidence` events on the
 existing owner rows. Memory key:
 `/dogfood/ticks/task-router/task-router-dogfood-2026-11-30-22-01-19-fire5`.
+
+## Run 49, fire 6 — 2026-12-01 — ACP-ROUTER-001 execution decision
+
+**Target chosen because it was the one surface run 49 had not exercised end to
+end.** Six prior fires covered seed, spawn/estimate, serve, MCP, the circuit
+breaker and a first records-only pass; `router decide` was documented but had
+never been driven as a consumer on this consumer tree. Tested HEAD
+`e89e217493def435fc17ed621ca3830158dc44e4` (`HEAD == origin/main`, 0/0). Product
+delta since `87eb41a1` is zero after excluding `.coding-hermes/`,
+`docs/dogfood/` and `skills/task-router-usage/`.
+
+**What actually happened.** On the already-seeded isolated consumer from fire 5
+(no live state touched), the sequence was: refuse before bootstrap; bootstrap
+the key; issue one decision at an injected clock; re-issue the same request at
+the same clock; verify genuine, tampered and wrong-parent receipts; send one
+unknown request field and one unknown `previous_route_digest`. Everything
+behaved as the spec says. Before `--init-receipt-key` the call is rc 1
+`RECEIPT_KEY_UNAVAILABLE` and writes no key and no ledger directory. Bootstrap
+creates exactly one 32-byte `0600` key; a second call leaves its mtime unchanged.
+The decision is rc 0, eligible, 75 candidates, head
+`{hop:4, xkiro, openai/gpt-6-luna}`, `valid_until 2026-12-01T00:50:30Z`, one
+`decision-receipts/202612.jsonl` row. The same request at the same injected clock
+is byte-identical and adds no second row. Verify is rc 0 / `ok=true` for the
+genuine receipt; a tampered `head.model` is rc 1 with `DIGEST_MISMATCH` +
+`RECEIPT_SIGNATURE_INVALID` + `HEAD_MISMATCH`; a wrong `--expect-parent-run` is
+rc 1 with `RECEIPT_IDENTITY_MISMATCH` while `signature_ok` stays true. An unknown
+field is rc 2 `INVALID_REQUEST`; an unknown previous route is rc 1
+`PREVIOUS_ROUTE_UNKNOWN`; both leave the ledger unchanged. This is a working
+closed contract, not a test-suite claim.
+
+**The finding is the cost of the setup refusal (`PERF-4`, P3).** `decide()`
+validates request and previous route, then loads the registry and resolves the
+whole 75-candidate chain at `scripts/router_decision.py:1325-1343`, and only at
+receipt build time calls `load_receipt_key(create=False)` at
+`scripts/router_decision.py:1506`. So a first-time user with no operator key
+waits for the full resolution to be told a setup step is missing: 1.0212 /
+1.0518 / 1.1094 s warm (3 runs) and 5.4728 s on the first cold call, against
+0.1175 s `INVALID_REQUEST` and 0.1026 s `PREVIOUS_ROUTE_UNKNOWN`, both of which
+short-circuit before resolution. The bootstrapped decision itself is 1.0688 s
+first and 0.9337 s same-clock repeat; verify is 0.1146 s — nothing else here is
+slow enough to feel. Host loadavg was 34.47/37.70/42.65 on 16 cores, so the
+absolute numbers are inflated, but the order defect is structural. The row asks
+for a resolver-order regression test (monkeypatch `_rs.resolve`) rather than a
+timing threshold, plus negative controls so key absence cannot mask request
+errors.
+
+**Install leg: inherited, not silent.** Fire 2's terminal battery on the same
+product tree (`e4ba4967`, snapshot sha-256 `02692d57…`) had fresh-install OK and
+failed only the known `QA-TASKROUTER-14` loopback premise; `ci-act` remains
+UNVERIFIED. Since the only delta is dogfood documentation, board and evidence,
+the fresh-install proof still applies. No new bunker launch and no
+SKIPPED-install-bunker row. No duplicate row filed for the xkiro head: the live
+decision still heads `xkiro/openai/gpt-6-luna`, which corroborates
+`TR-1000976681059311` (the retirement drop is still uncommitted, as expected).
+
+`boardctl validate` on this board still fails on the pre-existing descending old
+event ids (`465 error(s), 629 warning(s)`); the full output is in this fire's
+evidence dir, no error names `PERF-4`, and `boardctl show PERF-4` reads the row
+back. `board_append.py` reported `APPENDED=1 PRIOR=609 TOTAL=610`.
+
+Verdict: **PROMISING-BUT-ROUGH, surface-scoped** — ACP-ROUTER-001 works end to
+end; its un-bootstrapped refusal is the rough edge, now `PERF-4`. Zero product
+code, visibility, permission or credential changes. Left in the repo:
+`docs/dogfood/2026-12-01-run49-fire6-{integration,diagnostics}.md`, the evidence
+dir `dogfood-20261201-run49-fire6/`, `PERF-4`, and a `router decide` section in
+`skills/task-router-usage/SKILL.md`. Push status is not asserted in this entry;
+the landing is verified separately and recorded as a correction if it follows.
+Memory key: `/dogfood/ticks/task-router/task-router-dogfood-2026-11-30-22-01-19-fire6`.
