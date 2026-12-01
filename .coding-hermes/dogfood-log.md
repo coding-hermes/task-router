@@ -2013,3 +2013,31 @@ stayed modified and UNSTAGED. Left in the repo:
 and on disk at `event/2026-12/current.jsonl` before this entry was written).
 The delivery's records commit follows this entry and is pushed with the same
 gate evidence in its own push note.
+
+## 2026-12-01 — Run 50 fire 4 push outcome: records landed at 44fc1f6b
+
+The records commit rebased from `26df1387` onto the new origin tip
+`c2a15c050e91` (registry seed for memory-fabric-foreman) and was pushed as
+`44fc1f6b98c707e235868fcfca4f3fd0e202ae63`. No `--force`, no `--no-verify`,
+no `ALLOW_RED_PUSH`. The pre-push gate printed:
+
+```
+CI GATE: 44fc1f6b9 has no completed run (no runs found) — checking main tip c2a15c050.
+CI GATE: c2a15c050 has no completed run (1 run(s) in flight) — proceeding.
+board_commit_boundary_gate: OK (0 completion flip(s) in the diff, all evidence-bound; 0 off-vocabulary priority emission(s))
+=== inv4 (TR-362): diff gate c2a15c050e91..44fc1f6b98c7 ===
+  PASS (0 routable perf-less lanes added/changed)
+To github.com:coding-hermes/task-router.git
+   c2a15c05..44fc1f6b  main -> main
+```
+
+Remote parity was verified, not assumed: `git ls-remote origin refs/heads/main`
+returns `44fc1f6b98c707e235868fcfca4f3fd0e202ae63`, equal to local `HEAD` and
+`origin/main`; the pushed tree carries the fire-4 summary whose verdict reads
+`PROVENANCE-CLEAN, surface-scoped; zero new product rows`, and carries exactly
+one `Run 50 fire 4` occurrence at the time of that commit. To keep the rebase
+clean, the six owner data files were copied out, the tree was reset to
+`c2a15c05`, the records commit replayed, and the six files restored; their
+sha256 values match the pre-rebase snapshots exactly and they remain modified
+and UNSTAGED. This note is itself committed and pushed in a follow-up; the gate
+text above belongs to the records commit, not to the note's own push.
