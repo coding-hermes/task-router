@@ -3,6 +3,7 @@
   "fire": 7,
   "kind": "provenance-check + one un-touched documented surface (usage skill read as integrator)",
   "tested_head": "a44c46a15dbf3a4b0554c1c27816bef6836754a5",
+  "probes_ran_on_tree": "94423e3a (tip advanced to a44c46a1 during closeout by record-only commits; product allowlist re-derived empty at the new tip)",
   "product_delta_since_install_grading": "empty",
   "product_allowlist": [":!.coding-hermes", ":!docs/dogfood", ":!skills"],
   "install_leg": {

@@ -2663,9 +2663,12 @@ and this entry.
 
 ## 2026-12-01 — Re-fire 7 (dispatch 7): DOCS-STALE — the usage skill contradicts the code it ships with; two rows
 
-Tick `task-router-dogfood-2026-12-01-06-54-43`, **dispatch 7** of the label, tested
-commit **`a44c46a15dbf3a4b0554c1c27816bef6836754a5`** (HEAD == `origin/main`,
-`git rev-list --left-right --count HEAD...origin/main` = `0 0`). Fire 1 completed the
+Tick `task-router-dogfood-2026-12-01-06-54-43`, **dispatch 7** of the label. The probes
+below ran on the tree `git rev-parse HEAD` named at launch,
+**`94423e3a`**; the tip advanced during closeout by record-only commits (see
+"Sibling commits" below) to **`a44c46a15dbf3a4b0554c1c27816bef6836754a5`** (HEAD ==
+`origin/main`, `git rev-list --left-right --count HEAD...origin/main` = `0 0`), and the
+product allowlist diff was re-derived at that new tip: still empty. Fire 1 completed the
 fresh product arm (run 51); fires 2-6 were records-only. This delivery is a provenance
 check plus **one documented surface no prior fire of this tick had walked**: the shipped
 usage skill, read as an integrator and adjudicated against itself, the README and the
