@@ -1,0 +1,117 @@
+{
+  "run": "task-router dogfood run 50, delivery 4",
+  "tick": "task-router-dogfood-2026-12-01-03-03-09",
+  "kind": "records-only provenance + AC-pin decay closeout",
+  "checked_at_utc": "2026-12-01T05:43:00Z",
+  "head_at_check": "3e15ed1b93af1c9eaad4d1a3f0958202d0611ed1",
+  "head_equals_origin_main": true,
+  "last_product_arm": {
+    "commit": "d10918531291e99ab2ef8ec89afe5a7522739ae7",
+    "run": "delivery 3",
+    "surface": "fresh clone seed/validate/spawn + xkiro-2 provider-archive audit",
+    "finding_row": "TR-1000976681059315"
+  },
+  "product_delta_since_last_arm": {
+    "command": "git diff --stat d1091853..origin/main -- ':!.coding-hermes' ':!docs/dogfood' ':!skills'",
+    "result": "empty",
+    "record_only_paths_changed": [
+      ".coding-hermes/board/events.jsonl",
+      ".coding-hermes/board/tasks.jsonl",
+      ".coding-hermes/dogfood-log.md",
+      ".coding-hermes/evidence/dogfood-20261201-run50-fire3/",
+      "docs/dogfood/2026-12-01-run50-fire3-diagnostics.md",
+      "docs/dogfood/2026-12-01-run50-fire3-integration.md",
+      "skills/task-router-usage/SKILL.md"
+    ]
+  },
+  "dispatch_census": {
+    "source": "agent.turn_context history=0 over ~/.hermes/logs/agent.log*",
+    "count": 4,
+    "session": "9b09a2e3-0929-499e-a398-8043ca1e30f7",
+    "deliveries": [
+      {"local": "2026-11-30 22:03:22,758", "seat": "glm-5.3-flash"},
+      {"local": "2026-11-30 22:54:55,344", "seat": "deepseek-flash"},
+      {"local": "2026-11-30 23:08:31,950", "seat": "cline-pass/kimi-k3"},
+      {"local": "2026-12-01 00:31:48,022", "seat": "kimi-k3"}
+    ],
+    "foreign_owner": false
+  },
+  "scheduler_tick": {
+    "project_name": "task-router-dogfood",
+    "id": "task-router-dogfood-2026-12-01-03-03-09",
+    "status": "running",
+    "spawned_at": "2026-11-30T22:03:09-05:00",
+    "completed_at": "",
+    "exit_code": 0,
+    "code_commits": 0,
+    "board_commits": 0,
+    "observation": "never-closed tick; re-dispatches are a close-path defect, not product findings"
+  },
+  "install_leg": {
+    "status": "covered by delivery 3 terminal battery; not relaunched",
+    "agent": "96af9a35",
+    "server": "bunker-mvp",
+    "ledger_rows": 25,
+    "fresh_install": "OK (duckdb-2.0.1 pyyaml-6.0.4 task-router-0.3.0; artifact /home/bunker-96af9a35/tools/venv/bin/router)",
+    "tests": "FAIL known QA-TASKROUTER-14: tests/test_metrics_endpoint.py:350 ::ffff:127.0.0.1 loopback assertion; 1 failed, 942 passed, 10 skipped in 626.87s",
+    "ci_pass": "FAIL same native failure + act leg timeout rc=124",
+    "ci_act": "UNVERIFIED act timeout rc=124 (QA-TASKROUTER-20-R2 owns act budget)",
+    "chaos_disconnect": "UNVERIFIED (known QA-TASKROUTER-10/16-R2 surface)",
+    "uncovered_cells": "none; fresh-install OK and all non-OK cells map to existing owner rows"
+  },
+  "ac_pin_decay": {
+    "PERF-5": {
+      "status": "pending",
+      "priority": "P2",
+      "pins": [
+        "scripts/router_server.py:6128 timeout_s=10",
+        "scripts/router_classify.py:312 primary 60.0s",
+        "scripts/router_classify.py:319 fallback 60.0s",
+        "README has 0 occurrences of ROUTER_CLASSIFIER_TIMEOUT_S",
+        "evidence sha256 adf5b058c1ba22d72f51b280c70daed088c355034d445e0e5633c48023297985"
+      ],
+      "verdict": "LIVE"
+    },
+    "TR-1000976681059314": {
+      "status": "pending",
+      "priority": "P2",
+      "pins": [
+        "README:339 heading 'Verified recipe (live-tested 2026-09-21 on :9391, real requests)' present",
+        "README has 0 occurrences of agent-class, 46996, or ~47k disclosure"
+      ],
+      "verdict": "LIVE"
+    },
+    "TR-1000976681059315": {
+      "status": "pending",
+      "priority": "P2",
+      "pins": [
+        "providers.jsonl xkiro-2 archive=true valid_to=2026-11-16",
+        "models.jsonl still lists four unretired xkiro-2 children: openai/gpt-6.2-astra, openai/gpt-6.2-sol, z-ai/glm-5.3-flashx, z-ai/glm-5.3-flashx-legal",
+        "delivery-3 evidence spawn-p0-fore.json ranks xkiro-2 at hops 5, 7, 14"
+      ],
+      "verdict": "LIVE"
+    },
+    "TR-1000976681059311": {
+      "status": "pending",
+      "priority": "P1",
+      "verdict": "LIVE (dependency for TR-1000976681059315; still required by its acceptance)"
+    }
+  },
+  "board": {
+    "rows": 615,
+    "distinct_ids": 615,
+    "duplicate_ids": 0,
+    "new_rows_filed_this_delivery": 0,
+    "tracked_rows_status": {
+      "PERF-5": "pending",
+      "TR-1000976681059314": "pending",
+      "TR-1000976681059315": "pending",
+      "TR-1000976681059311": "pending"
+    }
+  },
+  "records_defects_disclosed": [
+    "Fire-3 memory record 98e4de94 says the suite/act were still running at collection, but the committed 25-row battery ledger and the final log entry report terminal cells; the ledger and log are authoritative.",
+    "Fire-3 summary.json writes tests/test_metrics_endpoint.py.py (double .py); the actual path in the failing cell is tests/test_metrics_endpoint.py:350."
+  ],
+  "verdict": "PROVENANCE-CLEAN, surface-scoped; zero new product rows"
+}

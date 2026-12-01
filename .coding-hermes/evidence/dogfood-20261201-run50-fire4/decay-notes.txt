@@ -1,0 +1,91 @@
+Run 50, delivery 4 — records-only provenance / AC-pin decay
+Tick: task-router-dogfood-2026-12-01-03-03-09
+Checked at: 2026-12-01T05:43Z
+
+WHY NO PRODUCT ARM
+The preceding fire (delivery 3) completed a fresh documented surface on tested
+commit d1091853: fresh clone -> seed -> validate -> spawn P1_CODING/P0_FORE ->
+provider-archive audit, and filed TR-1000976681059315. From that tested commit
+to the current origin tip 3e15ed1b the product tree is byte-identical:
+
+  git diff --stat d1091853..origin/main -- ':!.coding-hermes' ':!docs/dogfood' ':!skills'
+  (empty)
+
+The changed paths are board, dogfood log, delivery-3 evidence, delivery-3 docs
+and skills/task-router-usage. This delivery therefore reuses the completed arm
+and performs the required provenance + pin-decay closeout.
+
+DISPATCH PLANE
+  sqlite3 ~/.hermes/coding-hermes/scheduler.db \
+    "select id,status,spawned_at,completed_at,exit_code,code_commits,board_commits
+     from ticks where project_name='task-router-dogfood'
+     order by spawned_at desc limit 4"
+  task-router-dogfood-2026-12-01-03-03-09|running|2026-11-30T22:03:09-05:00|||0|0
+
+  grep -h -a turn_context ~/.hermes/logs/agent.log* | grep -a '<tick>'
+  2026-11-30 22:03:22,758  glm-5.3-flash
+  2026-11-30 22:54:55,344  deepseek-flash
+  2026-11-30 23:08:31,950  cline-pass/kimi-k3
+  2026-12-01 00:31:48,022  kimi-k3
+  -> 4 deliveries, one session 9b09a2e3-0929-499e-a398-8043ca1e30f7, no foreign owner.
+
+INSTALL LEG
+Delivery 3's terminal bunker battery is committed at
+.coding-hermes/evidence/dogfood-20261201-run50-fire3/install-bunker.jsonl
+(25 rows, agent 96af9a35, bunker-mvp):
+  fresh-install  OK   duckdb-2.0.1 pyyaml-6.0.4 task-router-0.3.0
+  tests          FAIL known QA-TASKROUTER-14 (tests/test_metrics_endpoint.py:350)
+  ci-pass        FAIL same native failure + act timeout rc=124
+  ci-act         UNVERIFIED (act timeout rc=124; QA-TASKROUTER-20-R2 budget)
+  chaos-disconnect UNVERIFIED (known QA-TASKROUTER-10/16-R2 surface)
+No uncovered install cell; no new battery launched; no SKIPPED-install-bunker row.
+
+AC-PIN DECAY (product files from origin/main 3e15ed1b)
+
+PERF-5 (pending P2)
+  grep -n 'timeout_s=10' scripts/router_server.py
+  6128:                timeout_s=10,
+  grep -n 'TIMEOUT_S' scripts/router_classify.py
+  312: 'timeout': _env_float('ROUTER_CLASSIFIER_TIMEOUT_S', 60.0)
+  319: 'timeout': _env_float('ROUTER_CLASSIFIER_FALLBACK_TIMEOUT_S', 60.0)
+  grep -c 'ROUTER_CLASSIFIER_TIMEOUT_S' README.md
+  0
+  sha256sum .coding-hermes/evidence/dogfood-20261201-run50/proxy-results.json
+  adf5b058c1ba22d72f51b280c70daed088c355034d445e0e5633c48023297985
+  -> LIVE.
+
+TR-1000976681059314 (pending P2)
+  grep -n 'Verified recipe' README.md
+  339:### Verified recipe (live-tested 2026-09-21 on :9391, real requests)
+  grep -c 'agent-class\|46996\|~47k' README.md
+  0
+  -> LIVE; the recipe still does not disclose the agent-class upstream or its
+     per-call token/latency inflation.
+
+TR-1000976681059315 (pending P2)
+  jq -c 'select(.id=="xkiro-2")|{id,archive,valid_to}' data/tables/providers.jsonl
+  {"id":"xkiro-2","archive":true,"valid_to":"2026-11-16"}
+  jq -c 'select(.provider=="xkiro-2" and ((.archive // false)==false) and
+          (.disabled!=true) and ((.valid_to==null) or (.valid_to>"2026-12-01")))
+          | {model,archive,valid_to,disabled}' data/tables/models.jsonl
+  {"model":"openai/gpt-6.2-astra",...}
+  {"model":"openai/gpt-6.2-sol",...}
+  {"model":"z-ai/glm-5.3-flashx",...}
+  {"model":"z-ai/glm-5.3-flashx-legal",...}
+  jq -r '[.chain[]|select(.provider=="xkiro-2")|{hop,provider,model}]' \
+    .coding-hermes/evidence/dogfood-20261201-run50-fire3/spawn-p0-fore.json
+  hops 5, 7, 14 on xkiro-2
+  -> LIVE; TR-1000976681059311 is still pending and remains a dependency.
+
+BOARD
+  rows 615 / distinct ids 615 / duplicate ids 0
+  tracked rows all pending: PERF-5, TR-1000976681059314, TR-1000976681059315,
+  TR-1000976681059311. Zero rows filed by this delivery.
+
+RECORDS DEFECTS (disclosed, not rewritten)
+1. Fire-3 memory record 98e4de94 says the suite/act were "still running at
+   collection"; the committed 25-row ledger and final log entry show terminal
+   cells. The ledger and log are authoritative.
+2. Fire-3 summary.json spells the failing path
+   tests/test_metrics_endpoint.py.py; the actual cell path is
+   tests/test_metrics_endpoint.py:350.

@@ -1937,3 +1937,79 @@ permission or credential changes.
 Memory key `/dogfood/ticks/task-router/task-router-dogfood-2026-12-01-03-03-09-fire3`
 (record id `98e4de94-eee8-44fb-89fc-740a135dc896`, verified present on disk
 (`event/2026-11/current.jsonl` line 383) before this entry was committed.
+
+## 2026-12-01 — Run 50 fire 4 (fourth delivery): records-only provenance; all AC pins live
+
+Tick `task-router-dogfood-2026-12-01-03-03-09`, fourth delivery of the same
+label. This is the records-only provenance closeout: delivery 3 completed the
+fresh documented product arm and left no open product clause, so no product arm
+was re-run and zero rows were filed.
+
+**Census: 4 deliveries, one gateway session, no foreign owner.** Counted from
+the `agent.turn_context` family over `~/.hermes/logs/agent.log*` with
+`history=0`: `2026-11-30 22:03:22,758` (glm-5.3-flash), `22:54:55,344`
+(deepseek-flash), `23:08:31,950` (cline-pass/kimi-k3) and
+`2026-12-01 00:31:48,022` (kimi-k3), all in session
+`9b09a2e3-0929-499e-a398-8043ca1e30f7`. The scheduler tick row is still
+`status=running`, `spawned_at=2026-11-30T22:03:09-05:00`, `completed_at` empty,
+`code_commits=0`, `board_commits=0` after ~2h40m. The re-dispatch engine is the
+close path, not this board.
+
+**Why no product arm.** Delivery 3 tested product commit
+`d10918531291e99ab2ef8ec89afe5a7522739ae7` (fresh clone → seed → validate →
+spawn P1_CODING/P0_FORE → xkiro-2 provider-archive audit) and filed
+`TR-1000976681059315`. From that commit to the current `origin/main` tip
+`3e15ed1b93af1c9eaad4d1a3f0958202d0611ed1` the product tree is byte-identical:
+`git diff --stat d1091853..origin/main -- ':!.coding-hermes' ':!docs/dogfood'
+':!skills'` is empty. Only board, log, delivery-3 evidence, delivery-3 docs and
+the usage skill changed. The completed workflow remains reusable.
+
+**Install leg: covered by the delivery-3 terminal battery, not a silent pass.**
+The committed 25-row ledger
+`.coding-hermes/evidence/dogfood-20261201-run50-fire3/install-bunker.jsonl`
+(agent `96af9a35`, bunker-mvp) records `fresh-install OK` (duckdb-2.0.1,
+pyyaml-6.0.4, task-router-0.3.0) and `tests FAIL` only on the known
+`QA-TASKROUTER-14` CPython 3.12 `::ffff:127.0.0.1` assertion at
+`tests/test_metrics_endpoint.py:350` (1 failed, 942 passed, 10 skipped in
+626.87 s). `ci-pass FAIL` carries the same native failure plus an act-leg
+timeout; `ci-act UNVERIFIED` (rc=124, `QA-TASKROUTER-20-R2` owns the act budget)
+and `chaos-disconnect UNVERIFIED` (known `QA-TASKROUTER-10`/`-16-R2` surface).
+No install cell is uncovered; no new bunker launch and no SKIPPED-install row.
+
+**AC-pin decay: every pin live, zero new rows.**
+- `PERF-5` (pending P2): `scripts/router_server.py:6128` still passes the literal
+  `timeout_s=10`; `scripts/router_classify.py:312/319` still defaults the primary
+  and fallback lanes to 60 s; README has 0 occurrences of
+  `ROUTER_CLASSIFIER_TIMEOUT_S`; `proxy-results.json` sha256 is still
+  `adf5b058c1ba22d72f51b280c70daed088c355034d445e0e5633c48023297985`.
+- `TR-1000976681059314` (pending P2): README line 339 still reads
+  `### Verified recipe (live-tested 2026-09-21 on :9391, real requests)`; the
+  README still has 0 occurrences of `agent-class`, `46996` or `~47k`.
+- `TR-1000976681059315` (pending P2): committed `providers.jsonl` still has
+  xkiro-2 `archive=true`, `valid_to=2026-11-16`, while four child rows remain
+  unretired (`openai/gpt-6.2-astra`, `openai/gpt-6.2-sol`,
+  `z-ai/glm-5.3-flashx`, `z-ai/glm-5.3-flashx-legal`); delivery-3
+  `spawn-p0-fore.json` still ranks xkiro-2 at hops 5/7/14.
+- `TR-1000976681059311` (pending P1) remains live and is still the dependency
+  named by `TR-1000976681059315`'s acceptance.
+
+**Board:** 615 rows, 615 distinct ids, 0 duplicate ids; the four tracked rows
+above remain `pending`. Nothing filed, no existing row status changed.
+
+**Records defects disclosed, not rewritten.** (1) Fire-3 memory record
+`98e4de94-eee8-44fb-89fc-740a135dc896` says the suite and act were "still
+running at collection"; the committed 25-row ledger and the final log entry show
+terminal cells, and those are authoritative. (2) Fire-3 `summary.json` spells
+the failing path `tests/test_metrics_endpoint.py.py`; the actual cell path is
+`tests/test_metrics_endpoint.py:350`.
+
+**Verdict: PROVENANCE-CLEAN, surface-scoped.** Zero product code, board-row
+status, visibility, permission or credential changes; the six owner data files
+stayed modified and UNSTAGED. Left in the repo:
+`.coding-hermes/evidence/dogfood-20261201-run50-fire4/` (`summary.json`,
+`decay-notes.txt`) and the child memory key
+`/dogfood/ticks/task-router/task-router-dogfood-2026-12-01-03-03-09-fire4`
+(record id `faa58bcd-0ea1-4da6-853e-baaf100a3a35`, verified by exact-key recall
+and on disk at `event/2026-12/current.jsonl` before this entry was written).
+The delivery's records commit follows this entry and is pushed with the same
+gate evidence in its own push note.
