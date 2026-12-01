@@ -1,0 +1,12 @@
+tick task-router-dogfood-2026-12-01-03-03-09 — delivery census (agent.turn_context, history=0 except 02:29=470)
+
+2026-11-30 22:03:22,758  session 9b09a2e3-0929-499e-a398-8043ca1e30f7  model glm-5.3-flash  delivery 1
+2026-11-30 22:54:55,344  session 9b09a2e3-0929-499e-a398-8043ca1e30f7  model deepseek-flash  delivery 2
+2026-11-30 23:08:31,950  session 9b09a2e3-0929-499e-a398-8043ca1e30f7  model cline-pass/kimi-k3  delivery 3
+2026-12-01 00:31:48,022  session 9b09a2e3-0929-499e-a398-8043ca1e30f7  model kimi-k3  delivery 4
+2026-12-01 01:17:02,651  session 9b09a2e3-0929-499e-a398-8043ca1e30f7  model ~moonshotai/kimi-latest  delivery 5
+2026-12-01 02:29:43,702  session 9b09a2e3-0929-499e-a398-8043ca1e30f7  model cline-pass/kimi-k3  delivery 6
+2026-12-01 03:00:35,037  session 9b09a2e3-0929-499e-a398-8043ca1e30f7  model kimi-k3  delivery 7 (this fire)
+
+Distinct deliveries: 7. One gateway session; no foreign owner.
+Scheduler row: failed at 2026-12-01T01:03:23-05:00 with "gateway HTTP 502 and exec fallback disabled: gateway POST: HTTP 502: timed out"; this fire is a re-dispatch of that label.

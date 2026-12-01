@@ -1,0 +1,53 @@
+{
+  "tick": "task-router-dogfood-2026-12-01-03-03-09",
+  "delivery": 7,
+  "kind": "records-only provenance closeout",
+  "tested_product_commit": "716087372d3d253b8bdc66b37d4152a7e52f472b",
+  "current_head": "34701f79a167c3814f43c2106351ef3732f561ef",
+  "remote_main": "34701f79a167c3814f43c2106351ef3732f561ef",
+  "remote_parity": "0 0",
+  "product_delta_over_tested": [],
+  "product_diff_command": "git diff --stat 71608737..HEAD -- ':!.coding-hermes' ':!docs/dogfood' ':!skills'",
+  "records_only_delta_paths": [
+    ".coding-hermes/board/tasks.jsonl",
+    ".coding-hermes/board/events.jsonl",
+    ".coding-hermes/dogfood-log.md",
+    ".coding-hermes/evidence/dogfood-20261201-run50-delivery6/",
+    ".coding-hermes/evidence/dogfood-20261201-run51/",
+    "docs/dogfood/2026-12-01-run50-delivery6-integration.md",
+    "docs/dogfood/2026-12-01-run50-delivery6-diagnostics.md",
+    "docs/dogfood/2026-12-01-run51-integration.md",
+    "docs/dogfood/2026-12-01-run51-diagnostics.md",
+    "skills/task-router-usage/SKILL.md"
+  ],
+  "prior_product_arm": "Run 50 delivery 6 and Run 51 tested 71608737 end to end (fresh archive install, seed, validate, spawn, and the AUG ask loop); Run 51's install battery target-binding names the same commit.",
+  "install": {
+    "status": "inherited-covered, explicit",
+    "ledger": ".coding-hermes/evidence/dogfood-20261201-run51/install-bunker.jsonl",
+    "ledger_sha256": "34e544f017be689dbd38e20c23dbbe0773dc3652a188616817685d21f77dca14",
+    "ledger_rows": 17,
+    "target_binding": "OK head=716087372d3d253b8bdc66b37d4152a7e52f472b",
+    "fresh_install": "OK duckdb-2.0.1 pyyaml-6.0.4 task-router-0.3.0; artifact /home/bunker-eee04b54/tools/venv/bin/router",
+    "tests": "FAIL known/open QA-TASKROUTER-14: tests/test_metrics_endpoint.py::test_peer_is_loopback_fails_closed (::ffff:127.0.0.1), 1 failed / 958 passed / 10 skipped in 680.24 s",
+    "skipped_install_bunker_row": false
+  },
+  "board": {
+    "tasks_rows": 616,
+    "distinct_ids": 616,
+    "duplicate_ids": 0,
+    "pending": 186,
+    "validate": "FAIL (465 errors, 630 warnings), all pre-existing descending events.jsonl ordinals"
+  },
+  "delivery_census": [
+    "2026-11-30 22:03:22,758",
+    "2026-11-30 22:54:55,344",
+    "2026-11-30 23:08:31,950",
+    "2026-12-01 00:31:48,022",
+    "2026-12-01 01:17:02,651",
+    "2026-12-01 02:29:43,702",
+    "2026-12-01 03:00:35,037"
+  ],
+  "gateway_session": "9b09a2e3-0929-499e-a398-8043ca1e30f7",
+  "scheduler_tick_row": "failed at 2026-12-01T01:03:23-05:00: gateway HTTP 502 and exec fallback disabled; this delivery is a re-dispatch of that label",
+  "verdict": "PROVENANCE-CLEAN, surface-scoped; zero new product rows"
+}

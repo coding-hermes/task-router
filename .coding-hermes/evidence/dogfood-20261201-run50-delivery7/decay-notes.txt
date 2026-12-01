@@ -1,0 +1,25 @@
+AC-pin decay check for the rows this tick owns. Product tree is unchanged from the tested commit 71608737 to current HEAD 34701f79.
+
+PERF-5 (pending, P2) — LIVE
+- HEAD scripts/router_server.py:6128 still passes timeout_s=10 to the boot classifier self-check.
+- HEAD scripts/router_classify.py:312 primary lane default is 60.0 s; :319 fallback lane default is 60.0 s.
+- HEAD README.md has no ROUTER_CLASSIFIER_TIMEOUT_S occurrence (grep rc 1); line 339 still says "### Verified recipe (live-tested 2026-09-21 on :9391, real requests)".
+- proxy-results.json sha256 still adf5b058c1ba22d72f51b280c70daed088c355034d445e0e5633c48023297985.
+
+TR-1000976681059314 (pending, P2) — LIVE
+- Same README line 339; HEAD README has zero occurrences of agent-class or ROUTER_CLASSIFIER_TIMEOUT_S.
+- The recipe/upstream-pairing defect is unchanged by the records-only delta.
+
+TR-1000976681059315 (pending, P2) — LIVE at committed HEAD
+- git show HEAD:data/tables/providers.jsonl: xkiro-2 archive=true, valid_to=2026-11-16.
+- The four named child rows are still unretired at HEAD: openai/gpt-6.2-astra, openai/gpt-6.2-sol, z-ai/glm-5.3-flashx, z-ai/glm-5.3-flashx-legal (archive=false, valid_to=null, disabled=null).
+- Evidence for their P0_FORE ranking remains the committed delivery-3 artifact spawn-p0-fore.json.
+- NOTE: the shared checkout's WORKING TREE carries the owner retirement (xkiro/xkiro-2 archived, named four disabled); it is unstaged and not the graded tree. The row is about committed HEAD.
+
+TR-1000976681059311 (pending, P1) — LIVE at committed HEAD
+- git show HEAD:data/tables/providers.jsonl: xkiro archive=false, valid_to=null, plan "$200 coding".
+- 49 xkiro model rows are not archived/disabled at HEAD; 27 of those have valid_to=null.
+- The retirement is present only in the dirty working tree (providers.jsonl/models.jsonl etc.), exactly as the row states.
+
+TASKROUTER-DOGFOOD-1 (pending, P2; filed by Run 51 under its own tick) — unchanged
+- Product tree is byte-identical to the row's measured 71608737; no re-derivation of the defect was warranted in this records-only fire.

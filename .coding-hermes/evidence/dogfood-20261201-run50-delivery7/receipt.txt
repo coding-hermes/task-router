@@ -1,0 +1,16 @@
+Records-only provenance fire. No new product arm, no new PERF measurement, no new board row.
+
+Install leg (inherited, explicit): .coding-hermes/evidence/dogfood-20261201-run51/install-bunker.jsonl
+- sha256 34e544f017be689dbd38e20c23dbbe0773dc3652a188616817685d21f77dca14, 17 rows
+- target-binding: OK head=716087372d3d253b8bdc66b37d4152a7e52f472b
+- fresh-install: OK duckdb-2.0.1 pyyaml-6.0.4 task-router-0.3.0
+- tests: FAIL rc=1, 1 failed / 958 passed / 10 skipped in 680.24 s at tests/test_metrics_endpoint.py::test_peer_is_loopback_fails_closed, already owned by QA-TASKROUTER-14
+- runner: agent eee04b54 @ bunker-mvp, TTL 4h
+
+Coverage linkage: product tree 71608737..34701f79 is byte-identical when the records allowlist is excluded:
+  .coding-hermes/, docs/dogfood/, skills/
+No SKIPPED-install-bunker row is needed: the install cell ran and is terminal.
+
+Board validation before writing this receipt:
+  RESULT: FAIL (465 error(s), 630 warning(s)) — all pre-existing descending events.jsonl ordinals; same counts as the prior fire, no line names this fire.
+  tasks.jsonl: 616 rows, 616 distinct ids, 0 duplicates, 186 pending.

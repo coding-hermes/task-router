@@ -2173,6 +2173,94 @@ ran, so no SKIPPED-install row is needed, and the test red is not refiled.
 JSON, hyperfine captures, cold-import timing, ask test output, `install-bunker.jsonl`).
 No product code, existing board-row status, visibility, permission or credential
 changes. The owner data files remain modified and UNSTAGED.
+
+## 2026-12-01 — Run 50 delivery 7 (seventh delivery): records-only provenance; product byte-identical at 71608737
+
+Tick `task-router-dogfood-2026-12-01-03-03-09`, **seventh delivery** of the
+label. The `agent.turn_context` census over `~/.hermes/logs/agent.log*` finds
+seven distinct arrivals, all in one gateway session
+(`9b09a2e3-0929-499e-a398-8043ca1e30f7`, no foreign owner): `2026-11-30
+22:03:22` (glm-5.3-flash), `22:54:55` (deepseek-flash), `23:08:31`
+(cline-pass/kimi-k3), `2026-12-01 00:31:48` (kimi-k3), `01:17:02`
+(~moonshotai/kimi-latest), `02:29:43` (cline-pass/kimi-k3) and `03:00:35`
+(kimi-k3, this fire). The scheduler row for this label is `failed` at
+`2026-12-01T01:03:23-05:00` with `gateway HTTP 502 and exec fallback disabled`;
+this delivery is a re-dispatch of that label, not a new run identity.
+
+**Why no product arm.** Delivery 6 and Run 51 both completed product arms at
+the same tested commit `716087372d3d253b8bdc66b37d4152a7e52f472b`. At fire start
+`HEAD` was `34701f79a167c3814f43c2106351ef3732f561ef`, equal to `origin/main`.
+Mid-fire the `task-router-qa` lane landed
+`e215846ff7fbec8ca77ae111f012aeb1f05245f5` (board-only annotations, no product
+path), and a sibling `Run 51 fire 2` provenance commit then landed
+`956edaba6c2d17010fae97a3eb51ec5d62284ba4` (records only); this fire
+fast-forwarded onto both. Measurement-time `HEAD` is `956edaba`, equal to
+`origin/main` (`git rev-list --left-right --count HEAD...origin/main` =
+`0 0`), and this delivery's records commit is built on top. The product tree
+remains byte-identical to the tested commit:
+`git diff --stat 71608737..HEAD -- ':!.coding-hermes' ':!docs/dogfood'
+':!skills'` is empty. The only delta is records: the board row/event for Run
+51's `TASKROUTER-DOGFOOD-1`, the QA lane's board-only `e215846f`, the sibling
+`Run 51 fire 2` records commit `956edaba`,
+`.coding-hermes/dogfood-log.md`, the run-50 delivery-6 and run-51 evidence
+directories, their two docs pairs, and `skills/task-router-usage/SKILL.md`. A
+duplicate delivery is a provenance check, so no use leg was re-run and no new
+timing was taken; a records-only fire carries no measurement by definition.
+
+**Install leg: inherited-covered, explicit.** The committed
+`.coding-hermes/evidence/dogfood-20261201-run51/install-bunker.jsonl`
+(sha256 `34e544f017be689dbd38e20c23dbbe0773dc3652a188616817685d21f77dca14`,
+17 rows) records `target-binding OK` at
+`716087372d3d253b8bdc66b37d4152a7e52f472b`, `fresh-install OK`
+(`duckdb-2.0.1`, `pyyaml-6.0.4`, `task-router-0.3.0`; artifact
+`/home/bunker-eee04b54/tools/venv/bin/router`, agent `eee04b54` @
+bunker-mvp). Its test cell is **not green** — `1 failed, 958 passed, 10
+skipped in 680.24 s` at the known CPython loopback assertion
+(`tests/test_metrics_endpoint.py::test_peer_is_loopback_fails_closed`),
+already owned by `QA-TASKROUTER-14`; docker/compose are N/A by trigger
+absence. The install cell ran and is terminal, so no
+SKIPPED-install-bunker row is needed and the red is not refiled.
+
+**AC-pin decay: every owned pin live, zero new rows.**
+- `PERF-5` (pending P2): HEAD `scripts/router_server.py:6128` still passes the
+  literal `timeout_s=10`; `scripts/router_classify.py:312/319` still defaults
+  the primary and fallback lanes to 60 s; HEAD `README.md` has zero
+  `ROUTER_CLASSIFIER_TIMEOUT_S` occurrences; `proxy-results.json` sha256 is
+  still `adf5b058c1ba22d72f51b280c70daed088c355034d445e0e5633c48023297985`.
+- `TR-1000976681059314` (pending P2): HEAD README line 339 still reads
+  `### Verified recipe (live-tested 2026-09-21 on :9391, real requests)` and
+  still has no `agent-class` occurrence.
+- `TR-1000976681059315` (pending P2): HEAD `data/tables/providers.jsonl` still
+  has `xkiro-2` `archive=true`, `valid_to=2026-11-16`, while the four named
+  children remain unretired at HEAD (`openai/gpt-6.2-astra`,
+  `openai/gpt-6.2-sol`, `z-ai/glm-5.3-flashx`,
+  `z-ai/glm-5.3-flashx-legal`; `archive=false`, `valid_to=null`,
+  `disabled=null`). Their `P0_FORE` ranking evidence is the committed
+  delivery-3 `spawn-p0-fore.json`.
+- `TR-1000976681059311` (pending P1): HEAD `providers.jsonl` still has `xkiro`
+  `archive=false`, `valid_to=null`, plan `$200 coding`; 49 xkiro model rows
+  remain unarchived/undisabled at HEAD, 27 of them with `valid_to=null`. The
+  owner retirement is present only in the dirty working tree, exactly as the
+  row states.
+
+**Board and validation.** `tasks.jsonl` is 616 rows / 616 distinct ids / 0
+duplicate ids / 186 pending; Run 51's `TASKROUTER-DOGFOOD-1` and its
+`task_created` event are both in the committed tree. `boardctl validate`
+remains the pre-existing `FAIL (465 error(s), 630 warning(s))`, all descending
+`events.jsonl` ordinals and none naming this fire. This delivery filed zero
+rows and changed no existing row status.
+
+**Verdict: PROVENANCE-CLEAN, surface-scoped; zero new product rows.** Zero
+product code, board-row status, visibility, permission or credential changes;
+the five owner data files (`data/lifecycle.jsonl`,
+`data/tables/{model_perf,model_tier,models,providers}.jsonl`) stayed modified
+and UNSTAGED. Left in the repo:
+`.coding-hermes/evidence/dogfood-20261201-run50-delivery7/` (`summary.json`,
+`delivery-census.txt`, `decay-notes.txt`, `receipt.txt`) and this entry. Memory
+key `/dogfood/ticks/task-router/task-router-dogfood-2026-12-01-03-03-09-delivery7`
+(record id `9cac8e13-00ee-45c5-ad59-955615348894`, verified by exact-key recall
+and on disk at `event/2026-12/current.jsonl` before this entry was written).
+
 ## 2026-12-01 — Run 51 fire 2: provenance close, all AC pins live, install leg covered
 
 Tick `task-router-dogfood-2026-12-01-06-54-43`, third fire of the label and a
