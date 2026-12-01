@@ -2940,3 +2940,95 @@ modified and UNSTAGED, as their owner rulings require. Left in the repo:
 `.coding-hermes/evidence/dogfood-20261201-03-03-09-fire8/`
 (`summary.txt`, `delivery-census.txt`, `product-delta.txt`, `ac-pins.txt`)
 and this entry.
+## 2026-12-01 — 03-03-09 label fire 9: records-only provenance at HEAD af83a28e
+
+Tick `task-router-dogfood-2026-12-01-03-03-09`, **eleventh delivery** of the
+label (log ordinal fire 9). Census re-derived from `agent.turn_context`
+history=0 lines across `agent.log` + rotated members: 11 unique stamps,
+matching fire 8's ten plus exactly one new stamp, `2026-12-01 05:13:22,375` =
+this fire. (One same-session stamp at `02:29:43` with `history=470` is fire 4's
+own later turn in the same session, not a new dispatch.) All 11 stamps are the
+one gateway session `9b09a2e3-…`, so there is no foreign concurrent owner.
+Delivery→entry map: stamps 1–10 are covered by the label's committed entries
+(fire2 `956edaba`, re-fire4 `7618af97`, fire5 `a2ffea43`, fire6 `cc945387`,
+fire7 `f74428e4`, fire8 `2b6ffba3`); stamp 11 is this entry. No undocumented
+dispatch. Full capture:
+`.coding-hermes/evidence/dogfood-20261201-03-03-09-fire9/delivery-census.txt`.
+
+**Attribution of the tip advance.** Since fire 8's tested tip `269a2eb4`, two
+commits landed: `2b6ffba3` (this label's fire 8 records close, log + evidence
+only) and `af83a28e` (the PM lane's board-only commit
+`pm(task-router): concretize 8 unpickable acceptance arms (dispatchability)` —
+`.coding-hermes/board/tasks.jsonl`, 8 rows' acceptance arms: PERF-3, PERF-4,
+PERF-5, TR-1000976681059312, TR-1000976681059314, TR-TAG-001,
+QA-TASKROUTER-29, TASKROUTER-DOGFOOD-1). Neither is this fire's work; every
+path in `269a2eb4..af83a28e` is a record path. `af83a28e` is an
+MID-FIRE landing, not a pre-fire commit: it carries commit time
+`2026-12-01 05:17:46 -0500`, four minutes after this fire's own delivery
+stamp `05:13:22` (it was already HEAD when this close measured `HEAD ==
+af83a28e` at 05:18). The commit is UNPUSHED:
+`HEAD == af83a28e`, `origin/main == 2b6ffba3`, `rev-list --left-right --count`
+`1 0` — this fire does not push the PM commit; it belongs to the PM lane's own
+closeout (`pm(task-router): concretize 8 unpickable acceptance arms
+(dispatchability)`, author `totalwindupflightsystems
+<totalwindupflightsystems@gmail.com>`).
+
+**Tested tree / parity at this close:** `HEAD == af83a28e` (unpushed),
+`origin/main == 2b6ffba3`, local/remote parity `1 0`. Board census at the
+`af83a28e` blob: `tasks.jsonl` 618 rows / 618 distinct ids / 0 duplicate ids /
+188 pending; `events.jsonl` 1225 rows. The only row-text change since fire 8
+is `af83a28e`'s acceptance-concretization; all eight touched rows are still
+`pending`. Product allowlist diff `269a2eb4..HEAD -- task_router scripts
+tests data docs/README.md pyproject.toml` is EMPTY (see `product-delta.txt`);
+the graded install tree `71608737` stays authoritative.
+
+**Install leg: covered, not silent.** The run-50 battery at `71608737`
+(`fresh-install OK` duckdb-2.0.1/pyyaml-6.0.4/task-router-0.3.0; tests
+`1 failed` [owned by `QA-TASKROUTER-14`], `958 passed, 10 skipped`) remains
+authoritative because the product source/data/packaging diff is empty; no
+battery relaunched, no SKIPPED-install-bunker row due.
+
+**AC pins re-derived live at `af83a28e` (never inherited).**
+`PERF-5` — `scripts/router_server.py:6128` still `timeout_s=10,`;
+`router_classify.py:312/319` still the 60 s lane defaults; README still zero
+`ROUTER_CLASSIFIER_TIMEOUT_S` and zero `agent-class`; `git grep -c PERF-5
+HEAD -- task_router scripts tests` still 0 (no in-source fix).
+`TR-1000976681059314` — README:339 still "live-tested 2026-09-21", zero
+`agent-class`. `TR-1000976681059311` — the COMMITTED tree still carries
+`xkiro plan "$200 coding", archive=false, valid_to=null`; the owner's
+2026-11-30 DROPPED ruling lives only in the unstaged working-tree copy of
+`data/tables/providers.jsonl` (owner-file discipline respected, not inherited
+as fact). `TR-1000976681059315` — `xkiro-2` archived 2026-11-16 with its four
+premium children unretired, unchanged. `QA-TASKROUTER-14` —
+`tests/test_metrics_endpoint.py:350` anchor unchanged
+(`assert _peer_is_loopback("::ffff:127.0.0.1") is True`).
+`TASKROUTER-DOGFOOD-1` — `scripts/router_ask.py:586` still constructs
+`RecallCache(ttl_s=ttl_s)` without the config in the COMMITTED tree, and
+`docs/configuration.md` still documents the 900 s default. All listed owner
+rows remain `pending`; not this fire's work (the PM commit concretized their
+arms but did no fix work). Commands/outputs:
+`.coding-hermes/evidence/dogfood-20261201-03-03-09-fire9/ac-pins.txt`.
+
+**Performance.** Nothing re-measured — the product tree is byte-identical to
+run 51's numbers (`router_jev.py --text` 367.0 ms mean / cold import 37.8 ms /
+cache hit 32.7 ms); no number a user could feel, no PERF row. `PERF-5` stays
+the only perf work owed.
+
+**Rows filed by this fire: 0**; no row status changed. Board arm reports the
+pre-existing validate FAIL count (465 errors / 630 warnings from descending
+historical event ordinals), no error names this fire.
+
+**Run record:** DuckBrain namespace `task-router`, key
+`/dogfood/ticks/task-router/task-router-dogfood-2026-12-01-03-03-09-fire9`
+(record `1907bfeb-2e7d-4b8f-a11b-ec955f837842`, partition
+`raw_note/2026-12/`), verified by exact-key recall AND on-disk grep BEFORE
+this entry (key count 1, record-id count 1 in
+`~/duckbrain/namespaces/task-router/raw_note/2026-12/current.jsonl`).
+
+**Verdict: PROVENANCE-CLEAN (records-only duplicate delivery); zero product
+rows.** No code, board-row status, visibility, permission or credential
+change. The five owner data files (`data/lifecycle.jsonl`,
+`data/tables/{model_perf,model_tier,models,providers}.jsonl`) stay modified
+and UNSTAGED, as their owner rulings require. Left in the repo:
+`.coding-hermes/evidence/dogfood-20261201-03-03-09-fire9/` (`summary.txt`,
+`delivery-census.txt`, `product-delta.txt`, `ac-pins.txt`) and this entry.

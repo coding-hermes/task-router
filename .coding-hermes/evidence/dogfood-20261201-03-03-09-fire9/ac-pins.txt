@@ -1,0 +1,44 @@
+tick task-router-dogfood-2026-12-01-03-03-09 — AC-pin decay check, fire 9,
+re-derived LIVE at HEAD af83a28e (never inherited):
+
+PERF-5 (pending)
+  scripts/router_server.py:6128 still `timeout_s=10,`
+  scripts/router_classify.py:312/319 still 60 s lane defaults
+  README grep 'ROUTER_CLASSIFIER_TIMEOUT_S' = 0
+  README grep 'agent-class' = 0
+  git grep -c PERF-5 HEAD -- task_router scripts tests = 0 (no in-source fix)
+
+TR-1000976681059314 (pending)
+  README:339 still "### Verified recipe (live-tested 2026-09-21 on :9391, real requests)"
+  README grep 'ROUTER_CLASSIFIER_TIMEOUT_S' = 0 / 'agent-class' = 0
+
+TR-1000976681059311 (pending)
+  COMMITTED tree still carries
+    {"id":"xkiro","plan":"$200 coding",...,"valid_to":null,"archive":false}
+  (the owner's 2026-11-30 DROPPED ruling lives only in the unstaged working-
+   tree copy of data/tables/providers.jsonl — owner-file discipline respected)
+
+TR-1000976681059315 (pending)
+  COMMITTED tree still carries
+    {"id":"xkiro-2","valid_to":"2026-11-16","archive":true} with the four
+  premium children unretired (unchanged since refire 7's reading).
+
+QA-TASKROUTER-14 (pending)
+  tests/test_metrics_endpoint.py:350 anchor unchanged
+  ("assert _peer_is_loopback(\"::ffff:127.0.0.1\") is True")
+
+TASKROUTER-DOGFOOD-1 (pending)
+  scripts/router_ask.py:586 still `RecallCache(ttl_s=ttl_s)` (committed tree)
+  recall_ttl_s still only read at :135 and never applied to the cache
+  docs/configuration.md still documents the 900 s default
+
+DOC-47 / DOC-48 (pending, sibling label's rows): both still pending,
+one task_created event each; no decay.
+
+PERF-3 / PERF-4 / TR-1000976681059312 / TR-TAG-001 / QA-TASKROUTER-29: pinned
+acceptance arms were freshly concretized by the PM lane in af83a28e; all six
+remain pending with no worktree/claim beyond TR-1000976681059312's
+worktree=/home/kara/task-router (no branch, none claimed). Not this fire's
+work; not re-proved.
+
+All listed owner rows still pending; none claimed; no row status changed.

@@ -1,0 +1,51 @@
+tick task-router-dogfood-2026-12-01-03-03-09 — fire 9 (eLEVENTH delivery)
+
+census: 11 history=0 turn_context stamps (see delivery-census.txt). This fire
+is the 2026-12-01 05:13:22 stamp, session 9b09a2e3… — the label's log ordinal
+fire 9. No undocumented dispatch; every earlier stamp already carries a
+committed entry.
+
+tested tree at this close:
+  HEAD == af83a28e068ab980cdce5d0f2aa39898d1a07dfe (unpushed, -1 vs origin/main)
+  origin/main == 2b6ffba34c4a8751baeff636c56896507877c5ca
+  rev-list --left-right --count HEAD...origin/main = 1 0
+  af83a28e is the PM lane's own board-only commit ("concretize 8 unpickable
+  acceptance arms (dispatchability)"), NOT this fire's work.
+since the last tested tree 269a2eb4, the only commits are:
+  2b6ffba3 records(dogfood): fire 8 provenance close (log + evidence only)
+  af83a28e  pm(task-router): board/tasks.jsonl only (8 rows' acceptance arms)
+product allowlist diff 269a2eb4..HEAD -- task_router scripts tests data \
+  docs/README.md pyproject.toml: EMPTY (see product-delta.txt). Prior entries
+  of this label stand down on an unchanged product surface ⇒ this delivery is
+  a provenance check, not a fresh arm.
+
+install leg: covered, not silent. The run-50 battery at 71608737
+(fresh-install OK duckdb-2.0.1/pyyaml-6.0.4/task-router-0.3.0; tests
+1 failed owned by QA-TASKROUTER-14, 958 passed, 10 skipped) remains
+authoritative because the product source/data/packaging diff is empty; no
+battery relaunched, no SKIPPED-install-bunker row due.
+
+board census at HEAD blob (tasks.jsonl 618 rows / 618 distinct ids / 0 dup;
+events.jsonl at the fire-8 reading). The only row-text change since fire 8 is
+af83a28e's acceptance-concretization of 8 rows (board/tasks.jsonl 16 lines:
+PERF-3, PERF-4, PERF-5, TR-1000976681059312, TR-1000976681059314, TR-TAG-001,
+QA-TASKROUTER-29, TASKROUTER-DOGFOOD-1); all 8 remain pending.
+
+ac pins re-derived live at HEAD (see ac-pins.txt): all owner rows still
+pending, all anchors still live, none already satisfied in-tree.
+rows filed by this fire: 0. no code, board-status, visibility, permission or
+credential change. the five owner data files (data/lifecycle.jsonl,
+data/tables/{model_perf,model_tier,models,providers}.jsonl) stay modified and
+UNSTAGED, as their owner rulings require.
+
+performance: nothing re-measured — the product tree is byte-identical to run
+51's numbers (router_jev.py --text 367.0 ms mean / cold import 37.8 ms /
+cache hit 32.7 ms). No number a user could feel; PERF-5 stays the only perf
+work owed.
+
+run record: DuckBrain namespace task-router, key
+/dogfood/ticks/task-router/task-router-dogfood-2026-12-01-03-03-09-fire9,
+verified by exact-key recall AND on-disk grep BEFORE this log entry.
+
+verdict: PROVENANCE-CLEAN (records-only duplicate delivery); zero product
+rows.

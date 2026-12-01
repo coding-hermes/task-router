@@ -1,0 +1,17 @@
+tick task-router-dogfood-2026-12-01-03-03-09 — fire 9
+
+Measured at HEAD af83a28e against the last graded install tree 71608737:
+
+  git diff --stat 269a2eb4..HEAD -- task_router scripts tests data docs/README.md pyproject.toml
+  (empty output — no product source/data/packaging change; the only commits
+  in that range are 2b6ffba3, records: dogfood log + evidence; af83a28e,
+  PM board/tasks.jsonl acceptance concretization)
+
+  git show --stat --oneline af83a28e | head -20
+   .coding-hermes/board/tasks.jsonl | 16 ++++++++--------
+   1 file changed, 8 insertions(+), 8 deletions(-)
+
+  git show --stat --oneline 2b6ffba3 | head -20
+   .coding-hermes/dogfood-log.md              | 80 ++++++++++++++++++++++
+   dogfood-20261201-03-03-09-fire8/{ac-pins,delivery-census,product-delta,summary}.txt
+   5 files changed, 213 insertions(+)
