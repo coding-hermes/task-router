@@ -1,0 +1,79 @@
+tested_sha=716087372d3d253b8bdc66b37d4152a7e52f472b
+root=/home/kara/.hermes/cache/scratch/tr-dogfood6-product-20261201T0710Z
+seed_rc=seed_rc=0
+validate_rc=validate_rc=0
+ask_tests_rc=ask_tests_rc=0
+seed cache: entry rejected — derived by different code (fingerprint 8505e3b90c90 != 4d17881d95c2)
+WALL=67.14 MAXRSS_KB=219272
+WALL=0.35 MAXRSS_KB=50572
+WALL=3.63 MAXRSS_KB=41156
+spawn_1 spawn_1_rc=2 usage: router_spawn.py [-h] [--profile PROFILE_ID]
+                       [--profile-req ADHOC [ADHOC ...]] [--prompt PROMPT]
+                       [--prompt-file PROMPT_FILE] [--from-task FROM_TASK]
+                       [--board BOARD] [--profile-from-board TASK_ID]
+                       [--scorer {auto,classifier,jev}] [--list-profiles]
+                       [--explain] [--why] [--format {json,text}]
+                       [--no-health] [--allow-training] [--allow-slow]
+                       [--quiet] [--sort KEY] [--backend NAME]
+                       [--merge-backends] [--window-h H] [--lane NAME]
+                       [--effort LEVEL]
+                       [project]
+router_spawn.py: error: unrecognized arguments: --project --json
+Command exited with non-zero status 2
+WALL=0.28 MAXRSS_KB=37648
+spawn_2 spawn_2_rc=2 usage: router_spawn.py [-h] [--profile PROFILE_ID]
+                       [--profile-req ADHOC [ADHOC ...]] [--prompt PROMPT]
+                       [--prompt-file PROMPT_FILE] [--from-task FROM_TASK]
+                       [--board BOARD] [--profile-from-board TASK_ID]
+                       [--scorer {auto,classifier,jev}] [--list-profiles]
+                       [--explain] [--why] [--format {json,text}]
+                       [--no-health] [--allow-training] [--allow-slow]
+                       [--quiet] [--sort KEY] [--backend NAME]
+                       [--merge-backends] [--window-h H] [--lane NAME]
+                       [--effort LEVEL]
+                       [project]
+router_spawn.py: error: unrecognized arguments: --project --json
+Command exited with non-zero status 2
+WALL=0.19 MAXRSS_KB=32192
+spawn_3 spawn_3_rc=2 usage: router_spawn.py [-h] [--profile PROFILE_ID]
+                       [--profile-req ADHOC [ADHOC ...]] [--prompt PROMPT]
+                       [--prompt-file PROMPT_FILE] [--from-task FROM_TASK]
+                       [--board BOARD] [--profile-from-board TASK_ID]
+                       [--scorer {auto,classifier,jev}] [--list-profiles]
+                       [--explain] [--why] [--format {json,text}]
+                       [--no-health] [--allow-training] [--allow-slow]
+                       [--quiet] [--sort KEY] [--backend NAME]
+                       [--merge-backends] [--window-h H] [--lane NAME]
+                       [--effort LEVEL]
+                       [project]
+router_spawn.py: error: unrecognized arguments: --project --json
+Command exited with non-zero status 2
+WALL=0.33 MAXRSS_KB=32224
+spawn_4 spawn_4_rc=2 usage: router_spawn.py [-h] [--profile PROFILE_ID]
+                       [--profile-req ADHOC [ADHOC ...]] [--prompt PROMPT]
+                       [--prompt-file PROMPT_FILE] [--from-task FROM_TASK]
+                       [--board BOARD] [--profile-from-board TASK_ID]
+                       [--scorer {auto,classifier,jev}] [--list-profiles]
+                       [--explain] [--why] [--format {json,text}]
+                       [--no-health] [--allow-training] [--allow-slow]
+                       [--quiet] [--sort KEY] [--backend NAME]
+                       [--merge-backends] [--window-h H] [--lane NAME]
+                       [--effort LEVEL]
+                       [project]
+router_spawn.py: error: unrecognized arguments: --project --json
+Command exited with non-zero status 2
+WALL=0.14 MAXRSS_KB=32152
+spawn_5 spawn_5_rc=2 usage: router_spawn.py [-h] [--profile PROFILE_ID]
+                       [--profile-req ADHOC [ADHOC ...]] [--prompt PROMPT]
+                       [--prompt-file PROMPT_FILE] [--from-task FROM_TASK]
+                       [--board BOARD] [--profile-from-board TASK_ID]
+                       [--scorer {auto,classifier,jev}] [--list-profiles]
+                       [--explain] [--why] [--format {json,text}]
+                       [--no-health] [--allow-training] [--allow-slow]
+                       [--quiet] [--sort KEY] [--backend NAME]
+                       [--merge-backends] [--window-h H] [--lane NAME]
+                       [--effort LEVEL]
+                       [project]
+router_spawn.py: error: unrecognized arguments: --project --json
+Command exited with non-zero status 2
+WALL=0.15 MAXRSS_KB=32232

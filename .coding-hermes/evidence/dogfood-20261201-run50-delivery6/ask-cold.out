@@ -1,0 +1,66 @@
+{
+ "config": {
+  "generator": "heuristic",
+  "recall_ttl_s": 900,
+  "config_path": null,
+  "problems": []
+ },
+ "generator": "heuristic",
+ "state_dir": "/home/kara/.hermes/cache/scratch/tr-dogfood6-product-20261201T0710Z/ask"
+}
+{
+ "scorer": "heuristic",
+ "model": "ask-heuristic-v1",
+ "matrix": {
+  "agent_tick": 0,
+  "code_gen": -1,
+  "creative": 0,
+  "debug": -1,
+  "delegation": 1,
+  "e2e_vision": 0,
+  "guard": 1,
+  "long_doc": 0,
+  "long_horizon": 0,
+  "math": 0,
+  "mechanical": 0,
+  "mock": 0,
+  "multilingual": 0,
+  "reasoning": 0,
+  "refactor": -2,
+  "review": 1,
+  "schema": 0,
+  "security": 0,
+  "spec_docs": 0,
+  "terminal": 0,
+  "test": 0,
+  "tool_use": 1,
+  "ui_frontend": 0,
+  "vision": 0
+ },
+ "complexity_sig": "b76e5d45a18eac97a2b0c971a2da1c032944fa16",
+ "confidence": null,
+ "score": 1.1666666666666667,
+ "band": "mid",
+ "band_title": "moderate: some reasoning, a few files",
+ "band_note": "mid-tier coding lanes; isolated debugging",
+ "prompt_version": null,
+ "cost": null,
+ "categories_known": 24,
+ "legend": null,
+ "key_name": null,
+ "problems": [],
+ "raw": {
+  "tokens": 22,
+  "category_pressure": {
+   "code_gen": 1.0,
+   "debug": 2.0,
+   "test": 1.0,
+   "delegation": 0.5,
+   "guard": 1.0,
+   "review": 0.5,
+   "tool_use": 0.5
+  },
+  "generator": "heuristic",
+  "configured_generator": "heuristic"
+ }
+}

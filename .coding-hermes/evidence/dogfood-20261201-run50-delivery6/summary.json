@@ -1,0 +1,106 @@
+{
+  "tick": "task-router-dogfood-2026-12-01-03-03-09",
+  "record": "run 50 delivery 6",
+  "tested_commit": "716087372d3d253b8bdc66b37d4152a7e52f472b",
+  "tested_commit_short": "71608737",
+  "repo": "/home/kara/task-router",
+  "product_delta_since_prior_arm": "fdcaaa33..71608737 includes merge 3f870d9f (AUG-SURGERY-1: scripts/router_ask.py, router_jev selector, caches, 4 test modules) and probe 71608737; only the registry/seed data files remain uncommitted in the owner checkout",
+  "consumer": {
+    "source": "git archive 71608737",
+    "venv": "uv venv --python 3.12",
+    "install": "uv pip install -e . pytest duckdb pyyaml",
+    "state": "scratch TASK_ROUTER_HOME + ROUTER_STATE_DIR + HOME",
+    "seed_rc": 0,
+    "seed_seconds": 67.14,
+    "seed_maxrss_kb": 219272,
+    "seed_cache": "MISS 73d6dddd0c98; entry rejected because derivation fingerprint 8505e3b90c90 != 4d17881d95c2 (known TR-1000976681059312)",
+    "registry_bytes": 10823791,
+    "registry_sha256": "e7357ecd889b9d6519a8c268ff9cf5e7affac089477a85673825e2adecb19874",
+    "registry_models": 2273,
+    "registry_projects": 1056,
+    "registry_providers": 30,
+    "validate_rc": 0,
+    "validate_seconds": 0.35,
+    "validate_checks": 14,
+    "validate_valid": true,
+    "spawn_runs": 5,
+    "spawn_seconds": [0.71, 0.52, 0.73, 0.50, 0.43],
+    "spawn_mean_seconds": 0.578,
+    "spawn_min_seconds": 0.43,
+    "spawn_chain_len": 77,
+    "spawn_source": "registry.json",
+    "spawn_fallback_used": false,
+    "spawn_resolved_as": "project",
+    "spawn_head": {
+      "provider": "xkiro",
+      "model": "openai/gpt-6-luna",
+      "usd_1m": 0.116,
+      "price": 0.003867,
+      "price_basis": "plan-effective (list 0.116/M)",
+      "context_limit": 1050000
+    },
+    "spawn_warning": "spawn ledger NOT WIRED: ledger.jsonl has no trace rows — the 'model busy' concurrency gate cannot fire; TR-007 knobs are inactive until the scheduler calls router_ledger.py start/end around spawns (cross-repo: coding-hermes-scheduler TASK-ROUTER-002 call side)"
+  },
+  "ask_loop": {
+    "command": "ROUTER_ASK_GENERATOR=heuristic python scripts/router_ask.py --text ...",
+    "cold_seconds": 0.46,
+    "warm_seconds": 0.23,
+    "jev_seconds": 0.13,
+    "score": 1.1666666666666667,
+    "band": "mid",
+    "model": "ask-heuristic-v1",
+    "matrix_categories": 24,
+    "cost": null,
+    "ask_tests": "16 passed in 2.28s (3.63s wall)",
+    "unknown_generator": "ValueError, known generators 'jev, heuristic', rc 1",
+    "cache_consumer": {
+      "phase_one": {"first_cached": false, "second_cached": true, "after_write_cached": null},
+      "phase_two": {"first_cached": true, "second_cached": true, "after_write_cached": false},
+      "recall_round_trips": {"same_query_same_version": [1, 0], "new_version": 1}
+    }
+  },
+  "install_battery": {
+    "fdcaaa33": {
+      "agent": "b9d9dc9b",
+      "server": "bunker-mvp",
+      "evidence": "/tmp/bunker-qa-evidence-20261201T063546Z-939376.jsonl",
+      "evidence_rows": 17,
+      "target_binding": "OK head=fdcaaa33426c7879fefa2efb2091f1159d615488",
+      "fresh_install": "OK duckdb-2.0.1 pyyaml-6.0.4 task-router-0.3.0",
+      "tests": "FAIL rc=1; 1 failed, 942 passed, 10 skipped in 667.59s; tests/test_metrics_endpoint.py::test_peer_is_loopback_fails_closed (::ffff:127.0.0.1 False) — known QA-TASKROUTER-14",
+      "lint": "N/A (no trigger)",
+      "docker_build": "N/A (no Dockerfile)",
+      "compose_config": "N/A (no compose file)"
+    },
+    "current": {
+      "agent": "eee04b54",
+      "server": "bunker-mvp",
+      "evidence": "/tmp/bunker-qa-evidence-20261201T070822Z-1950670.jsonl",
+      "target_binding": "OK head=716087372d3d253b8bdc66b37d4152a7e52f472b",
+      "status": "launched; collect pending at summary write"
+    }
+  },
+  "board": {
+    "rows": 615,
+    "unique_ids": 615,
+    "duplicate_ids": 0,
+    "validate": "FAIL (465 errors, 630 warnings) — pre-existing descending event-id ordinals, none naming this fire",
+    "new_rows": 0
+  },
+  "rows_cited": {
+    "QA-TASKROUTER-14": "CPython 3.12 patch-level IPv4-mapped loopback gate — tests cell recurrence",
+    "TR-1000976681059312": "shipped seed-cache manifest derivation fingerprint never serves",
+    "TR-1000976681059311": "fresh HEAD seed still heads xkiro/gpt-6-luna (P1_CODING 22 hops) because retirement uncommitted",
+    "TR-1000976681059315": "fresh HEAD seed routes unretired xkiro-2 lanes",
+    "PERF-3": "cold seed derive 67.14s vs cache-warm path",
+    "PERF-5": "classifier scorer on agent-class upstream burns 60+60s budgets"
+  },
+  "verdict": "PROMISING-BUT-ROUGH, surface-scoped",
+  "left_in_repo": [
+    "docs/dogfood/2026-12-01-run50-delivery6-integration.md",
+    "docs/dogfood/2026-12-01-run50-delivery6-diagnostics.md",
+    "skills/task-router-usage/SKILL.md (Ask loop section)",
+    ".coding-hermes/evidence/dogfood-20261201-run50-delivery6/",
+    ".coding-hermes/dogfood-log.md (delivery 6 entry)"
+  ]
+}

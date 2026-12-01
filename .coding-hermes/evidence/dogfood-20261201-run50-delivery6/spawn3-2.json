@@ -1,0 +1,1925 @@
+{
+ "project": "memory-fabric-foreman",
+ "profile": "P0_FORE",
+ "resolved_version": 1,
+ "resolved_at": "2026-12-01T07:03:08+00:00",
+ "lifecycle_counts": {
+  "live": 1571,
+  "retired": 702
+ },
+ "resolved_as": "project",
+ "hint": null,
+ "board_profile": null,
+ "head": {
+  "hop": 1,
+  "provider": "xkiro",
+  "model": "openai/gpt-6-luna",
+  "usd_1m": 0.116,
+  "in_per_m": 0.1,
+  "out_per_m": 0.5,
+  "price": 0.003867,
+  "effective_price": 0.003867,
+  "price_basis": "plan-effective (list 0.116/M)",
+  "cache_read_per_m": null,
+  "cache_write_per_m": null,
+  "data_class": "unknown",
+  "context_limit": 1050000,
+  "outcomes": {
+   "window_h": 24,
+   "matched": null,
+   "stats_fallback": "no-samples",
+   "stats_source": "merged"
+  }
+ },
+ "chain": [
+  {
+   "hop": 1,
+   "provider": "xkiro",
+   "model": "openai/gpt-6-luna",
+   "usd_1m": 0.116,
+   "in_per_m": 0.1,
+   "out_per_m": 0.5,
+   "price": 0.003867,
+   "effective_price": 0.003867,
+   "price_basis": "plan-effective (list 0.116/M)",
+   "cache_read_per_m": null,
+   "cache_write_per_m": null,
+   "data_class": "unknown",
+   "context_limit": 1050000,
+   "outcomes": {
+    "window_h": 24,
+    "matched": null,
+    "stats_fallback": "no-samples",
+    "stats_source": "merged"
+   }
+  },
+  {
+   "hop": 2,
+   "provider": "xkiro",
+   "model": "anthropic/claude-haiku-5.5",
+   "usd_1m": 0.116,
+   "in_per_m": 0.1,
+   "out_per_m": 0.5,
+   "price": 0.003867,
+   "effective_price": 0.003867,
+   "price_basis": "plan-effective (list 0.116/M)",
+   "cache_read_per_m": null,
+   "cache_write_per_m": null,
+   "data_class": "zdr",
+   "context_limit": 1000000,
+   "outcomes": {
+    "window_h": 24,
+    "matched": null,
+    "stats_fallback": "no-samples",
+    "stats_source": "merged"
+   }
+  },
+  {
+   "hop": 3,
+   "provider": "xkiro",
+   "model": "nvidia/nemotron-3.5-super-vl",
+   "usd_1m": 0.164,
+   "in_per_m": 0.15,
+   "out_per_m": 0.5,
+   "price": 0.005467,
+   "effective_price": 0.005467,
+   "price_basis": "plan-effective (list 0.164/M)",
+   "cache_read_per_m": null,
+   "cache_write_per_m": null,
+   "data_class": "zdr",
+   "context_limit": 1000000,
+   "outcomes": {
+    "window_h": 24,
+    "matched": null,
+    "stats_fallback": "no-samples",
+    "stats_source": "merged"
+   }
+  },
+  {
+   "hop": 4,
+   "provider": "xkiro",
+   "model": "z-ai/glm-5.3-flashx",
+   "usd_1m": 0.4052,
+   "in_per_m": 0.37,
+   "out_per_m": 1.25,
+   "price": 0.013507,
+   "effective_price": 0.013507,
+   "price_basis": "plan-effective (list 0.4052/M)",
+   "cache_read_per_m": null,
+   "cache_write_per_m": null,
+   "data_class": "unknown",
+   "context_limit": 1000000,
+   "outcomes": {
+    "window_h": 24,
+    "matched": null,
+    "stats_fallback": "no-samples",
+    "stats_source": "merged"
+   }
+  },
+  {
+   "hop": 5,
+   "provider": "xkiro-2",
+   "model": "z-ai/glm-5.3-flashx",
+   "usd_1m": 0.4052,
+   "in_per_m": 0.37,
+   "out_per_m": 1.25,
+   "price": 0.013507,
+   "effective_price": 0.013507,
+   "price_basis": "plan-effective (list 0.4052/M)",
+   "cache_read_per_m": null,
+   "cache_write_per_m": null,
+   "data_class": "unknown",
+   "context_limit": 1000000,
+   "outcomes": {
+    "window_h": 24,
+    "matched": null,
+    "stats_fallback": "no-samples",
+    "stats_source": "merged"
+   }
+  },
+  {
+   "hop": 6,
+   "provider": "xkiro",
+   "model": "z-ai/glm-5.3-flashx-legal",
+   "usd_1m": 0.4052,
+   "in_per_m": 0.37,
+   "out_per_m": 1.25,
+   "price": 0.013507,
+   "effective_price": 0.013507,
+   "price_basis": "plan-effective (list 0.4052/M)",
+   "cache_read_per_m": null,
+   "cache_write_per_m": null,
+   "data_class": "unknown",
+   "context_limit": 1000000,
+   "outcomes": {
+    "window_h": 24,
+    "matched": null,
+    "stats_fallback": "no-samples",
+    "stats_source": "merged"
+   }
+  },
+  {
+   "hop": 7,
+   "provider": "xkiro-2",
+   "model": "z-ai/glm-5.3-flashx-legal",
+   "usd_1m": 0.4052,
+   "in_per_m": 0.37,
+   "out_per_m": 1.25,
+   "price": 0.013507,
+   "effective_price": 0.013507,
+   "price_basis": "plan-effective (list 0.4052/M)",
+   "cache_read_per_m": null,
+   "cache_write_per_m": null,
+   "data_class": "unknown",
+   "context_limit": 1000000,
+   "outcomes": {
+    "window_h": 24,
+    "matched": null,
+    "stats_fallback": "no-samples",
+    "stats_source": "merged"
+   }
+  },
+  {
+   "hop": 8,
+   "provider": "xkiro",
+   "model": "x-ai/grok-4.7",
+   "usd_1m": 1.728,
+   "in_per_m": 1.6,
+   "out_per_m": 4.8,
+   "price": 0.0576,
+   "effective_price": 0.0576,
+   "price_basis": "plan-effective (list 1.728/M)",
+   "cache_read_per_m": null,
+   "cache_write_per_m": null,
+   "data_class": "unknown",
+   "context_limit": 500000,
+   "outcomes": {
+    "window_h": 24,
+    "matched": null,
+    "stats_fallback": "no-samples",
+    "stats_source": "merged"
+   }
+  },
+  {
+   "hop": 9,
+   "provider": "zai-glm",
+   "model": "glm-5.3-flash",
+   "usd_1m": 0.082,
+   "in_per_m": 0.075,
+   "out_per_m": 0.25,
+   "price": 0.069,
+   "effective_price": 0.069,
+   "price_basis": "plan-effective (list 0.082/M)",
+   "cache_read_per_m": null,
+   "cache_write_per_m": null,
+   "data_class": "zdr",
+   "context_limit": 1000000,
+   "outcomes": {
+    "window_h": 24,
+    "matched": null,
+    "stats_fallback": "no-samples",
+    "stats_source": "merged"
+   }
+  },
+  {
+   "hop": 10,
+   "provider": "xkiro",
+   "model": "openai/gpt-6-sol",
+   "usd_1m": 2.32,
+   "in_per_m": 2.0,
+   "out_per_m": 10.0,
+   "price": 0.077333,
+   "effective_price": 0.077333,
+   "price_basis": "plan-effective (list 2.32/M)",
+   "cache_read_per_m": null,
+   "cache_write_per_m": null,
+   "data_class": "unknown",
+   "context_limit": 1050000,
+   "outcomes": {
+    "window_h": 24,
+    "matched": null,
+    "stats_fallback": "no-samples",
+    "stats_source": "merged"
+   }
+  },
+  {
+   "hop": 11,
+   "provider": "xkiro",
+   "model": "anthropic/claude-sonnet-5",
+   "usd_1m": 2.32,
+   "in_per_m": 2.0,
+   "out_per_m": 10.0,
+   "price": 0.077333,
+   "effective_price": 0.077333,
+   "price_basis": "plan-effective (list 2.32/M)",
+   "cache_read_per_m": null,
+   "cache_write_per_m": null,
+   "data_class": "unknown",
+   "context_limit": 1000000,
+   "outcomes": {
+    "window_h": 24,
+    "matched": null,
+    "stats_fallback": "no-samples",
+    "stats_source": "merged"
+   }
+  },
+  {
+   "hop": 12,
+   "provider": "xkiro",
+   "model": "anthropic/claude-opus-5.5",
+   "usd_1m": 4.64,
+   "in_per_m": 4.0,
+   "out_per_m": 20.0,
+   "price": 0.154667,
+   "effective_price": 0.154667,
+   "price_basis": "plan-effective (list 4.64/M)",
+   "cache_read_per_m": null,
+   "cache_write_per_m": null,
+   "data_class": "unknown",
+   "context_limit": 1000000,
+   "outcomes": {
+    "window_h": 24,
+    "matched": null,
+    "stats_fallback": "no-samples",
+    "stats_source": "merged"
+   }
+  },
+  {
+   "hop": 13,
+   "provider": "xkiro",
+   "model": "openai/gpt-6.2-astra",
+   "usd_1m": 9.28,
+   "in_per_m": 8.0,
+   "out_per_m": 40.0,
+   "price": 0.309333,
+   "effective_price": 0.309333,
+   "price_basis": "plan-effective (list 9.28/M)",
+   "cache_read_per_m": null,
+   "cache_write_per_m": null,
+   "data_class": "unknown",
+   "context_limit": 1050000,
+   "outcomes": {
+    "window_h": 24,
+    "matched": null,
+    "stats_fallback": "no-samples",
+    "stats_source": "merged"
+   }
+  },
+  {
+   "hop": 14,
+   "provider": "xkiro-2",
+   "model": "openai/gpt-6.2-astra",
+   "usd_1m": 9.28,
+   "in_per_m": 8.0,
+   "out_per_m": 40.0,
+   "price": 0.309333,
+   "effective_price": 0.309333,
+   "price_basis": "plan-effective (list 9.28/M)",
+   "cache_read_per_m": null,
+   "cache_write_per_m": null,
+   "data_class": "unknown",
+   "context_limit": 1050000,
+   "outcomes": {
+    "window_h": 24,
+    "matched": null,
+    "stats_fallback": "no-samples",
+    "stats_source": "merged"
+   }
+  },
+  {
+   "hop": 15,
+   "provider": "xkiro",
+   "model": "openai/gpt-6-astra",
+   "usd_1m": 11.6,
+   "in_per_m": 10.0,
+   "out_per_m": 50.0,
+   "price": 0.386667,
+   "effective_price": 0.386667,
+   "price_basis": "plan-effective (list 11.6/M)",
+   "cache_read_per_m": null,
+   "cache_write_per_m": null,
+   "data_class": "unknown",
+   "context_limit": 1050000,
+   "outcomes": {
+    "window_h": 24,
+    "matched": null,
+    "stats_fallback": "no-samples",
+    "stats_source": "merged"
+   }
+  },
+  {
+   "hop": 16,
+   "provider": "ollama-cloud",
+   "model": "mimo-v2.6-flash",
+   "usd_1m": 0.1456,
+   "in_per_m": 0.14,
+   "out_per_m": 0.28,
+   "price": 0.00695,
+   "effective_price": 0.00695,
+   "price_basis": "plan-effective (list 0.1456/M)",
+   "cache_read_per_m": 0.0028,
+   "cache_write_per_m": null,
+   "data_class": "zdr",
+   "context_limit": 1048576,
+   "outcomes": {
+    "window_h": 24,
+    "matched": null,
+    "stats_fallback": "no-samples",
+    "stats_source": "merged"
+   }
+  },
+  {
+   "hop": 17,
+   "provider": "ollama-cloud",
+   "model": "beam",
+   "usd_1m": 0.2625,
+   "in_per_m": 0.125,
+   "out_per_m": 0.4,
+   "price": 0.00869,
+   "effective_price": 0.00869,
+   "price_basis": "plan-effective (list 0.2625/M)",
+   "cache_read_per_m": 0.015,
+   "cache_write_per_m": null,
+   "data_class": "zdr",
+   "context_limit": 1048576,
+   "outcomes": {
+    "window_h": 24,
+    "matched": null,
+    "stats_fallback": "no-samples",
+    "stats_source": "merged"
+   }
+  },
+  {
+   "hop": 18,
+   "provider": "ollama-cloud",
+   "model": "glm-5.3-flash",
+   "usd_1m": 0.325,
+   "in_per_m": 0.15,
+   "out_per_m": 0.5,
+   "price": 0.01076,
+   "effective_price": 0.01076,
+   "price_basis": "plan-effective (list 0.325/M)",
+   "cache_read_per_m": null,
+   "cache_write_per_m": null,
+   "data_class": "zdr",
+   "context_limit": 1000000,
+   "outcomes": {
+    "window_h": 24,
+    "matched": null,
+    "stats_fallback": "no-samples",
+    "stats_source": "merged"
+   }
+  },
+  {
+   "hop": 19,
+   "provider": "openrouter",
+   "model": "qwen/qwen3.8-27b",
+   "usd_1m": 0.1456,
+   "in_per_m": 0.06,
+   "out_per_m": 2.2,
+   "price": 0.06,
+   "effective_price": 0.06,
+   "price_basis": "plan-effective (list 0.1456/M)",
+   "cache_read_per_m": 0.059,
+   "cache_write_per_m": null,
+   "data_class": "zdr",
+   "context_limit": 1024000,
+   "outcomes": {
+    "window_h": 24,
+    "matched": null,
+    "stats_fallback": "no-samples",
+    "stats_source": "merged"
+   }
+  },
+  {
+   "hop": 20,
+   "provider": "opencode-go",
+   "model": "glm-5.3-flash",
+   "usd_1m": 0.082,
+   "in_per_m": 0.075,
+   "out_per_m": 0.25,
+   "price": 0.060759,
+   "effective_price": 0.060759,
+   "price_basis": "plan-effective (list 0.082/M)",
+   "cache_read_per_m": null,
+   "cache_write_per_m": null,
+   "data_class": "zdr",
+   "context_limit": 1000000,
+   "outcomes": {
+    "window_h": 24,
+    "matched": null,
+    "stats_fallback": "no-samples",
+    "stats_source": "merged"
+   }
+  },
+  {
+   "hop": 21,
+   "provider": "openrouter",
+   "model": "openai/gpt-oss-safeguard-20b",
+   "usd_1m": 0.084,
+   "in_per_m": 0.075,
+   "out_per_m": 0.3,
+   "price": 0.075,
+   "effective_price": 0.075,
+   "price_basis": "plan-effective (list 0.084/M)",
+   "cache_read_per_m": 0.0375,
+   "cache_write_per_m": null,
+   "data_class": "zdr",
+   "context_limit": 131072,
+   "outcomes": {
+    "window_h": 24,
+    "matched": null,
+    "stats_fallback": "no-samples",
+    "stats_source": "merged"
+   }
+  },
+  {
+   "hop": 22,
+   "provider": "opencode-go-2",
+   "model": "glm-5.3-flash",
+   "usd_1m": 0.082,
+   "in_per_m": 0.075,
+   "out_per_m": 0.25,
+   "price": 0.082,
+   "effective_price": 0.082,
+   "price_basis": "list",
+   "cache_read_per_m": null,
+   "cache_write_per_m": null,
+   "data_class": "zdr",
+   "context_limit": 1000000,
+   "outcomes": {
+    "window_h": 24,
+    "matched": null,
+    "stats_fallback": "no-samples",
+    "stats_source": "merged"
+   }
+  },
+  {
+   "hop": 23,
+   "provider": "openrouter",
+   "model": "openai/gpt-6-luna",
+   "usd_1m": 0.116,
+   "in_per_m": 0.1,
+   "out_per_m": 0.5,
+   "price": 0.1,
+   "effective_price": 0.1,
+   "price_basis": "plan-effective (list 0.116/M)",
+   "cache_read_per_m": 0.01,
+   "cache_write_per_m": 0.125,
+   "data_class": "zdr",
+   "context_limit": 1050000,
+   "outcomes": {
+    "window_h": 24,
+    "matched": null,
+    "stats_fallback": "no-samples",
+    "stats_source": "merged"
+   }
+  },
+  {
+   "hop": 26,
+   "provider": "openrouter",
+   "model": "meta/muse-spark-1.2-contributor",
+   "usd_1m": 0.104,
+   "in_per_m": 0.1,
+   "out_per_m": 0.2,
+   "price": 0.1,
+   "effective_price": 0.1,
+   "price_basis": "plan-effective (list 0.104/M)",
+   "cache_read_per_m": 0.002,
+   "cache_write_per_m": null,
+   "data_class": "zdr",
+   "context_limit": 1048576,
+   "outcomes": {
+    "window_h": 24,
+    "matched": null,
+    "stats_fallback": "no-samples",
+    "stats_source": "merged"
+   }
+  },
+  {
+   "hop": 27,
+   "provider": "openrouter",
+   "model": "anthropic/claude-haiku-5.5",
+   "usd_1m": 0.116,
+   "in_per_m": 0.1,
+   "out_per_m": 0.5,
+   "price": 0.1,
+   "effective_price": 0.1,
+   "price_basis": "plan-effective (list 0.116/M)",
+   "cache_read_per_m": null,
+   "cache_write_per_m": null,
+   "data_class": "zdr",
+   "context_limit": 1000000,
+   "outcomes": {
+    "window_h": 24,
+    "matched": null,
+    "stats_fallback": "no-samples",
+    "stats_source": "merged"
+   }
+  },
+  {
+   "hop": 28,
+   "provider": "openrouter",
+   "model": "nvidia/nemotron-3.5-lightning:free",
+   "usd_1m": 0.135,
+   "in_per_m": 0.0,
+   "out_per_m": 0.0,
+   "price": 0.135,
+   "effective_price": 0.135,
+   "price_basis": "list",
+   "cache_read_per_m": null,
+   "cache_write_per_m": null,
+   "data_class": "zdr",
+   "context_limit": 1000000,
+   "outcomes": {
+    "window_h": 24,
+    "matched": null,
+    "stats_fallback": "no-samples",
+    "stats_source": "merged"
+   }
+  },
+  {
+   "hop": 29,
+   "provider": "commandcode",
+   "model": "xiaomi/mimo-v2.6-flash",
+   "usd_1m": 0.14,
+   "in_per_m": 0.14,
+   "out_per_m": 0.28,
+   "price": 0.14,
+   "effective_price": 0.14,
+   "price_basis": "list",
+   "cache_read_per_m": 0.0028,
+   "cache_write_per_m": null,
+   "data_class": "unknown",
+   "context_limit": 1048576,
+   "outcomes": {
+    "window_h": 24,
+    "matched": null,
+    "stats_fallback": "no-samples",
+    "stats_source": "merged"
+   }
+  },
+  {
+   "hop": 30,
+   "provider": "commandcode-2",
+   "model": "xiaomi/mimo-v2.6-flash",
+   "usd_1m": 0.14,
+   "in_per_m": 0.14,
+   "out_per_m": 0.28,
+   "price": 0.14,
+   "effective_price": 0.14,
+   "price_basis": "list",
+   "cache_read_per_m": 0.0028,
+   "cache_write_per_m": null,
+   "data_class": "unknown",
+   "context_limit": 1048576,
+   "outcomes": {
+    "window_h": 24,
+    "matched": null,
+    "stats_fallback": "no-samples",
+    "stats_source": "merged"
+   }
+  },
+  {
+   "hop": 31,
+   "provider": "openrouter",
+   "model": "xiaomi/mimo-v2.6-flash",
+   "usd_1m": 0.1456,
+   "in_per_m": 0.14,
+   "out_per_m": 0.28,
+   "price": 0.14,
+   "effective_price": 0.14,
+   "price_basis": "plan-effective (list 0.1456/M)",
+   "cache_read_per_m": 0.0028,
+   "cache_write_per_m": null,
+   "data_class": "zdr",
+   "context_limit": 1048576,
+   "outcomes": {
+    "window_h": 24,
+    "matched": null,
+    "stats_fallback": "no-samples",
+    "stats_source": "merged"
+   }
+  },
+  {
+   "hop": 32,
+   "provider": "commandcode",
+   "model": "Qwen/Qwen3.8-Flash",
+   "usd_1m": 0.14,
+   "in_per_m": 0.14,
+   "out_per_m": 0.42,
+   "price": 0.14,
+   "effective_price": 0.14,
+   "price_basis": "list",
+   "cache_read_per_m": null,
+   "cache_write_per_m": null,
+   "data_class": "zdr",
+   "context_limit": 1000000,
+   "outcomes": {
+    "window_h": 24,
+    "matched": null,
+    "stats_fallback": "no-samples",
+    "stats_source": "merged"
+   }
+  },
+  {
+   "hop": 33,
+   "provider": "commandcode-2",
+   "model": "Qwen/Qwen3.8-Flash",
+   "usd_1m": 0.14,
+   "in_per_m": 0.14,
+   "out_per_m": 0.42,
+   "price": 0.14,
+   "effective_price": 0.14,
+   "price_basis": "list",
+   "cache_read_per_m": null,
+   "cache_write_per_m": null,
+   "data_class": "zdr",
+   "context_limit": 1000000,
+   "outcomes": {
+    "window_h": 24,
+    "matched": null,
+    "stats_fallback": "no-samples",
+    "stats_source": "merged"
+   }
+  },
+  {
+   "hop": 34,
+   "provider": "opencode-go",
+   "model": "mimo-v2.6-flash",
+   "usd_1m": 0.1456,
+   "in_per_m": 0.14,
+   "out_per_m": 0.28,
+   "price": 0.1456,
+   "effective_price": 0.1456,
+   "price_basis": "list",
+   "cache_read_per_m": null,
+   "cache_write_per_m": null,
+   "data_class": "zdr",
+   "context_limit": 1048576,
+   "outcomes": {
+    "window_h": 24,
+    "matched": null,
+    "stats_fallback": "no-samples",
+    "stats_source": "merged"
+   }
+  },
+  {
+   "hop": 35,
+   "provider": "opencode-go-2",
+   "model": "mimo-v2.6-flash",
+   "usd_1m": 0.1456,
+   "in_per_m": 0.14,
+   "out_per_m": 0.28,
+   "price": 0.1456,
+   "effective_price": 0.1456,
+   "price_basis": "list",
+   "cache_read_per_m": null,
+   "cache_write_per_m": null,
+   "data_class": "unknown",
+   "context_limit": 1048576,
+   "outcomes": {
+    "window_h": 24,
+    "matched": null,
+    "stats_fallback": "no-samples",
+    "stats_source": "merged"
+   }
+  },
+  {
+   "hop": 36,
+   "provider": "openrouter",
+   "model": "nvidia/nemotron-3.5-super-vl",
+   "usd_1m": 0.164,
+   "in_per_m": 0.15,
+   "out_per_m": 0.5,
+   "price": 0.15,
+   "effective_price": 0.15,
+   "price_basis": "plan-effective (list 0.164/M)",
+   "cache_read_per_m": null,
+   "cache_write_per_m": null,
+   "data_class": "zdr",
+   "context_limit": 1048576,
+   "outcomes": {
+    "window_h": 24,
+    "matched": null,
+    "stats_fallback": "no-samples",
+    "stats_source": "merged"
+   }
+  },
+  {
+   "hop": 37,
+   "provider": "openrouter",
+   "model": "xiaomi/mimo-v2.6-flash-mopd",
+   "usd_1m": 0.1608,
+   "in_per_m": 0.15,
+   "out_per_m": 0.42,
+   "price": 0.15,
+   "effective_price": 0.15,
+   "price_basis": "plan-effective (list 0.1608/M)",
+   "cache_read_per_m": null,
+   "cache_write_per_m": null,
+   "data_class": "zdr",
+   "context_limit": 1048576,
+   "outcomes": {
+    "window_h": 24,
+    "matched": null,
+    "stats_fallback": "no-samples",
+    "stats_source": "merged"
+   }
+  },
+  {
+   "hop": 38,
+   "provider": "fireworks-ai",
+   "model": "accounts/fireworks/models/glm-5p3-flash",
+   "usd_1m": 0.164,
+   "in_per_m": 0.15,
+   "out_per_m": 0.5,
+   "price": 0.15,
+   "effective_price": 0.15,
+   "price_basis": "plan-effective (list 0.164/M)",
+   "cache_read_per_m": null,
+   "cache_write_per_m": null,
+   "data_class": "zdr",
+   "context_limit": 1048573,
+   "outcomes": {
+    "window_h": 24,
+    "matched": null,
+    "stats_fallback": "no-samples",
+    "stats_source": "merged"
+   }
+  },
+  {
+   "hop": 39,
+   "provider": "fireworks-ai",
+   "model": "accounts/fireworks/routers/glm-flash-latest",
+   "usd_1m": 0.164,
+   "in_per_m": 0.15,
+   "out_per_m": 0.5,
+   "price": 0.15,
+   "effective_price": 0.15,
+   "price_basis": "plan-effective (list 0.164/M)",
+   "cache_read_per_m": null,
+   "cache_write_per_m": null,
+   "data_class": "zdr",
+   "context_limit": 1048573,
+   "outcomes": {
+    "window_h": 24,
+    "matched": null,
+    "stats_fallback": "no-samples",
+    "stats_source": "merged"
+   }
+  },
+  {
+   "hop": 40,
+   "provider": "commandcode",
+   "model": "Qwen/Qwen3.8-Omni-Flash",
+   "usd_1m": 0.15,
+   "in_per_m": 0.15,
+   "out_per_m": 0.47,
+   "price": 0.15,
+   "effective_price": 0.15,
+   "price_basis": "list",
+   "cache_read_per_m": 0.016,
+   "cache_write_per_m": null,
+   "data_class": "unknown",
+   "context_limit": 1000000,
+   "outcomes": {
+    "window_h": 24,
+    "matched": null,
+    "stats_fallback": "no-samples",
+    "stats_source": "merged"
+   }
+  },
+  {
+   "hop": 41,
+   "provider": "commandcode-2",
+   "model": "Qwen/Qwen3.8-Omni-Flash",
+   "usd_1m": 0.15,
+   "in_per_m": 0.15,
+   "out_per_m": 0.47,
+   "price": 0.15,
+   "effective_price": 0.15,
+   "price_basis": "list",
+   "cache_read_per_m": 0.016,
+   "cache_write_per_m": null,
+   "data_class": "unknown",
+   "context_limit": 1000000,
+   "outcomes": {
+    "window_h": 24,
+    "matched": null,
+    "stats_fallback": "no-samples",
+    "stats_source": "merged"
+   }
+  },
+  {
+   "hop": 42,
+   "provider": "openrouter",
+   "model": "qwen/qwen3.8-flash",
+   "usd_1m": 0.1628,
+   "in_per_m": 0.15,
+   "out_per_m": 0.47,
+   "price": 0.15,
+   "effective_price": 0.15,
+   "price_basis": "plan-effective (list 0.1628/M)",
+   "cache_read_per_m": 0.016,
+   "cache_write_per_m": 0.2,
+   "data_class": "zdr",
+   "context_limit": 1000000,
+   "outcomes": {
+    "window_h": 24,
+    "matched": null,
+    "stats_fallback": "no-samples",
+    "stats_source": "merged"
+   }
+  },
+  {
+   "hop": 43,
+   "provider": "openrouter",
+   "model": "qwen/qwen3.8-omni-flash",
+   "usd_1m": 0.1628,
+   "in_per_m": 0.15,
+   "out_per_m": 0.47,
+   "price": 0.15,
+   "effective_price": 0.15,
+   "price_basis": "plan-effective (list 0.1628/M)",
+   "cache_read_per_m": 0.016,
+   "cache_write_per_m": null,
+   "data_class": "zdr",
+   "context_limit": 1000000,
+   "outcomes": {
+    "window_h": 24,
+    "matched": null,
+    "stats_fallback": "no-samples",
+    "stats_source": "merged"
+   }
+  },
+  {
+   "hop": 44,
+   "provider": "commandcode",
+   "model": "Qwen/Qwen3.8-27B",
+   "usd_1m": 0.15,
+   "in_per_m": 0.15,
+   "out_per_m": 0.7,
+   "price": 0.15,
+   "effective_price": 0.15,
+   "price_basis": "list",
+   "cache_read_per_m": null,
+   "cache_write_per_m": null,
+   "data_class": "zdr",
+   "context_limit": 262144,
+   "outcomes": {
+    "window_h": 24,
+    "matched": null,
+    "stats_fallback": "no-samples",
+    "stats_source": "merged"
+   }
+  },
+  {
+   "hop": 45,
+   "provider": "commandcode-2",
+   "model": "Qwen/Qwen3.8-27B",
+   "usd_1m": 0.15,
+   "in_per_m": 0.15,
+   "out_per_m": 0.7,
+   "price": 0.15,
+   "effective_price": 0.15,
+   "price_basis": "list",
+   "cache_read_per_m": null,
+   "cache_write_per_m": null,
+   "data_class": "zdr",
+   "context_limit": 262144,
+   "outcomes": {
+    "window_h": 24,
+    "matched": null,
+    "stats_fallback": "no-samples",
+    "stats_source": "merged"
+   }
+  },
+  {
+   "hop": 46,
+   "provider": "commandcode",
+   "model": "nvidia/nemotron-3.5-super-vl",
+   "usd_1m": 0.15,
+   "in_per_m": 0.15,
+   "out_per_m": 0.5,
+   "price": 0.15,
+   "effective_price": 0.15,
+   "price_basis": "list",
+   "cache_read_per_m": null,
+   "cache_write_per_m": null,
+   "data_class": "zdr",
+   "context_limit": 262144,
+   "outcomes": {
+    "window_h": 24,
+    "matched": null,
+    "stats_fallback": "no-samples",
+    "stats_source": "merged"
+   }
+  },
+  {
+   "hop": 47,
+   "provider": "morph",
+   "model": "morph-glm53flash",
+   "usd_1m": 0.22,
+   "in_per_m": 0.2,
+   "out_per_m": 0.7,
+   "price": 0.2,
+   "effective_price": 0.2,
+   "price_basis": "plan-effective (list 0.22/M)",
+   "cache_read_per_m": null,
+   "cache_write_per_m": null,
+   "data_class": "zdr",
+   "headroom_usd_per_s": 9.423223e-06,
+   "context_limit": 1048576,
+   "outcomes": {
+    "window_h": 24,
+    "matched": null,
+    "stats_fallback": "no-samples",
+    "stats_source": "merged"
+   }
+  },
+  {
+   "hop": 48,
+   "provider": "openrouter",
+   "model": "z-ai/glm-5.3-flashx",
+   "usd_1m": 0.4052,
+   "in_per_m": 0.37,
+   "out_per_m": 1.25,
+   "price": 0.37,
+   "effective_price": 0.37,
+   "price_basis": "plan-effective (list 0.4052/M)",
+   "cache_read_per_m": 0.09,
+   "cache_write_per_m": null,
+   "data_class": "zdr",
+   "context_limit": 1048576,
+   "outcomes": {
+    "window_h": 24,
+    "matched": null,
+    "stats_fallback": "no-samples",
+    "stats_source": "merged"
+   }
+  },
+  {
+   "hop": 49,
+   "provider": "openrouter",
+   "model": "z-ai/glm-5.3-flashx-legal",
+   "usd_1m": 0.4052,
+   "in_per_m": 0.37,
+   "out_per_m": 1.25,
+   "price": 0.37,
+   "effective_price": 0.37,
+   "price_basis": "plan-effective (list 0.4052/M)",
+   "cache_read_per_m": 0.075,
+   "cache_write_per_m": null,
+   "data_class": "zdr",
+   "context_limit": 1048576,
+   "outcomes": {
+    "window_h": 24,
+    "matched": null,
+    "stats_fallback": "no-samples",
+    "stats_source": "merged"
+   }
+  },
+  {
+   "hop": 50,
+   "provider": "commandcode",
+   "model": "z-ai/glm-5.3-flashx",
+   "usd_1m": 0.37,
+   "in_per_m": 0.37,
+   "out_per_m": 1.25,
+   "price": 0.37,
+   "effective_price": 0.37,
+   "price_basis": "list",
+   "cache_read_per_m": 0.075,
+   "cache_write_per_m": null,
+   "data_class": "unknown",
+   "context_limit": 1000000,
+   "outcomes": {
+    "window_h": 24,
+    "matched": null,
+    "stats_fallback": "no-samples",
+    "stats_source": "merged"
+   }
+  },
+  {
+   "hop": 51,
+   "provider": "commandcode-2",
+   "model": "z-ai/glm-5.3-flashx",
+   "usd_1m": 0.37,
+   "in_per_m": 0.37,
+   "out_per_m": 1.25,
+   "price": 0.37,
+   "effective_price": 0.37,
+   "price_basis": "list",
+   "cache_read_per_m": 0.075,
+   "cache_write_per_m": null,
+   "data_class": "unknown",
+   "context_limit": 1000000,
+   "outcomes": {
+    "window_h": 24,
+    "matched": null,
+    "stats_fallback": "no-samples",
+    "stats_source": "merged"
+   }
+  },
+  {
+   "hop": 52,
+   "provider": "commandcode",
+   "model": "xiaomi/mimo-v2.6-pro",
+   "usd_1m": 0.435,
+   "in_per_m": 0.435,
+   "out_per_m": 0.87,
+   "price": 0.435,
+   "effective_price": 0.435,
+   "price_basis": "list",
+   "cache_read_per_m": 0.0036,
+   "cache_write_per_m": null,
+   "data_class": "unknown",
+   "context_limit": 1048576,
+   "outcomes": {
+    "window_h": 24,
+    "matched": null,
+    "stats_fallback": "no-samples",
+    "stats_source": "merged"
+   }
+  },
+  {
+   "hop": 53,
+   "provider": "commandcode-2",
+   "model": "xiaomi/mimo-v2.6-pro",
+   "usd_1m": 0.435,
+   "in_per_m": 0.435,
+   "out_per_m": 0.87,
+   "price": 0.435,
+   "effective_price": 0.435,
+   "price_basis": "list",
+   "cache_read_per_m": 0.0036,
+   "cache_write_per_m": null,
+   "data_class": "unknown",
+   "context_limit": 1048576,
+   "outcomes": {
+    "window_h": 24,
+    "matched": null,
+    "stats_fallback": "no-samples",
+    "stats_source": "merged"
+   }
+  },
+  {
+   "hop": 54,
+   "provider": "openrouter",
+   "model": "xiaomi/mimo-v2.6-pro",
+   "usd_1m": 0.4524,
+   "in_per_m": 0.435,
+   "out_per_m": 0.87,
+   "price": 0.435,
+   "effective_price": 0.435,
+   "price_basis": "plan-effective (list 0.4524/M)",
+   "cache_read_per_m": 0.0036,
+   "cache_write_per_m": null,
+   "data_class": "zdr",
+   "context_limit": 1048576,
+   "outcomes": {
+    "window_h": 24,
+    "matched": null,
+    "stats_fallback": "no-samples",
+    "stats_source": "merged"
+   }
+  },
+  {
+   "hop": 55,
+   "provider": "openrouter",
+   "model": "google/gemini-3.8-flash",
+   "usd_1m": 0.87,
+   "in_per_m": 0.75,
+   "out_per_m": 3.75,
+   "price": 0.75,
+   "effective_price": 0.75,
+   "price_basis": "plan-effective (list 0.87/M)",
+   "cache_read_per_m": 0.075,
+   "cache_write_per_m": 0.041667,
+   "data_class": "zdr",
+   "context_limit": 1048576,
+   "outcomes": {
+    "window_h": 24,
+    "matched": null,
+    "stats_fallback": "no-samples",
+    "stats_source": "merged"
+   }
+  },
+  {
+   "hop": 56,
+   "provider": "commandcode",
+   "model": "google/gemini-3.8-flash",
+   "usd_1m": 0.75,
+   "in_per_m": 0.75,
+   "out_per_m": 3.75,
+   "price": 0.75,
+   "effective_price": 0.75,
+   "price_basis": "list",
+   "cache_read_per_m": null,
+   "cache_write_per_m": null,
+   "data_class": "zdr",
+   "context_limit": 1000000,
+   "outcomes": {
+    "window_h": 24,
+    "matched": null,
+    "stats_fallback": "no-samples",
+    "stats_source": "merged"
+   }
+  },
+  {
+   "hop": 57,
+   "provider": "commandcode-2",
+   "model": "google/gemini-3.8-flash",
+   "usd_1m": 0.75,
+   "in_per_m": 0.75,
+   "out_per_m": 3.75,
+   "price": 0.75,
+   "effective_price": 0.75,
+   "price_basis": "list",
+   "cache_read_per_m": null,
+   "cache_write_per_m": null,
+   "data_class": "zdr",
+   "context_limit": 1000000,
+   "outcomes": {
+    "window_h": 24,
+    "matched": null,
+    "stats_fallback": "no-samples",
+    "stats_source": "merged"
+   }
+  },
+  {
+   "hop": 58,
+   "provider": "groq",
+   "model": "qwen/qwen3.8-27b",
+   "usd_1m": 0.928,
+   "in_per_m": 0.8,
+   "out_per_m": 4.0,
+   "price": 0.8,
+   "effective_price": 0.8,
+   "price_basis": "plan-effective (list 0.928/M)",
+   "cache_read_per_m": null,
+   "cache_write_per_m": null,
+   "data_class": "zdr",
+   "context_limit": 131072,
+   "outcomes": {
+    "window_h": 24,
+    "matched": null,
+    "stats_fallback": "no-samples",
+    "stats_source": "merged"
+   }
+  },
+  {
+   "hop": 59,
+   "provider": "openrouter",
+   "model": "z-ai/glm-5v-turbo",
+   "usd_1m": 1.312,
+   "in_per_m": 1.2,
+   "out_per_m": 4.0,
+   "price": 1.2,
+   "effective_price": 1.2,
+   "price_basis": "plan-effective (list 1.312/M)",
+   "cache_read_per_m": 0.24,
+   "cache_write_per_m": null,
+   "data_class": "zdr",
+   "context_limit": 202752,
+   "outcomes": {
+    "window_h": 24,
+    "matched": null,
+    "stats_fallback": "no-samples",
+    "stats_source": "merged"
+   }
+  },
+  {
+   "hop": 60,
+   "provider": "commandcode",
+   "model": "meta/muse-spark-1.2",
+   "usd_1m": 1.25,
+   "in_per_m": 1.25,
+   "out_per_m": 4.25,
+   "price": 1.25,
+   "effective_price": 1.25,
+   "price_basis": "list",
+   "cache_read_per_m": null,
+   "cache_write_per_m": null,
+   "data_class": "zdr",
+   "context_limit": 1048576,
+   "outcomes": {
+    "window_h": 24,
+    "matched": null,
+    "stats_fallback": "no-samples",
+    "stats_source": "merged"
+   }
+  },
+  {
+   "hop": 61,
+   "provider": "commandcode-2",
+   "model": "meta/muse-spark-1.2",
+   "usd_1m": 1.25,
+   "in_per_m": 1.25,
+   "out_per_m": 4.25,
+   "price": 1.25,
+   "effective_price": 1.25,
+   "price_basis": "list",
+   "cache_read_per_m": null,
+   "cache_write_per_m": null,
+   "data_class": "zdr",
+   "context_limit": 1048576,
+   "outcomes": {
+    "window_h": 24,
+    "matched": null,
+    "stats_fallback": "no-samples",
+    "stats_source": "merged"
+   }
+  },
+  {
+   "hop": 62,
+   "provider": "openrouter",
+   "model": "meta/muse-spark-1.2",
+   "usd_1m": 1.37,
+   "in_per_m": 1.25,
+   "out_per_m": 4.25,
+   "price": 1.25,
+   "effective_price": 1.25,
+   "price_basis": "plan-effective (list 1.37/M)",
+   "cache_read_per_m": 0.15,
+   "cache_write_per_m": null,
+   "data_class": "zdr",
+   "context_limit": 1048576,
+   "outcomes": {
+    "window_h": 24,
+    "matched": null,
+    "stats_fallback": "no-samples",
+    "stats_source": "merged"
+   }
+  },
+  {
+   "hop": 63,
+   "provider": "commandcode",
+   "model": "zai-org/GLM-5.3",
+   "usd_1m": 1.4,
+   "in_per_m": 1.4,
+   "out_per_m": 4.4,
+   "price": 1.4,
+   "effective_price": 1.4,
+   "price_basis": "list",
+   "cache_read_per_m": null,
+   "cache_write_per_m": null,
+   "data_class": "zdr",
+   "context_limit": 1000000,
+   "outcomes": {
+    "window_h": 24,
+    "matched": null,
+    "stats_fallback": "no-samples",
+    "stats_source": "merged"
+   }
+  },
+  {
+   "hop": 64,
+   "provider": "commandcode-2",
+   "model": "zai-org/GLM-5.3",
+   "usd_1m": 1.4,
+   "in_per_m": 1.4,
+   "out_per_m": 4.4,
+   "price": 1.4,
+   "effective_price": 1.4,
+   "price_basis": "list",
+   "cache_read_per_m": null,
+   "cache_write_per_m": null,
+   "data_class": "zdr",
+   "context_limit": 1000000,
+   "outcomes": {
+    "window_h": 24,
+    "matched": null,
+    "stats_fallback": "no-samples",
+    "stats_source": "merged"
+   }
+  },
+  {
+   "hop": 65,
+   "provider": "openrouter",
+   "model": "openai/gpt-6-sol",
+   "usd_1m": 2.32,
+   "in_per_m": 2.0,
+   "out_per_m": 10.0,
+   "price": 2.0,
+   "effective_price": 2.0,
+   "price_basis": "plan-effective (list 2.32/M)",
+   "cache_read_per_m": 0.2,
+   "cache_write_per_m": 2.5,
+   "data_class": "zdr",
+   "context_limit": 1050000,
+   "outcomes": {
+    "window_h": 24,
+    "matched": null,
+    "stats_fallback": "no-samples",
+    "stats_source": "merged"
+   }
+  },
+  {
+   "hop": 66,
+   "provider": "openrouter",
+   "model": "anthropic/claude-sonnet-5",
+   "usd_1m": 2.32,
+   "in_per_m": 2.0,
+   "out_per_m": 10.0,
+   "price": 2.0,
+   "effective_price": 2.0,
+   "price_basis": "plan-effective (list 2.32/M)",
+   "cache_read_per_m": 0.2,
+   "cache_write_per_m": 2.5,
+   "data_class": "zdr",
+   "context_limit": 1000000,
+   "outcomes": {
+    "window_h": 24,
+    "matched": null,
+    "stats_fallback": "no-samples",
+    "stats_source": "merged"
+   }
+  },
+  {
+   "hop": 67,
+   "provider": "openrouter",
+   "model": "x-ai/grok-4.7",
+   "usd_1m": 2.16,
+   "in_per_m": 2.0,
+   "out_per_m": 6.0,
+   "price": 2.0,
+   "effective_price": 2.0,
+   "price_basis": "plan-effective (list 2.16/M)",
+   "cache_read_per_m": 0.5,
+   "cache_write_per_m": null,
+   "data_class": "zdr",
+   "context_limit": 500000,
+   "outcomes": {
+    "window_h": 24,
+    "matched": null,
+    "stats_fallback": "no-samples",
+    "stats_source": "merged"
+   }
+  },
+  {
+   "hop": 68,
+   "provider": "fireworks-ai",
+   "model": "accounts/fireworks/models/ember-1",
+   "usd_1m": 3.48,
+   "in_per_m": 3.0,
+   "out_per_m": 15.0,
+   "price": 3.0,
+   "effective_price": 3.0,
+   "price_basis": "plan-effective (list 3.48/M)",
+   "cache_read_per_m": null,
+   "cache_write_per_m": null,
+   "data_class": "zdr",
+   "context_limit": 1048576,
+   "outcomes": {
+    "window_h": 24,
+    "matched": null,
+    "stats_fallback": "no-samples",
+    "stats_source": "merged"
+   }
+  },
+  {
+   "hop": 69,
+   "provider": "openrouter",
+   "model": "aion-labs/aion-3.5",
+   "usd_1m": 3.12,
+   "in_per_m": 3.0,
+   "out_per_m": 6.0,
+   "price": 3.0,
+   "effective_price": 3.0,
+   "price_basis": "plan-effective (list 3.12/M)",
+   "cache_read_per_m": 0.75,
+   "cache_write_per_m": null,
+   "data_class": "unknown",
+   "context_limit": 262144,
+   "outcomes": {
+    "window_h": 24,
+    "matched": null,
+    "stats_fallback": "no-samples",
+    "stats_source": "merged"
+   }
+  },
+  {
+   "hop": 70,
+   "provider": "openrouter",
+   "model": "anthropic/claude-opus-5.5",
+   "usd_1m": 4.64,
+   "in_per_m": 4.0,
+   "out_per_m": 20.0,
+   "price": 4.0,
+   "effective_price": 4.0,
+   "price_basis": "plan-effective (list 4.64/M)",
+   "cache_read_per_m": 0.2,
+   "cache_write_per_m": 5.0,
+   "data_class": "zdr",
+   "context_limit": 1000000,
+   "outcomes": {
+    "window_h": 24,
+    "matched": null,
+    "stats_fallback": "no-samples",
+    "stats_source": "merged"
+   }
+  },
+  {
+   "hop": 71,
+   "provider": "commandcode",
+   "model": "xiaomi/mimo-v2.6-pro-ultraspeed",
+   "usd_1m": 4.35,
+   "in_per_m": 4.35,
+   "out_per_m": 8.7,
+   "price": 4.35,
+   "effective_price": 4.35,
+   "price_basis": "list",
+   "cache_read_per_m": 0.036,
+   "cache_write_per_m": null,
+   "data_class": "unknown",
+   "context_limit": 1048576,
+   "outcomes": {
+    "window_h": 24,
+    "matched": null,
+    "stats_fallback": "no-samples",
+    "stats_source": "merged"
+   }
+  },
+  {
+   "hop": 72,
+   "provider": "commandcode-2",
+   "model": "xiaomi/mimo-v2.6-pro-ultraspeed",
+   "usd_1m": 4.35,
+   "in_per_m": 4.35,
+   "out_per_m": 8.7,
+   "price": 4.35,
+   "effective_price": 4.35,
+   "price_basis": "list",
+   "cache_read_per_m": 0.036,
+   "cache_write_per_m": null,
+   "data_class": "unknown",
+   "context_limit": 1048576,
+   "outcomes": {
+    "window_h": 24,
+    "matched": null,
+    "stats_fallback": "no-samples",
+    "stats_source": "merged"
+   }
+  },
+  {
+   "hop": 73,
+   "provider": "openrouter",
+   "model": "xiaomi/mimo-v2.6-pro-ultraspeed",
+   "usd_1m": 4.524,
+   "in_per_m": 4.35,
+   "out_per_m": 8.7,
+   "price": 4.35,
+   "effective_price": 4.35,
+   "price_basis": "plan-effective (list 4.524/M)",
+   "cache_read_per_m": 0.036,
+   "cache_write_per_m": null,
+   "data_class": "zdr",
+   "context_limit": 1048576,
+   "outcomes": {
+    "window_h": 24,
+    "matched": null,
+    "stats_fallback": "no-samples",
+    "stats_source": "merged"
+   }
+  },
+  {
+   "hop": 74,
+   "provider": "openai-codex",
+   "model": "gpt-6.2-astra",
+   "usd_1m": 9.28,
+   "in_per_m": 8.0,
+   "out_per_m": 40.0,
+   "price": 8.0,
+   "effective_price": 8.0,
+   "price_basis": "plan-effective (list 9.28/M)",
+   "cache_read_per_m": null,
+   "cache_write_per_m": null,
+   "data_class": "zdr",
+   "context_limit": 1050000,
+   "outcomes": {
+    "window_h": 24,
+    "matched": null,
+    "stats_fallback": "no-samples",
+    "stats_source": "merged"
+   }
+  },
+  {
+   "hop": 75,
+   "provider": "openrouter",
+   "model": "openai/gpt-6.2-astra",
+   "usd_1m": 9.28,
+   "in_per_m": 8.0,
+   "out_per_m": 40.0,
+   "price": 8.0,
+   "effective_price": 8.0,
+   "price_basis": "plan-effective (list 9.28/M)",
+   "cache_read_per_m": null,
+   "cache_write_per_m": null,
+   "data_class": "zdr",
+   "context_limit": 1050000,
+   "outcomes": {
+    "window_h": 24,
+    "matched": null,
+    "stats_fallback": "no-samples",
+    "stats_source": "merged"
+   }
+  },
+  {
+   "hop": 76,
+   "provider": "openrouter",
+   "model": "openai/gpt-6.2-astra-pro",
+   "usd_1m": 9.28,
+   "in_per_m": 8.0,
+   "out_per_m": 40.0,
+   "price": 8.0,
+   "effective_price": 8.0,
+   "price_basis": "plan-effective (list 9.28/M)",
+   "cache_read_per_m": null,
+   "cache_write_per_m": null,
+   "data_class": "zdr",
+   "context_limit": 1050000,
+   "outcomes": {
+    "window_h": 24,
+    "matched": null,
+    "stats_fallback": "no-samples",
+    "stats_source": "merged"
+   }
+  },
+  {
+   "hop": 77,
+   "provider": "commandcode",
+   "model": "gpt-6-astra",
+   "usd_1m": 10.0,
+   "in_per_m": 10.0,
+   "out_per_m": 50.0,
+   "price": 10.0,
+   "effective_price": 10.0,
+   "price_basis": "list",
+   "cache_read_per_m": 1.0,
+   "cache_write_per_m": null,
+   "data_class": "unknown",
+   "context_limit": 1050000,
+   "outcomes": {
+    "window_h": 24,
+    "matched": null,
+    "stats_fallback": "no-samples",
+    "stats_source": "merged"
+   }
+  },
+  {
+   "hop": 78,
+   "provider": "commandcode-2",
+   "model": "gpt-6-astra",
+   "usd_1m": 10.0,
+   "in_per_m": 10.0,
+   "out_per_m": 50.0,
+   "price": 10.0,
+   "effective_price": 10.0,
+   "price_basis": "list",
+   "cache_read_per_m": 1.0,
+   "cache_write_per_m": null,
+   "data_class": "unknown",
+   "context_limit": 1050000,
+   "outcomes": {
+    "window_h": 24,
+    "matched": null,
+    "stats_fallback": "no-samples",
+    "stats_source": "merged"
+   }
+  },
+  {
+   "hop": 79,
+   "provider": "openrouter",
+   "model": "openai/gpt-6-astra",
+   "usd_1m": 11.6,
+   "in_per_m": 10.0,
+   "out_per_m": 50.0,
+   "price": 10.0,
+   "effective_price": 10.0,
+   "price_basis": "plan-effective (list 11.6/M)",
+   "cache_read_per_m": 1.0,
+   "cache_write_per_m": 12.5,
+   "data_class": "zdr",
+   "context_limit": 1050000,
+   "outcomes": {
+    "window_h": 24,
+    "matched": null,
+    "stats_fallback": "no-samples",
+    "stats_source": "merged"
+   }
+  }
+ ],
+ "exclusions": [
+  {
+   "hop": 24,
+   "provider": "commandcode",
+   "model": "meta/muse-spark-1.2-contributor",
+   "why": [
+    "training on prompts/completions (opt in with allow_training to include)"
+   ],
+   "codes": [
+    "training-optin"
+   ]
+  },
+  {
+   "hop": 25,
+   "provider": "commandcode-2",
+   "model": "meta/muse-spark-1.2-contributor",
+   "why": [
+    "training on prompts/completions (opt in with allow_training to include)"
+   ],
+   "codes": [
+    "training-optin"
+   ]
+  }
+ ],
+ "gate_reasons": [
+  "hop 24 commandcode/meta/muse-spark-1.2-contributor: training on prompts/completions (opt in with allow_training to include)",
+  "hop 25 commandcode-2/meta/muse-spark-1.2-contributor: training on prompts/completions (opt in with allow_training to include)"
+ ],
+ "effort": {
+  "requested": null,
+  "source": "absent",
+  "status": "absent",
+  "ranked": false,
+  "note": null,
+  "inference": null,
+  "measured_lanes": 0,
+  "proxy_lanes": 0,
+  "promoted_by_measurement": [],
+  "proxy_order": "demote"
+ },
+ "free_pool": {
+  "exhausted": []
+ },
+ "probe_coverage": {
+  "providers_probed": 0,
+  "unprobed_eligible": []
+ },
+ "degraded_fallback": false,
+ "quota_ordering": {
+  "enabled": true,
+  "guard_usd_per_s": 0.01,
+  "reason": null,
+  "deprioritised": [],
+  "limits_path": "/home/kara/.hermes/cache/scratch/tr-dogfood6-product-20261201T0710Z/src/data/quota_limits.json",
+  "ledger_path": "/home/kara/.hermes/cache/scratch/tr-dogfood6-product-20261201T0710Z/src/data/state/outcomes.jsonl",
+  "providers_with_limits": 1
+ },
+ "hop0_eligibility": {
+  "judged": true,
+  "displaced": [],
+  "rule": "a lane whose observed dry rate (failures / known outcomes) exceeds ROUTER_HOP0_MAX_DRY over >= ROUTER_HOP0_MIN_KNOWN known outcomes may not hold hop 0 regardless of price (TR-357)",
+  "max_dry": 0.65,
+  "min_known": 8,
+  "ineligible": [],
+  "reason": "head eligible \u2014 no displacement"
+ },
+ "eligibility": {
+  "rule": "a lane is eligible only with a normalized_price AND >=1 measured capability row (model_perf.perf or benchmarks.score); otherwise it leaves the chain named ineligible:unpriced or ineligible:no-evidence",
+  "enabled": true,
+  "reason": "default-on: owner ruling 2026-11-11",
+  "env": null,
+  "live_lanes": 672,
+  "counts": {
+   "eligible": 533,
+   "ineligible:unpriced": 18,
+   "ineligible:no-evidence": 121
+  },
+  "share_eligible": 0.7932,
+  "evidence_models": 911,
+  "named": [
+   {
+    "provider": "fireworks-ai",
+    "model": "accounts/fireworks/routers/kimi-k3-spot",
+    "verdict": "ineligible:no-evidence"
+   },
+   {
+    "provider": "opencode-go",
+    "model": "cat-jam-free",
+    "verdict": "ineligible:no-evidence"
+   },
+   {
+    "provider": "opencode-go",
+    "model": "gemini-4-argon-contributor",
+    "verdict": "ineligible:no-evidence"
+   },
+   {
+    "provider": "opencode-go",
+    "model": "iceman-contributor-free",
+    "verdict": "ineligible:no-evidence"
+   },
+   {
+    "provider": "opencode-go",
+    "model": "longcat-2.5-preview-free",
+    "verdict": "ineligible:no-evidence"
+   },
+   {
+    "provider": "opencode-go",
+    "model": "space-bunny",
+    "verdict": "ineligible:no-evidence"
+   },
+   {
+    "provider": "opencode-go",
+    "model": "step-5-preview-free",
+    "verdict": "ineligible:no-evidence"
+   },
+   {
+    "provider": "opencode-go-2",
+    "model": "iceman-contributor-free",
+    "verdict": "ineligible:no-evidence"
+   },
+   {
+    "provider": "openrouter",
+    "model": "aion-labs/aion-3.0-mini",
+    "verdict": "ineligible:no-evidence"
+   },
+   {
+    "provider": "openrouter",
+    "model": "aion-labs/aion-3.5-mini",
+    "verdict": "ineligible:no-evidence"
+   }
+  ],
+  "named_unpriced": [
+   {
+    "provider": "kimi-for-coding",
+    "model": "kimi-for-coding",
+    "verdict": "ineligible:unpriced"
+   },
+   {
+    "provider": "kimi-for-coding",
+    "model": "kimi-for-coding-highspeed",
+    "verdict": "ineligible:unpriced"
+   },
+   {
+    "provider": "morph",
+    "model": "morph-kimik31",
+    "verdict": "ineligible:unpriced"
+   },
+   {
+    "provider": "ollama-cloud",
+    "model": "hy4",
+    "verdict": "ineligible:unpriced"
+   },
+   {
+    "provider": "ollama-cloud",
+    "model": "inkling-2-small",
+    "verdict": "ineligible:unpriced"
+   },
+   {
+    "provider": "ollama-cloud",
+    "model": "kimi-k3.1-pro",
+    "verdict": "ineligible:unpriced"
+   },
+   {
+    "provider": "openrouter",
+    "model": "nvidia/switchyard",
+    "verdict": "ineligible:unpriced"
+   },
+   {
+    "provider": "openrouter",
+    "model": "openrouter/auto",
+    "verdict": "ineligible:unpriced"
+   },
+   {
+    "provider": "openrouter",
+    "model": "openrouter/bodybuilder",
+    "verdict": "ineligible:unpriced"
+   },
+   {
+    "provider": "openrouter",
+    "model": "openrouter/fusion",
+    "verdict": "ineligible:unpriced"
+   }
+  ]
+ },
+ "outcome_demotions": {
+  "judged": true,
+  "active": [],
+  "displaced": [],
+  "rule": "a lane with >= ROUTER_DEMOTE_AFTER_FAILURES consecutive observed task failures (success=false tick verdicts) is demoted \u2014 it may not hold chain position 0 until an observed success clears it; every transition is recorded in the demotions log (TR-357)",
+  "state_path": "/home/kara/.hermes/cache/scratch/tr-dogfood6-product-20261201T0710Z/src/data/state/demotions.jsonl",
+  "threshold": 3,
+  "reason": "no lane demoted"
+ },
+ "source": "registry.json",
+ "fallback_used": false,
+ "data_home": {
+  "registry": "/home/kara/.hermes/cache/scratch/tr-dogfood6-product-20261201T0710Z/home/registry.json",
+  "data_dir": "/home/kara/.hermes/cache/scratch/tr-dogfood6-product-20261201T0710Z/src/data/tables",
+  "state_dir": "/home/kara/.hermes/cache/scratch/tr-dogfood6-product-20261201T0710Z/home/state",
+  "source": "registry.json",
+  "fallback": false,
+  "bootstrap": true,
+  "note": "quota-state.json is the first-run bootstrap sample (all providers OPEN) \u2014 edit it to apply real gates"
+ },
+ "bootstrap": true,
+ "note": "quota-state.json is the first-run bootstrap sample (all providers OPEN) \u2014 edit it to apply real gates",
+ "gates_loaded": {
+  "health": false,
+  "circuit": false,
+  "quota": true,
+  "ledger": false,
+  "ledger_rows": 0
+ },
+ "quota_gates": {
+  "gated": [],
+  "expired": [],
+  "source": "/home/kara/.hermes/cache/scratch/tr-dogfood6-product-20261201T0710Z/home/state/quota-state.json"
+ },
+ "warnings": [
+  "spawn ledger NOT WIRED: ledger.jsonl has no trace rows \u2014 the 'model busy' concurrency gate cannot fire; TR-007 knobs are inactive until the scheduler calls router_ledger.py start/end around spawns (cross-repo: coding-hermes-scheduler TASK-ROUTER-002 call side)"
+ ],
+ "quota": {
+  "path": "/home/kara/.hermes/cache/scratch/tr-dogfood6-product-20261201T0710Z/home/state/quota-state.json",
+  "present": true,
+  "bootstrap": true,
+  "providers": 31,
+  "note": "quota-state.json is the first-run bootstrap sample (all providers OPEN) \u2014 edit it to apply real gates: /home/kara/.hermes/cache/scratch/tr-dogfood6-product-20261201T0710Z/home/state/quota-state.json"
+ },
+ "gate": "OPEN",
+ "settings": {
+  "max_consecutive_per_provider": null,
+  "max_total_per_provider": null,
+  "model_concurrency_limit": null,
+  "overrides": {
+   "profile": false,
+   "consecutive": false,
+   "total": false
+  }
+ },
+ "sort": "predicted_cost_per_task",
+ "sort_stats": {
+  "window_h": 24,
+  "backend": null,
+  "merge_backends": true,
+  "loaded": true,
+  "source": "merged",
+  "rows": 0,
+  "path": "/home/kara/.hermes/cache/scratch/tr-dogfood6-product-20261201T0710Z/src/data/state/outcomes-averages.jsonl",
+  "problem": "unreadable averages: [Errno 2] No such file or directory: '/home/kara/.hermes/cache/scratch/tr-dogfood6-product-20261201T0710Z/src/data/state/outcomes-averages.jsonl'",
+  "warning": null,
+  "sufficiency": {
+   "sort": "predicted_cost_per_task",
+   "floor_samples": 3,
+   "coverage": 0.0,
+   "min_coverage": 0.5,
+   "ranked_on_measurement": 0,
+   "fell_back_to_price": 79,
+   "lanes": 79,
+   "effective": "price",
+   "blend_ceiling_samples": 9,
+   "blend_weight": 5.0,
+   "explore_share": 0.0,
+   "explore_reason": "disabled",
+   "outcome_floor": {
+    "min_known": 8,
+    "floor_rate": 0.35,
+    "excluded": []
+   },
+   "reason": "below-coverage-floor"
+  }
+ }
+}

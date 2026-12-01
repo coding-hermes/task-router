@@ -577,3 +577,38 @@ four xkiro-2 premium lanes (gpt-6.2-astra, gpt-6.2-sol, glm-5.3-flashx, glm-5.3-
 and `router spawn P0_FORE` ranked three at hops 5/7/14; tracked as `TR-1000976681059315`.
 Do not assume a provider's `archive=true` protects you — retire the child rows too, or add a
 lifecycle join/lint before calling the chain trustworthy.
+
+## Ask loop (AUG-SURGERY-1) — offline heuristic and its caches (run 50 delivery 6, verified live 2026-12-01)
+
+The CHD surgery loop's "how hard is this?" generator is selected by config. There is no
+`router ask` subcommand yet — invoke the module directly; `scripts/router_jev.py` is the
+single-JSON classifier entry point.
+
+```bash
+# deterministic, no key, no network
+ROUTER_ASK_GENERATOR=heuristic \
+  python scripts/router_ask.py --text 'Implement the supervisor gate, add tests, debug the regression.'
+
+# same scorer through the JEV entry point; ROUTER_ASK_CONFIG is honored here too
+ROUTER_ASK_CONFIG=/tmp/ask.json ROUTER_ASK_STATE_DIR=/tmp/ask-state \
+  python scripts/router_jev.py --text 'Implement the supervisor gate, add tests, debug the regression.'
+```
+
+Measured on the fresh consumer at `71608737`: `router_ask.py` 0.46 s cold / 0.23 s warm,
+`router_jev.py` 0.13 s; both emit `scorer: heuristic`, `model: ask-heuristic-v1`, the
+24-category matrix, `score: 1.1667`, `band: mid`, `cost: null`. An unknown
+`ROUTER_ASK_GENERATOR` exits 1 with `ValueError` and names `jev, heuristic` — a typo never
+falls back silently to a paid JEV call.
+
+Caches live under `ROUTER_ASK_STATE_DIR` (fallback `ROUTER_STATE_DIR`, then
+`~/.hermes/model-router/ask`). A decision write invalidates candidates by content hash; a new
+process still hits disk. A recall cache pays one embedding round-trip per
+`(query, corpus_version)` inside the TTL. A two-process consumer verified both: the first ask
+was `cached:false`, the second `cached:true`, and the post-write ask `cached:false`; recall
+round-trips were `[1, 0]` for one query/version and `1` for a new corpus version.
+
+Pitfalls:
+- `router_ask.py --text` prints the config object AND the score object to stdout — it is not a
+  single JSON document. Use `router_jev.py` for machine output, or `jq -s '.[-1]'`.
+- The heuristic is an estimate, not a model read (`cost:null`). Use JEV when the decision
+  needs a model; use the heuristic when the loop must keep working without a key or network.

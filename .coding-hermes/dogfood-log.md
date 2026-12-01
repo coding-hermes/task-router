@@ -2041,3 +2041,80 @@ clean, the six owner data files were copied out, the tree was reset to
 sha256 values match the pre-rebase snapshots exactly and they remain modified
 and UNSTAGED. This note is itself committed and pushed in a follow-up; the gate
 text above belongs to the records commit, not to the note's own push.
+
+## 2026-12-01 — Run 50 delivery 6: fresh consumer at 71608737 and the AUG ask loop
+
+Tick `task-router-dogfood-2026-12-01-03-03-09`, **sixth delivery** of the label. The
+`agent.turn_context` census finds five prior arrivals (`22:03:22`, `22:54:55`,
+`23:08:31`, `00:31:48`, `01:17:02`); the `01:17:02` arrival has no separate log
+section, so this entry records the sixth delivery and does not pretend the fifth was
+closed by prose. Tested commit **`716087372d3d253b8bdc66b37d4152a7e52f472b`** (HEAD ==
+`origin/main` at test time). The product tree changed during the tick: `3f870d9f`
+merged `wt/AUG-SURGERY-1` (new `scripts/router_ask.py`, `router_jev.py` selector,
+four ask test modules, heuristic data) and `71608737` added the memory-fabric outcome
+probe. The arm was therefore re-run from the new commit; it is not inherited from run
+50's `643e742a`.
+
+**Promise tested:** a new consumer can install the current commit, seed, validate,
+resolve a real ladder, and use the new ask generator without a key or a network.
+**Verdict: PROMISING-BUT-ROUGH, surface-scoped.** The consumer path works end to
+end. A `git archive 71608737` + `uv venv --python 3.12` + `uv pip install -e .
+pytest duckdb pyyaml` arm, with `HOME`/`TASK_ROUTER_HOME`/`ROUTER_STATE_DIR`/
+`TASK_ROUTER_REPO` all in scratch, measured: `router seed` rc 0 in **67.14 s**
+(219,272 KB max RSS; 2,273 models, 1,056 projects, 30 providers; 918 satisfiable
+ratings), registry 10,823,791 bytes sha256 `e7357ecd…`; `router validate --json`
+**0.35 s**, `valid:true`, 14/14 checks, freshness against the archive's own
+`data/tables`; five `router spawn memory-fabric-foreman` runs **0.43–0.73 s**
+(mean 0.578), `source: registry.json`, `fallback_used:false`, chain 77, head
+`xkiro/openai/gpt-6-luna` at `$0.116/M`, context 1,050,000.
+
+**The AUG surface works offline.** `ROUTER_ASK_GENERATOR=heuristic python
+scripts/router_ask.py --text ...` measured **0.46 s cold / 0.23 s warm**;
+`router_jev.py --text` returned the same `scorer: heuristic`, `model:
+ask-heuristic-v1`, 24-category matrix, `score: 1.1667`, `band: mid`, `cost: null`
+in **0.13 s**. `ROUTER_ASK_CONFIG={"generator":"heuristic"}` is honored by both
+entry points; an unknown generator exits 1 with `ValueError` naming `jev,
+heuristic`, not a silent paid fallback. The three new ask modules ran **16 passed
+in 2.28 s**. A two-process consumer proved the caches: first ask `cached:false`,
+second `cached:true`, post-decision-write `cached:false`; recall round-trips
+`[1,0]` for one query/version and `1` for a new `corpus_version` (phase times
+0.04 s / 0.03 s). One usability fact is now in the usage skill: there is no
+`router ask` subcommand; invoke `scripts/router_ask.py` or `router_jev.py`
+directly, and use the latter when you need a single JSON object because
+`router_ask.py --text` prints config **and** score.
+
+**The reds are owned, not refiled.** The `fdcaaa33` battery (agent `b9d9dc9b`)
+was not silent: `target-binding OK` at `fdcaaa33426c7879fefa2efb2091f1159d615488`,
+`fresh-install OK` (`duckdb-2.0.1`, `pyyaml-6.0.4`, `task-router-0.3.0`), `lint`/
+`docker_build`/`compose_config` `N/A` by trigger absence, and `tests FAIL rc=1`
+with **1 failed, 942 passed, 10 skipped in 667.59 s** at
+`tests/test_metrics_endpoint.py::test_peer_is_loopback_fails_closed`
+(`::ffff:127.0.0.1` → False on agent CPython 3.12.3). That is open
+`QA-TASKROUTER-14`; the controller venv 3.12.13 passes the same node. The fresh
+seed's `SEED CACHE MISS 73d6dddd0c98` + `entry rejected ... 8505e3b90c90 !=
+4d17881d95c2` is open `TR-1000976681059312`; the xkiro head/lanes are open
+`TR-1000976681059311` / `TR-1000976681059315`; the cold seed is `PERF-3`; the
+classifier-budget recipe is `PERF-5`. **Board rows filed: 0** — every observation
+is already owned, so a sibling row would be a duplicate. The board stays 615 rows
+/ 615 unique ids / 0 duplicate ids; `boardctl validate` remains the pre-existing
+`FAIL (465 error(s), 630 warning(s))`, all descending `events.jsonl` ordinals and
+none naming this fire.
+
+**Install leg at the changed commit is launched, not claimed green.** Because
+`fdcaaa33` no longer matched the tree, a second battery was launched at
+`71608737`: `TARGET-BINDING verdict=bound`, agent `eee04b54` @ bunker-mvp, ttl 4h,
+evidence `/tmp/bunker-qa-evidence-20261201T070822Z-1950670.jsonl`. At entry time
+it has `target-binding OK` + `launch OK` and the remaining cells are pending; the
+current-commit install is independently proven by the consumer arm above. This
+entry does not turn a pending battery into a pass, and does not need a
+SKIPPED-install-bunker row because the battery ran.
+
+**Left in the repo:** `docs/dogfood/2026-12-01-run50-delivery6-integration.md`,
+`docs/dogfood/2026-12-01-run50-delivery6-diagnostics.md`, the ask-loop section in
+`skills/task-router-usage/SKILL.md`, and
+`.coding-hermes/evidence/dogfood-20261201-run50-delivery6/` (`summary.json`, seed/
+validate/spawn/ask captures, two-process consumer outputs, `board-validate.log`,
+`battery-fdcaaa33.jsonl`). No product code, board-row status, visibility,
+permission or credential changes. The five owner data files
+(`data/lifecycle.jsonl`, `data/tables/{model_perf,model_tier,models,providers}.jsonl`)
+remain modified and UNSTAGED; the seed-cache manifest is committed by `42679c00`.

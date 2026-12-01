@@ -1,0 +1,2 @@
+{"corpus_version": "corpus-v1", "phase": "one", "query": "retention horizon"}
+{"corpus_version": "corpus-v2", "phase": "one", "query": "retention horizon"}
