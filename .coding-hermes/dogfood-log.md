@@ -2500,3 +2500,78 @@ files (`data/lifecycle.jsonl`,
 UNSTAGED, as their owner rulings require. Left in the repo:
 `.coding-hermes/evidence/dogfood-20261201-refire6/` (`delivery-census.txt`,
 `ac-pins.txt`, `summary.json`) and this entry.
+## 2026-12-01 — Older-tick-label fire 5: records-only provenance at the re-fire-6 tip
+
+Tick label `task-router-dogfood-2026-12-01-03-03-09`, this lane's OLDER dispatch
+label (tick stamp 03:03 UTC; the sibling label `…-06-54-43` began 5.8 h later and
+owns the `Re-fire N` numbering). The label's walk was completed by earlier
+dispatches; this delivery is a provenance check.
+
+**Dispatch-plane fact first.** `/api/v1/ticks` (50-row page) carries exactly one
+`task-router-dogfood` tick row — the `06-54-43` row, status `failed` with error
+`gateway HTTP 502 and exec fallback disabled: gateway POST: HTTP 502: timed out`
+(spawned `01:54:43`, completed `03:04:52`, both `-05`), tokens 0 — while the label
+was re-delivered six-plus times with real records work (prior entries). The
+`03-03-09` label has no row on the current page at all, so the delivery census
+below is the only dispatch evidence for it. The lane itself is healthy:
+`enabled=1`, `disabled_at/disabled_by` empty across all 11 `task-router*`
+scheduler rows, `worker_model=gpt-6-luna @ opencode-go-2`, pin 259200 s.
+
+**Delivery census (this label).** `agent.turn_context`, history=0 lines only —
+seven dispatches before this one, ALL in session `9b09a2e3-…`, one session
+throughout so no foreign concurrent worker raced it: `22:03:22`, `22:54:55`,
+`23:08:31` (2026-11-30; in rotated log members) and `00:31:48`, `01:17:02`,
+`03:00:35`, `03:34:49` (2026-12-01); plus one `history=470` continuation at
+`02:29:43` (not a dispatch). This fire = the label's 8th delivery, recorded
+per-delivery as fire5 (the label already carries `-fire3` and `-fire4` keys;
+`-fire5` was free). Full capture:
+`.coding-hermes/evidence/dogfood-20261201-03-03-09-fire5/delivery-census.txt`.
+
+**Sibling attribution disclosed.** While this fire surveyed, the sibling label's
+delivery committed `94423e3a` ("re-fire 6 provenance close", 03:50:26) with
+staged rows in the shared index. This fire POLLED rather than committing over
+it, then re-derived state at the NEW tip. `HEAD == origin/main == 94423e3a`
+(`rev-list --left-right --count` `0 0`); `7618af97..94423e3a` touches only
+`.coding-hermes/dogfood-log.md` + three evidence files — records-only.
+
+**Product surface unchanged.** From the install battery's graded tree
+`71608737`, the range to HEAD still changes exactly five records/docs paths
+(four `docs/dogfood/2026-12-01-run{50,51}-*.md` + `skills/task-router-usage/SKILL.md`);
+no path under `task_router/`, `scripts/`, `tests/`, `pyproject.toml` or `Makefile`.
+Install leg stays covered — no battery relaunched, no SKIPPED-install-bunker row.
+
+**AC pins re-derived live at tip `94423e3a`** (never inherited): `PERF-5` —
+`scripts/router_server.py:6128` still `timeout_s=10,`, `router_classify.py:346`
+still defaults 60 s, README zero `ROUTER_CLASSIFIER_TIMEOUT_S`;
+`TR-1000976681059314` — README:339 still "live-tested 2026-09-21", zero
+`agent-class`; `TR-1000976681059311` — HEAD `providers.jsonl` still carries
+`"id": "xkiro", "plan": "$200 coding"` with the owner DROPPED ruling only in the
+unstaged working tree; `TR-1000976681059315` — `xkiro-2` still `valid_to
+2026-11-16, archive: true`. Owner rows all still `pending` (PERF-5,
+TR-…311/314/315, QA-TASKROUTER-14); `TASKROUTER-DOGFOOD-1` still pending with
+worktree/branch null. Commands: `.coding-hermes/evidence/…/ac-pins.txt`.
+
+**Board.** `tasks.jsonl` 616 rows / 616 distinct ids / 0 idless; statuses:
+389 complete, 186 pending, 11 done, 9 superseded, 8 blocked, 6 review, 5
+failed/closed/todo remainder; `events.jsonl` 1223; `TASKROUTER-DOGFOOD-1`
+present once. **Rows filed by this fire: 0**; no row status changed.
+
+**Performance.** Nothing re-measured — the product tree is byte-identical to
+what run 51 measured (`router_jev.py --text` 367.0 ms mean / 329.0 min / 411.1
+max over 10 hyperfine runs, cold import 37.8 ms, cache hit 32.7 ms); a number a
+user could feel does not exist here. No PERF row; `PERF-5` stays the only perf
+work owed.
+
+**Run record:** DuckBrain namespace `task-router`, key
+`/dogfood/ticks/task-router/task-router-dogfood-2026-12-01-03-03-09-fire5`
+(record `f527cfb8-d51b-4672-b9fb-695de8010b33`, partition `event/2026-12/`),
+verified by on-disk grep before this entry (count 1, id match). Key written
+BEFORE the log append so the entry cites a landed record.
+
+**Verdict: PROVENANCE-CLEAN (records-only duplicate delivery); zero product
+rows.** No code, board-row status, visibility, permission or credential change.
+The five owner data files (`data/lifecycle.jsonl`,
+`data/tables/{model_perf,model_tier,models,providers}.jsonl`) stay modified and
+UNSTAGED, as their owner rulings require. Left in the repo:
+`.coding-hermes/evidence/dogfood-20261201-03-03-09-fire5/`
+(`delivery-census.txt`, `ac-pins.txt`, `summary.json`) and this entry.

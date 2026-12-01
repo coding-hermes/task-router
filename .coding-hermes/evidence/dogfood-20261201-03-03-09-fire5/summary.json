@@ -1,0 +1,14 @@
+{
+  "fire": "label task-router-dogfood-2026-12-01-03-03-09, per-delivery key fire5",
+  "dispatch_stamp_local": "2026-12-01 ~03:42 -05",
+  "tested_head": "94423e3a (== origin/main; rev-list --left-right 0 0)",
+  "records_commit_between": ["7618af97 03:36:37 (re-fire 4, sibling label)", "94423e3a 03:50:26 (re-fire 6, sibling label cdc9de9d)"],
+  "product_delta_since_71608737": "five records/docs paths only (docs/dogfood/2026-12-01-run{50,51}-*.md, skills/task-router-usage/SKILL.md); no path under task_router/, scripts/, tests/, pyproject.toml, Makefile",
+  "rows_filed": 0,
+  "board": {"tasks.jsonl": "616 rows / 616 distinct ids / 0 idless / 186 pending", "events.jsonl": 1223},
+  "ac_pins": "re-derived live at tip; all five owner rows still pending; see ac-pins.txt",
+  "perf": "nothing re-measured (product paths byte-identical to measured tree); stored run-51: 367.0 ms mean / 329.0 min / 411.1 max, cold import 37.8 ms, cache hit 32.7 ms mean; PERF-5 remains the only perf work owed",
+  "install_leg": "covered inherited: battery graded 71608737, product diff empty; no SKIPPED-install row due",
+  "duckbrain_record": {"namespace": "task-router", "key": "/dogfood/ticks/task-router/task-router-dogfood-2026-12-01-03-03-09-fire5", "record_id": "f527cfb8-d51b-4672-b9fb-695de8010b33", "partition": "event/2026-12/", "on_disk_grep": 1},
+  "verdict": "PROVENANCE-CLEAN (records-only duplicate delivery)"
+}

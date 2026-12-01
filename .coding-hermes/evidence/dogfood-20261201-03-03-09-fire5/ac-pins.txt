@@ -1,0 +1,30 @@
+AC pins re-derived live at tip 94423e3a (each command + result quoted; owners unchanged:
+
+PERF-5 (pending P2):
+$ sed -n '6128p' scripts/router_server.py
+timeout_s=10,
+$ grep -n 'timeout_s' scripts/router_classify.py  (excerpt)
+346: def default_llm(prompt, text, timeout=60, timeout_s=None, ...):   # default 60 s
+$ grep -c 'ROUTER_CLASSIFIER_TIMEOUT_S' README.md
+0
+
+TR-1000976681059314 (pending P2):
+$ grep -n 'live-tested 2026-09-21' README.md
+339:### Verified recipe (live-tested 2026-09-21 on :9391, real requests)
+$ grep -c 'agent-class' README.md
+0
+
+TR-1000976681059311 (pending P1):
+$ git show HEAD:data/tables/providers.jsonl | grep -o '"id": "xkiro"[^}]*"plan": "[^"]*"'
+"id": "xkiro", "plan": "$200 coding"
+  (the owner DROPPED 2026-11-30 ruling exists only in the WORKING TREE,
+   data/tables/providers.jsonl — modified and UNSTAGED by owner directive)
+
+TR-1000976681059315 (pending P2):
+$ git show HEAD:data/tables/providers.jsonl | grep -o '"id": "xkiro-2".*' (excerpt)
+"valid_from": "2026-09-26", "valid_to": "2026-11-16", "archive": true
+
+Owner-row status at tip:
+  PERF-5 pending; TR-1000976681059311 pending; TR-1000976681059314 pending;
+  TR-1000976681059315 pending; QA-TASKROUTER-14 pending;
+  TASKROUTER-DOGFOOD-1 pending, worktree null, branch null (unclaimed).
