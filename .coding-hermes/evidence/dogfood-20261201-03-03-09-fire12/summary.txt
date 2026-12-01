@@ -7,8 +7,12 @@ The label's committed walk was completed by earlier deliveries (run 50 delivery 
 run 51, and the fire 2-11 provenance closes); this fire is a provenance check. No
 product walk was repeated, no new row was minted, no existing row status changed.
 
-State at close:
-  tip          645844ce == origin/main (parity 0 0)
+State at close (receipt tip):
+  tip          174d1572 == origin/main (parity 0 0)
+               A sibling product commit 7ea10444 (20 product paths: data +
+               7 tests) landed AFTER the battery; the battery tested 76c21064.
+               Current-tip install/test surface is UNVERIFIED, not inherited.
+               See post-battery-reconciliation.txt.
   board        tasks 618 / distinct 618 / duplicate ids 0 / pending 181
                events 1225 rows
                (fire 11 read 186 pending; 645844ce moved five QA rows
@@ -40,20 +44,20 @@ State at close:
                legacy event-ordinal errors is unchanged and does not name
                this label — never "fixed" to make it green)
 
-AC pins re-derived live at 645844ce (ac-pins.txt), all still open: PERF-5
-(self-check timeout_s=10 at router_server.py:6128; 60 s env defaults at
+AC pins re-derived live (see ac-pins.txt for the 645844ce pass and
+post-battery-reconciliation.txt for the receipt tip 174d1572):
+TR-1000976681059311 and TR-1000976681059315 are now SATISFIED in the committed
+tree by sibling 7ea10444 (xkiro archive=true/valid_to=2026-11-30 with DROPPED
+plan text; xkiro-2 archive=true/valid_to=2026-11-16; 0 unretired child rows
+for both) though both rows remain pending for their owner. Still open:
+PERF-5 (self-check timeout_s=10 at router_server.py:6128; 60 s env defaults at
 router_classify.py:312/319; zero README ROUTER_CLASSIFIER_TIMEOUT_S and
 agent-class mentions; PERF-5 appears only in dogfood records, not in code);
 TR-1000976681059314 (README:339 "live-tested 2026-09-21");
-TR-1000976681059311 (committed xkiro row still plan "$200 coding",
-archive=false, valid_to=null; the DROPPED ruling is only in the unstaged
-working tree); TR-1000976681059315 (committed tree: 27 unretired xkiro child
-rows and 4 unretired xkiro-2 child rows under the resolver predicate; the
-working-tree owner sweep takes both to 0 but is uncommitted);
-QA-TASKROUTER-14 (test anchor unchanged); TASKROUTER-DOGFOOD-1
-(router_ask.py:586 RecallCache(ttl_s=ttl_s); recall_ttl_s parsed at
-:135-143 and never threaded; docs/configuration.md:74 still 900 s).
-PERF-3 remains the pending cold-seed owner.
+QA-TASKROUTER-14 (tests/test_metrics_endpoint.py:350 anchor unchanged);
+TASKROUTER-DOGFOOD-1 (router_ask.py:586 RecallCache(ttl_s=ttl_s);
+recall_ttl_s parsed at :135-143 and never threaded; docs/configuration.md:74
+still 900 s). PERF-3 remains the pending cold-seed owner.
 
 Performance (remeasurement, no new row): fresh `git archive HEAD` extraction,
 ROUTER_CACHE=0, repo .venv python: 56.40 s / 35.39 s / 51.74 s wall, maxrss

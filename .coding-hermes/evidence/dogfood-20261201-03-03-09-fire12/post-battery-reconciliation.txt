@@ -1,0 +1,50 @@
+Post-battery sibling landing — re-derived at the receipt tip 174d1572
+
+While the fresh-install battery ran on the clean clone, a sibling lane landed
+
+  7ea10444  2026-12-01T08:06:56-05:00  data(router): 12-01 arrivals gating +
+            xkiro retire completion + fixture re-pins
+
+which touched 20 product-allowlist paths (data/lifecycle.jsonl,
+data/null_reasons.jsonl, data/state/seed_cache/manifest.json, nine
+data/tables/*.jsonl incl. providers/models, and seven tests). It is NOT a
+records-only commit. It is an ancestor of the receipt tip:
+  HEAD == origin/main == 174d1572eecdb279494716b7e805c33a63d17762
+  rev-list --left-right --count HEAD...origin/main = 0 0
+
+Consequences, stated exactly:
+1. The battery tested 76c21064, not 174d1572. Its fresh-install cell is PASS for
+   the package/install inputs (pyproject/setup unchanged by 7ea10444) and the
+   installed executable drove a real resolve; but its tests cell ran against
+   the pre-7ea10444 data/tests. The CURRENT-TIP test/install surface is
+   therefore UNVERIFIED, not silently inherited. No second battery was
+   launched (tick budget; host load 20-30; the prior suite took 38 min).
+2. AC pins re-derived at 174d1572 (some moved from "open" to SATISFIED in the
+   committed tree — the fire-12 entry's "all still open" sentence is
+   superseded):
+     TR-1000976681059311  SATISFIED in committed tree: xkiro provider row is
+                          archive=true, valid_to=2026-11-30, plan text
+                          "DROPPED 2026-11-30 (Bane ruling ...)"; the resolver
+                          predicate yields 0 unretired xkiro child rows.
+                          Row itself is still pending (owner's close).
+     TR-1000976681059315  SATISFIED in committed tree: xkiro-2 archive=true,
+                          valid_to=2026-11-16 and 0 unretired xkiro-2 child
+                          rows under the resolver predicate. Row still pending.
+     PERF-5               open: router_server.py:6128 timeout_s=10;
+                          router_classify.py:312/319 60 s env defaults; README
+                          still 0 ROUTER_CLASSIFIER_TIMEOUT_S / 0 agent-class;
+                          0 PERF-5 hits in code.
+     TR-1000976681059314  open: README.md:339 still "live-tested 2026-09-21".
+     QA-TASKROUTER-14     open: tests/test_metrics_endpoint.py:350 anchor
+                          unchanged.
+     TASKROUTER-DOGFOOD-1 open: router_ask.py:586 RecallCache(ttl_s=ttl_s);
+                          recall_ttl_s parsed :135-143 never threaded;
+                          docs/configuration.md:74 still 900 s.
+3. Board at 174d1572: tasks 618 rows / 618 distinct ids / 0 duplicates /
+   181 pending / 1225 events. No row status changed by this fire.
+4. Performance: the seed numbers (56.40 / 35.39 / 51.74 s, load1 20-27) were
+   taken on the 645844ce-extracted tree; 7ea10444 changed the data inputs, so
+   they are evidence for that tree, not a current-tip number. No new PERF row.
+
+This reconciliation is a records correction; it does not claim the sibling's
+product changes were reviewed or that the current-tip battery passed.
