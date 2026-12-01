@@ -1,0 +1,10 @@
+router_server: upstream capabilities: hermes_gateway=True responses=POST /v1/responses session_key_header=X-Hermes-Session-Key
+router_server: classifier self-check returned matrix=null — starting anyway (transient). Problems: ['classifier call failed: timed out']
+router_server mode=all port=19493 commit=unknown
+{"status": "listening", "host": "127.0.0.1", "port": 19493, "mode": "read-only", "surface": "all", "serving": "thread"}
+{"event": "background_jobs", "started": true}
+router_server: 127.0.0.1 "GET /health HTTP/1.1" 200 -
+router_server: 127.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 -
+router_server: 127.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 -
+{"event": "drain_started", "signal": 15, "ready": false, "draining": true, "inflight": 0}
+{"event": "drain_finished", "drained": true, "timeout_s": 60.0, "ready": false, "draining": true, "inflight": 0}

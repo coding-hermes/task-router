@@ -1,0 +1,375 @@
+{
+  "status": 200,
+  "wall_s": 45.654,
+  "payload": {
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "```python\ndef dedupe_by_id(items):\n    seen = {}\n    for item in items:\n        seen[item[\"id\"]] = item\n    return list(seen.values())\n```",
+          "reasoning_content": "The user wants a Python function that dedupes a list of dicts by their 'id' key, keeping the last occurrence. They want code only.\n\nKeep last occurrence: iterate and build a dict keyed by id, overwriting. To preserve order sensibly \u2014 typically preserving first-occurrence positions with last values. A common approach:\n\n```python\ndef dedupe_by_id(items):\n    result = {}\n    for item in items:\n        result[item['id']] = item\n    return list(result.values())\n```\n\nThis keeps the last value but at first-occurrence order position. Alternatively keep last occurrence position: iterate reversed and collect unseen ids. \"Keeping the last occurrence\" most commonly means the value, but position is ambiguous. The standard idiom (from Stack Overflow) keeps last value with first position. I'll go with the simple dict overwrite.\n\nCode only \u2014 no prose."
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "model": "nvidia/nemotron-3.5-super-vl",
+    "usage": {
+      "prompt_tokens": 46996,
+      "completion_tokens": 219,
+      "total_tokens": 47215
+    },
+    "_router": {
+      "complexity_source": "jev",
+      "requirements": {
+        "matrix": {
+          "code_gen": -3,
+          "test": -2
+        },
+        "matrix_inferred": {
+          "code_gen": -3,
+          "test": -2
+        },
+        "complexity_sig": "e1c6926b180fb030d23912b62ed5ef233315dd64",
+        "confidence": 0.79,
+        "scorer": "jev",
+        "score": 0.15,
+        "band": "low",
+        "model": "typesafe/jev-1.13-20260917",
+        "problems": [],
+        "levels": {
+          "code_gen": -3,
+          "test": -2
+        }
+      },
+      "sort": "predicted_cost_per_task",
+      "chain_length": 447,
+      "max_hops": 3,
+      "ladder": [
+        {
+          "hop": 14,
+          "provider": "xkiro",
+          "model": "nvidia/nemotron-3.5-super-vl",
+          "wire_id": "nvidia/nemotron-3.5-super-vl",
+          "usd_1m": 0.164,
+          "stats_fallback": "unconditioned",
+          "latency_s": 44.58,
+          "status": 200,
+          "outcome": "ok",
+          "tokens_in": 46996,
+          "tokens_out": 219,
+          "cache_read_tokens": null,
+          "cost_usd": 0.0071589,
+          "price_basis": "public split (in_per_m/out_per_m)",
+          "stream": {
+            "events": 216,
+            "streamed": true,
+            "idle_budget_s": 300.0,
+            "wall_ceiling_s": 3600.0
+          }
+        }
+      ],
+      "first_attempt_hop": 14,
+      "skipped_hops": 444,
+      "exclusions": [
+        {
+          "hop": 1,
+          "provider": "commandcode-2",
+          "model": "gpt-6-luna",
+          "why": [
+            "outcome-floor: gpt-6-luna has 48 known outcomes with completion rate 0.25 (the model-family record (heaviest witness provider unknown)) \u2014 below the 0.35 floor over 8+ known outcomes"
+          ],
+          "codes": [
+            "outcome-floor"
+          ]
+        },
+        {
+          "hop": 2,
+          "provider": "opencode-go-2",
+          "model": "gpt-6-luna",
+          "why": [
+            "outcome-floor: gpt-6-luna has 48 known outcomes with completion rate 0.25 (the model-family record (heaviest witness provider unknown)) \u2014 below the 0.35 floor over 8+ known outcomes"
+          ],
+          "codes": [
+            "outcome-floor"
+          ]
+        },
+        {
+          "hop": 3,
+          "provider": "commandcode",
+          "model": "xiaomi/mimo-v2.6-pro",
+          "why": [
+            "outcome-floor: xiaomi/mimo-v2.6-pro has 54 known outcomes with completion rate 0.33 (the model-family record (heaviest witness provider xkiro)) \u2014 below the 0.35 floor over 8+ known outcomes"
+          ],
+          "codes": [
+            "outcome-floor"
+          ]
+        },
+        {
+          "hop": 4,
+          "provider": "commandcode-2",
+          "model": "xiaomi/mimo-v2.6-pro",
+          "why": [
+            "outcome-floor: xiaomi/mimo-v2.6-pro has 54 known outcomes with completion rate 0.33 (the model-family record (heaviest witness provider xkiro)) \u2014 below the 0.35 floor over 8+ known outcomes"
+          ],
+          "codes": [
+            "outcome-floor"
+          ]
+        },
+        {
+          "hop": 5,
+          "provider": "openrouter",
+          "model": "xiaomi/mimo-v2.6-pro",
+          "why": [
+            "outcome-floor: xiaomi/mimo-v2.6-pro has 54 known outcomes with completion rate 0.33 (the model-family record (heaviest witness provider xkiro)) \u2014 below the 0.35 floor over 8+ known outcomes"
+          ],
+          "codes": [
+            "outcome-floor"
+          ]
+        },
+        {
+          "hop": 6,
+          "provider": "opencode-go-2",
+          "model": "deepseek-v4-pro",
+          "why": [
+            "outcome-floor: deepseek-v4-pro has 37646 known outcomes with completion rate 0.00 (the model-family record (heaviest witness provider deepseek)) \u2014 below the 0.35 floor over 8+ known outcomes"
+          ],
+          "codes": [
+            "outcome-floor"
+          ]
+        },
+        {
+          "hop": 7,
+          "provider": "openrouter",
+          "model": "openai/gpt-5.4-mini",
+          "why": [
+            "outcome-floor: openai/gpt-5.4-mini has 52 known outcomes with completion rate 0.33 (the model-family record (heaviest witness provider xkiro)) \u2014 below the 0.35 floor over 8+ known outcomes"
+          ],
+          "codes": [
+            "outcome-floor"
+          ]
+        },
+        {
+          "hop": 8,
+          "provider": "clinepass",
+          "model": "deepseek-v4-pro",
+          "why": [
+            "outcome-floor: deepseek-v4-pro has 37646 known outcomes with completion rate 0.00 (the model-family record (heaviest witness provider deepseek)) \u2014 below the 0.35 floor over 8+ known outcomes"
+          ],
+          "codes": [
+            "outcome-floor"
+          ]
+        },
+        {
+          "hop": 9,
+          "provider": "deepseek",
+          "model": "deepseek-v4-pro",
+          "why": [
+            "outcome-floor: deepseek-v4-pro has 37623 known outcomes with completion rate 0.00 (its own record) \u2014 below the 0.35 floor over 8+ known outcomes"
+          ],
+          "codes": [
+            "outcome-floor"
+          ]
+        },
+        {
+          "hop": 10,
+          "provider": "deepseek-foreman",
+          "model": "deepseek-v4-pro",
+          "why": [
+            "outcome-floor: deepseek-v4-pro has 37646 known outcomes with completion rate 0.00 (the model-family record (heaviest witness provider deepseek)) \u2014 below the 0.35 floor over 8+ known outcomes"
+          ],
+          "codes": [
+            "outcome-floor"
+          ]
+        },
+        {
+          "hop": 11,
+          "provider": "xkiro",
+          "model": "nvidia/nemotron-3-nano-omni",
+          "why": [
+            "circuit OPEN until 2026-12-01T03:52:30+00:00 (2 failures)"
+          ],
+          "codes": [
+            "circuit-open"
+          ]
+        },
+        {
+          "hop": 12,
+          "provider": "xkiro",
+          "model": "openai/gpt-6-luna",
+          "why": [
+            "circuit OPEN until 2026-12-01T03:52:31+00:00 (2 failures)"
+          ],
+          "codes": [
+            "circuit-open"
+          ]
+        },
+        {
+          "hop": 13,
+          "provider": "xkiro",
+          "model": "anthropic/claude-haiku-5.5",
+          "why": [
+            "circuit OPEN until 2026-12-01T03:52:31+00:00 (2 failures)"
+          ],
+          "codes": [
+            "circuit-open"
+          ]
+        },
+        {
+          "hop": 95,
+          "provider": "meta-model",
+          "model": "muse-spark-1.2-contributor",
+          "why": [
+            "training on prompts/completions (opt in with allow_training to include)"
+          ],
+          "codes": [
+            "training-optin"
+          ]
+        },
+        {
+          "hop": 96,
+          "provider": "meta-model",
+          "model": "muse-spark-1.3-contributor",
+          "why": [
+            "training on prompts/completions (opt in with allow_training to include)"
+          ],
+          "codes": [
+            "training-optin"
+          ]
+        },
+        {
+          "hop": 140,
+          "provider": "commandcode",
+          "model": "meta/muse-spark-1.2-contributor",
+          "why": [
+            "training on prompts/completions (opt in with allow_training to include)"
+          ],
+          "codes": [
+            "training-optin"
+          ]
+        },
+        {
+          "hop": 141,
+          "provider": "commandcode-2",
+          "model": "meta/muse-spark-1.2-contributor",
+          "why": [
+            "training on prompts/completions (opt in with allow_training to include)"
+          ],
+          "codes": [
+            "training-optin"
+          ]
+        },
+        {
+          "hop": 143,
+          "provider": "commandcode",
+          "model": "meta/muse-spark-1.3-contributor",
+          "why": [
+            "training on prompts/completions (opt in with allow_training to include)"
+          ],
+          "codes": [
+            "training-optin"
+          ]
+        },
+        {
+          "hop": 144,
+          "provider": "commandcode-2",
+          "model": "meta/muse-spark-1.3-contributor",
+          "why": [
+            "training on prompts/completions (opt in with allow_training to include)"
+          ],
+          "codes": [
+            "training-optin"
+          ]
+        }
+      ],
+      "gate_reasons": [
+        "hop 1 commandcode-2/gpt-6-luna: outcome-floor: gpt-6-luna has 48 known outcomes with completion rate 0.25 (the model-family record (heaviest witness provider unknown)) \u2014 below the 0.35 floor over 8+ known outcomes",
+        "hop 2 opencode-go-2/gpt-6-luna: outcome-floor: gpt-6-luna has 48 known outcomes with completion rate 0.25 (the model-family record (heaviest witness provider unknown)) \u2014 below the 0.35 floor over 8+ known outcomes",
+        "hop 3 commandcode/xiaomi/mimo-v2.6-pro: outcome-floor: xiaomi/mimo-v2.6-pro has 54 known outcomes with completion rate 0.33 (the model-family record (heaviest witness provider xkiro)) \u2014 below the 0.35 floor over 8+ known outcomes",
+        "hop 4 commandcode-2/xiaomi/mimo-v2.6-pro: outcome-floor: xiaomi/mimo-v2.6-pro has 54 known outcomes with completion rate 0.33 (the model-family record (heaviest witness provider xkiro)) \u2014 below the 0.35 floor over 8+ known outcomes",
+        "hop 5 openrouter/xiaomi/mimo-v2.6-pro: outcome-floor: xiaomi/mimo-v2.6-pro has 54 known outcomes with completion rate 0.33 (the model-family record (heaviest witness provider xkiro)) \u2014 below the 0.35 floor over 8+ known outcomes",
+        "hop 6 opencode-go-2/deepseek-v4-pro: outcome-floor: deepseek-v4-pro has 37646 known outcomes with completion rate 0.00 (the model-family record (heaviest witness provider deepseek)) \u2014 below the 0.35 floor over 8+ known outcomes",
+        "hop 7 openrouter/openai/gpt-5.4-mini: outcome-floor: openai/gpt-5.4-mini has 52 known outcomes with completion rate 0.33 (the model-family record (heaviest witness provider xkiro)) \u2014 below the 0.35 floor over 8+ known outcomes",
+        "hop 8 clinepass/deepseek-v4-pro: outcome-floor: deepseek-v4-pro has 37646 known outcomes with completion rate 0.00 (the model-family record (heaviest witness provider deepseek)) \u2014 below the 0.35 floor over 8+ known outcomes",
+        "hop 9 deepseek/deepseek-v4-pro: outcome-floor: deepseek-v4-pro has 37623 known outcomes with completion rate 0.00 (its own record) \u2014 below the 0.35 floor over 8+ known outcomes",
+        "hop 10 deepseek-foreman/deepseek-v4-pro: outcome-floor: deepseek-v4-pro has 37646 known outcomes with completion rate 0.00 (the model-family record (heaviest witness provider deepseek)) \u2014 below the 0.35 floor over 8+ known outcomes",
+        "hop 11 xkiro/nvidia/nemotron-3-nano-omni: circuit OPEN until 2026-12-01T03:52:30+00:00 (2 failures)",
+        "hop 12 xkiro/openai/gpt-6-luna: circuit OPEN until 2026-12-01T03:52:31+00:00 (2 failures)",
+        "hop 13 xkiro/anthropic/claude-haiku-5.5: circuit OPEN until 2026-12-01T03:52:31+00:00 (2 failures)",
+        "hop 95 meta-model/muse-spark-1.2-contributor: training on prompts/completions (opt in with allow_training to include)",
+        "hop 96 meta-model/muse-spark-1.3-contributor: training on prompts/completions (opt in with allow_training to include)",
+        "hop 140 commandcode/meta/muse-spark-1.2-contributor: training on prompts/completions (opt in with allow_training to include)",
+        "hop 141 commandcode-2/meta/muse-spark-1.2-contributor: training on prompts/completions (opt in with allow_training to include)",
+        "hop 143 commandcode/meta/muse-spark-1.3-contributor: training on prompts/completions (opt in with allow_training to include)",
+        "hop 144 commandcode-2/meta/muse-spark-1.3-contributor: training on prompts/completions (opt in with allow_training to include)"
+      ],
+      "degrade_reason": null,
+      "caller": "router-proxy",
+      "developer_role_rewrites": 0,
+      "stream_hops": true,
+      "idle_budget_s": 300.0,
+      "wall_ceiling_s": 3600.0,
+      "deadline": {
+        "declared": false,
+        "declared_s": null,
+        "declared_reason": "caller declared no deadline headers",
+        "mode": null,
+        "mode_reason": "not declared",
+        "applied_s": null,
+        "applied_reason": "caller declared no deadline headers",
+        "hop_budget_s": null,
+        "layer": "router-proxy",
+        "aligned": true,
+        "stricter_reason": null,
+        "caller_name": null
+      },
+      "problems": [
+        "unknown caller 'dogfood-run50-p2'; attributed as router-proxy"
+      ],
+      "fallback_policy": "degraded-wall-cap",
+      "degraded_wall_s": 120.0,
+      "served_by": {
+        "provider": "xkiro",
+        "model": "nvidia/nemotron-3.5-super-vl",
+        "wire_id": "nvidia/nemotron-3.5-super-vl",
+        "tokens_in": 46996,
+        "tokens_out": 219,
+        "cost_usd": 0.0071589,
+        "price_basis": "public split (in_per_m/out_per_m)"
+      },
+      "outcome_row": {
+        "source_system": "router-proxy",
+        "session_id": "router-proxy-1796096005384-0002-9f7b17ab",
+        "parent_session_id": null
+      },
+      "rolling": {
+        "provider": "xkiro",
+        "model": "nvidia/nemotron-3.5-super-vl",
+        "band": "trivial",
+        "band_source": "matrix",
+        "samples": 1,
+        "success_rate": 1.0,
+        "cost_usd_per_task": 0.0072364,
+        "cost_samples": 1,
+        "cost_reason": null,
+        "steps_per_task": 1.0,
+        "wall_time_s_per_task": 63.382,
+        "cache_read_ratio": null,
+        "cache_samples": 0,
+        "cache_reason": "input tokens not reported",
+        "failure_reasons": {},
+        "window": "24h",
+        "age_s": 46.411
+      },
+      "session_id": "router-proxy-1796096005384-0002-9f7b17ab",
+      "parent_session_id": null,
+      "gateway_session_id": "api-34f2c9802b0b3695",
+      "steps": 1,
+      "wall_time_s": 44.58
+    },
+    "_router_headers": {
+      "X-Applied-Layer": "router-proxy",
+      "X-Applied-Declared": "false"
+    }
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "arm": "a1-classifier",
+  "status": 200,
+  "wall_s": 125.066,
+  "complexity_source": "default",
+  "requirements_profile": null,
+  "ladder_len": 1,
+  "ladder": [
+    {
+      "hop": 14,
+      "provider": "xkiro",
+      "model": "nvidia/nemotron-3.5-super-vl",
+      "wire_id": "nvidia/nemotron-3.5-super-vl",
+      "outcome": "ok"
+    }
+  ],
+  "served": {
+    "provider": "xkiro",
+    "model": "nvidia/nemotron-3.5-super-vl",
+    "wire_id": "nvidia/nemotron-3.5-super-vl",
+    "tokens_in": 46996,
+    "tokens_out": 374,
+    "cost_usd": 0.0072364,
+    "price_basis": "public split (in_per_m/out_per_m)"
+  },
+  "skip": null,
+  "router_keys": [
+    "caller",
+    "chain_length",
+    "complexity_source",
+    "deadline",
+    "degrade_reason",
+    "degraded_wall_s",
+    "developer_role_rewrites",
+    "exclusions",
+    "fallback_policy",
+    "first_attempt_hop",
+    "gate_reasons",
+    "gateway_session_id",
+    "idle_budget_s",
+    "ladder",
+    "max_hops",
+    "outcome_row",
+    "parent_session_id",
+    "problems",
+    "requirements",
+    "rolling",
+    "served_by",
+    "session_id",
+    "skipped_hops",
+    "sort",
+    "steps",
+    "stream_hops",
+    "wall_ceiling_s",
+    "wall_time_s"
+  ]
+}

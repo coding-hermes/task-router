@@ -1,0 +1,245 @@
+{
+  "bootA": {
+    "boot_s": 11.421,
+    "commit": "unknown",
+    "stale": null
+  },
+  "arm1_classifier": {
+    "status": 200,
+    "wall_s": 86.918,
+    "complexity_source": "default",
+    "served_by": {
+      "provider": "xkiro",
+      "model": "nvidia/nemotron-3-nano-omni",
+      "wire_id": "nvidia/nemotron-3-nano-omni",
+      "tokens_in": 46996,
+      "tokens_out": 129,
+      "cost_usd": 0.0023756000000000003,
+      "price_basis": "public split (in_per_m/out_per_m)"
+    },
+    "ladder_len": 1,
+    "ladder_first": {
+      "provider": "xkiro",
+      "model": "nvidia/nemotron-3-nano-omni",
+      "hop": 1,
+      "outcome": "ok"
+    },
+    "ladder_last": {
+      "provider": "xkiro",
+      "model": "nvidia/nemotron-3-nano-omni",
+      "hop": 1,
+      "outcome": "ok"
+    },
+    "profile": null,
+    "skip_count": null,
+    "meta_keys": [
+      "caller",
+      "chain_length",
+      "complexity_source",
+      "deadline",
+      "degrade_reason",
+      "degraded_wall_s",
+      "developer_role_rewrites",
+      "exclusions",
+      "fallback_policy",
+      "first_attempt_hop",
+      "gate_reasons",
+      "gateway_session_id",
+      "idle_budget_s",
+      "ladder",
+      "max_hops",
+      "outcome_row",
+      "parent_session_id",
+      "problems",
+      "requirements",
+      "rolling"
+    ],
+    "has_choices": true,
+    "content_head": "```python\ndef dedupe_by_id(items):\n    \"\"\"Dedupe a list of d",
+    "router_meta_present": true
+  },
+  "arm1_warm_reps_s": [
+    121.226,
+    88.416,
+    73.03
+  ],
+  "arm2_jev": {
+    "status": 200,
+    "wall_s": 37.042,
+    "complexity_source": "jev",
+    "served_by": {
+      "provider": "xkiro",
+      "model": "nvidia/nemotron-3-nano-omni",
+      "wire_id": "nvidia/nemotron-3-nano-omni",
+      "tokens_in": 46996,
+      "tokens_out": 853,
+      "cost_usd": 0.0025204000000000003,
+      "price_basis": "public split (in_per_m/out_per_m)"
+    },
+    "ladder_len": 1,
+    "ladder_first": {
+      "provider": "xkiro",
+      "model": "nvidia/nemotron-3-nano-omni",
+      "hop": 11,
+      "outcome": "ok"
+    },
+    "ladder_last": {
+      "provider": "xkiro",
+      "model": "nvidia/nemotron-3-nano-omni",
+      "hop": 11,
+      "outcome": "ok"
+    },
+    "profile": null,
+    "skip_count": null,
+    "meta_keys": [
+      "caller",
+      "chain_length",
+      "complexity_source",
+      "deadline",
+      "degrade_reason",
+      "degraded_wall_s",
+      "developer_role_rewrites",
+      "exclusions",
+      "fallback_policy",
+      "first_attempt_hop",
+      "gate_reasons",
+      "gateway_session_id",
+      "idle_budget_s",
+      "ladder",
+      "max_hops",
+      "outcome_row",
+      "parent_session_id",
+      "problems",
+      "requirements",
+      "rolling"
+    ],
+    "has_choices": true,
+    "content_head": "```python\ndef dedupe_by_id(items):\n    return list({d[\"id\"]:",
+    "router_meta_present": true
+  },
+  "arm4_maxhops1": {
+    "status": 200,
+    "wall_s": 26.86,
+    "complexity_source": "classifier",
+    "served_by": {
+      "provider": "xkiro",
+      "model": "nvidia/nemotron-3-nano-omni",
+      "wire_id": "nvidia/nemotron-3-nano-omni",
+      "tokens_in": 46996,
+      "tokens_out": 399,
+      "cost_usd": 0.0024296000000000005,
+      "price_basis": "public split (in_per_m/out_per_m)"
+    },
+    "ladder_len": 1,
+    "ladder_first": {
+      "provider": "xkiro",
+      "model": "nvidia/nemotron-3-nano-omni",
+      "hop": 11,
+      "outcome": "ok"
+    },
+    "ladder_last": {
+      "provider": "xkiro",
+      "model": "nvidia/nemotron-3-nano-omni",
+      "hop": 11,
+      "outcome": "ok"
+    },
+    "profile": null,
+    "skip_count": null,
+    "meta_keys": [
+      "caller",
+      "chain_length",
+      "complexity_source",
+      "deadline",
+      "degrade_reason",
+      "degraded_wall_s",
+      "developer_role_rewrites",
+      "exclusions",
+      "fallback_policy",
+      "first_attempt_hop",
+      "gate_reasons",
+      "gateway_session_id",
+      "idle_budget_s",
+      "ladder",
+      "max_hops",
+      "outcome_row",
+      "parent_session_id",
+      "problems",
+      "requirements",
+      "rolling"
+    ],
+    "has_choices": true,
+    "content_head": "def dedupe_by_id(items):\n    return list({d['id']: d for d i",
+    "router_meta_present": true
+  },
+  "arm5_badcred": {
+    "status": 401,
+    "wall_s": 2.072,
+    "body_head": "{\"error\": \"{\\\"error\\\": {\\\"message\\\": \\\"Invalid gateway API key (API_SERVER_KEY)\\\", \\\"type\\\": \\\"gateway_auth_error\\\", \\\"code\\\": \\\"gateway_auth_failed\\\"}}\", \"_router\": {\"complexity_source\": \"classifier\", \"requirements\": {\"matrix\": {\"code_gen\": -4, \"mechanical\": -3}, \"matrix_inferred\": {\"code_gen\": -4,"
+  },
+  "direct_upstream": {
+    "status": 200,
+    "wall_s": 42.496,
+    "has_choices": true
+  },
+  "teardownA": "quiet",
+  "bootB": {
+    "boot_s": 1.374,
+    "commit": "unknown",
+    "stale": null
+  },
+  "arm3_degrade": {
+    "status": 200,
+    "wall_s": 55.344,
+    "complexity_source": "default",
+    "served_by": {
+      "provider": "xkiro",
+      "model": "nvidia/nemotron-3.5-super-vl",
+      "wire_id": "nvidia/nemotron-3.5-super-vl",
+      "tokens_in": 46996,
+      "tokens_out": 855,
+      "cost_usd": 0.0074769,
+      "price_basis": "public split (in_per_m/out_per_m)"
+    },
+    "ladder_len": 1,
+    "ladder_first": {
+      "provider": "xkiro",
+      "model": "nvidia/nemotron-3.5-super-vl",
+      "hop": 7,
+      "outcome": "ok"
+    },
+    "ladder_last": {
+      "provider": "xkiro",
+      "model": "nvidia/nemotron-3.5-super-vl",
+      "hop": 7,
+      "outcome": "ok"
+    },
+    "profile": null,
+    "skip_count": null,
+    "meta_keys": [
+      "caller",
+      "chain_length",
+      "complexity_source",
+      "deadline",
+      "degrade_reason",
+      "degraded_wall_s",
+      "developer_role_rewrites",
+      "exclusions",
+      "fallback_policy",
+      "first_attempt_hop",
+      "gate_reasons",
+      "gateway_session_id",
+      "idle_budget_s",
+      "ladder",
+      "max_hops",
+      "outcome_row",
+      "parent_session_id",
+      "problems",
+      "requirements",
+      "rolling"
+    ],
+    "has_choices": true,
+    "content_head": "```python\ndef dedupe_by_id(items):\n    result = {}\n    for d",
+    "router_meta_present": true
+  },
+  "teardownB": "quiet"
+}

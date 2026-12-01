@@ -1,0 +1,260 @@
+{
+  "status": 200,
+  "wall_s": 66.944,
+  "payload": {
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "```python\ndef dedupe_by_id(items):\n    \"\"\"Dedupe a list of dicts by their 'id' key, keeping the last occurrence.\"\"\"\n    return list({d['id']: d for d in items}.values())\n```",
+          "reasoning_content": "The user asks for a simple Python function, answer with code only. No skill needed. Just provide the code."
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "model": "nvidia/nemotron-3.5-super-vl",
+    "usage": {
+      "prompt_tokens": 46996,
+      "completion_tokens": 73,
+      "total_tokens": 47069
+    },
+    "_router": {
+      "complexity_source": "default",
+      "requirements": {
+        "profile_id": "P7_MOCK",
+        "matrix": null,
+        "complexity_sig": null,
+        "confidence": null,
+        "prompt_version": "v3",
+        "model": "Hermes Agent",
+        "call_meta": null,
+        "problems": [
+          "classifier call failed: <urlopen error [Errno 111] Connection refused> | unrated -> fail-cheap floor requirements (TR-139)",
+          "unrated prompt -> operator override profile P7_MOCK (TR-139)"
+        ],
+        "levels": null
+      },
+      "sort": "predicted_cost_per_task",
+      "chain_length": 125,
+      "max_hops": 3,
+      "ladder": [
+        {
+          "hop": 7,
+          "provider": "xkiro",
+          "model": "nvidia/nemotron-3.5-super-vl",
+          "wire_id": "nvidia/nemotron-3.5-super-vl",
+          "usd_1m": 0.164,
+          "stats_fallback": null,
+          "latency_s": 65.406,
+          "status": 200,
+          "outcome": "ok",
+          "tokens_in": 46996,
+          "tokens_out": 73,
+          "cache_read_tokens": null,
+          "cost_usd": 0.0070859,
+          "price_basis": "public split (in_per_m/out_per_m)",
+          "stream": {
+            "events": 72,
+            "streamed": true,
+            "idle_budget_s": 300.0,
+            "wall_ceiling_s": 3600.0
+          }
+        }
+      ],
+      "first_attempt_hop": 7,
+      "skipped_hops": 122,
+      "exclusions": [
+        {
+          "hop": 1,
+          "provider": "commandcode-2",
+          "model": "gpt-6-luna",
+          "why": [
+            "outcome-floor: gpt-6-luna has 48 known outcomes with completion rate 0.25 (the model-family record (heaviest witness provider unknown)) \u2014 below the 0.35 floor over 8+ known outcomes"
+          ],
+          "codes": [
+            "outcome-floor"
+          ]
+        },
+        {
+          "hop": 2,
+          "provider": "opencode-go-2",
+          "model": "gpt-6-luna",
+          "why": [
+            "outcome-floor: gpt-6-luna has 48 known outcomes with completion rate 0.25 (the model-family record (heaviest witness provider unknown)) \u2014 below the 0.35 floor over 8+ known outcomes"
+          ],
+          "codes": [
+            "outcome-floor"
+          ]
+        },
+        {
+          "hop": 3,
+          "provider": "commandcode",
+          "model": "xiaomi/mimo-v2.6-pro",
+          "why": [
+            "outcome-floor: xiaomi/mimo-v2.6-pro has 54 known outcomes with completion rate 0.33 (the model-family record (heaviest witness provider xkiro)) \u2014 below the 0.35 floor over 8+ known outcomes"
+          ],
+          "codes": [
+            "outcome-floor"
+          ]
+        },
+        {
+          "hop": 4,
+          "provider": "commandcode-2",
+          "model": "xiaomi/mimo-v2.6-pro",
+          "why": [
+            "outcome-floor: xiaomi/mimo-v2.6-pro has 54 known outcomes with completion rate 0.33 (the model-family record (heaviest witness provider xkiro)) \u2014 below the 0.35 floor over 8+ known outcomes"
+          ],
+          "codes": [
+            "outcome-floor"
+          ]
+        },
+        {
+          "hop": 5,
+          "provider": "openrouter",
+          "model": "xiaomi/mimo-v2.6-pro",
+          "why": [
+            "outcome-floor: xiaomi/mimo-v2.6-pro has 54 known outcomes with completion rate 0.33 (the model-family record (heaviest witness provider xkiro)) \u2014 below the 0.35 floor over 8+ known outcomes"
+          ],
+          "codes": [
+            "outcome-floor"
+          ]
+        },
+        {
+          "hop": 6,
+          "provider": "xkiro",
+          "model": "openai/gpt-6-luna",
+          "why": [
+            "circuit OPEN until 2026-12-01T03:52:31+00:00 (2 failures)"
+          ],
+          "codes": [
+            "circuit-open"
+          ]
+        },
+        {
+          "hop": 38,
+          "provider": "commandcode",
+          "model": "meta/muse-spark-1.2-contributor",
+          "why": [
+            "training on prompts/completions (opt in with allow_training to include)"
+          ],
+          "codes": [
+            "training-optin"
+          ]
+        },
+        {
+          "hop": 39,
+          "provider": "commandcode-2",
+          "model": "meta/muse-spark-1.2-contributor",
+          "why": [
+            "training on prompts/completions (opt in with allow_training to include)"
+          ],
+          "codes": [
+            "training-optin"
+          ]
+        },
+        {
+          "hop": 41,
+          "provider": "commandcode",
+          "model": "meta/muse-spark-1.3-contributor",
+          "why": [
+            "training on prompts/completions (opt in with allow_training to include)"
+          ],
+          "codes": [
+            "training-optin"
+          ]
+        },
+        {
+          "hop": 42,
+          "provider": "commandcode-2",
+          "model": "meta/muse-spark-1.3-contributor",
+          "why": [
+            "training on prompts/completions (opt in with allow_training to include)"
+          ],
+          "codes": [
+            "training-optin"
+          ]
+        }
+      ],
+      "gate_reasons": [
+        "hop 1 commandcode-2/gpt-6-luna: outcome-floor: gpt-6-luna has 48 known outcomes with completion rate 0.25 (the model-family record (heaviest witness provider unknown)) \u2014 below the 0.35 floor over 8+ known outcomes",
+        "hop 2 opencode-go-2/gpt-6-luna: outcome-floor: gpt-6-luna has 48 known outcomes with completion rate 0.25 (the model-family record (heaviest witness provider unknown)) \u2014 below the 0.35 floor over 8+ known outcomes",
+        "hop 3 commandcode/xiaomi/mimo-v2.6-pro: outcome-floor: xiaomi/mimo-v2.6-pro has 54 known outcomes with completion rate 0.33 (the model-family record (heaviest witness provider xkiro)) \u2014 below the 0.35 floor over 8+ known outcomes",
+        "hop 4 commandcode-2/xiaomi/mimo-v2.6-pro: outcome-floor: xiaomi/mimo-v2.6-pro has 54 known outcomes with completion rate 0.33 (the model-family record (heaviest witness provider xkiro)) \u2014 below the 0.35 floor over 8+ known outcomes",
+        "hop 5 openrouter/xiaomi/mimo-v2.6-pro: outcome-floor: xiaomi/mimo-v2.6-pro has 54 known outcomes with completion rate 0.33 (the model-family record (heaviest witness provider xkiro)) \u2014 below the 0.35 floor over 8+ known outcomes",
+        "hop 6 xkiro/openai/gpt-6-luna: circuit OPEN until 2026-12-01T03:52:31+00:00 (2 failures)",
+        "hop 38 commandcode/meta/muse-spark-1.2-contributor: training on prompts/completions (opt in with allow_training to include)",
+        "hop 39 commandcode-2/meta/muse-spark-1.2-contributor: training on prompts/completions (opt in with allow_training to include)",
+        "hop 41 commandcode/meta/muse-spark-1.3-contributor: training on prompts/completions (opt in with allow_training to include)",
+        "hop 42 commandcode-2/meta/muse-spark-1.3-contributor: training on prompts/completions (opt in with allow_training to include)"
+      ],
+      "degrade_reason": "classifier call failed: <urlopen error [Errno 111] Connection refused> | unrated -> fail-cheap floor requirements (TR-139)",
+      "caller": "router-proxy",
+      "developer_role_rewrites": 0,
+      "stream_hops": true,
+      "idle_budget_s": 300.0,
+      "wall_ceiling_s": 3600.0,
+      "deadline": {
+        "declared": false,
+        "declared_s": null,
+        "declared_reason": "caller declared no deadline headers",
+        "mode": null,
+        "mode_reason": "not declared",
+        "applied_s": null,
+        "applied_reason": "caller declared no deadline headers",
+        "hop_budget_s": null,
+        "layer": "router-proxy",
+        "aligned": true,
+        "stricter_reason": null,
+        "caller_name": null
+      },
+      "problems": [
+        "unknown caller 'dogfood-run50-p2-degrade'; attributed as router-proxy"
+      ],
+      "fallback_policy": "degraded-wall-cap",
+      "degraded_wall_s": 120.0,
+      "served_by": {
+        "provider": "xkiro",
+        "model": "nvidia/nemotron-3.5-super-vl",
+        "wire_id": "nvidia/nemotron-3.5-super-vl",
+        "tokens_in": 46996,
+        "tokens_out": 73,
+        "cost_usd": 0.0070859,
+        "price_basis": "public split (in_per_m/out_per_m)"
+      },
+      "outcome_row": {
+        "source_system": "router-proxy",
+        "session_id": "router-proxy-1796096052830-0001-658904a5",
+        "parent_session_id": null
+      },
+      "rolling": {
+        "provider": "xkiro",
+        "model": "nvidia/nemotron-3.5-super-vl",
+        "band": null,
+        "band_source": "unknown",
+        "samples": 2,
+        "success_rate": 1.0,
+        "cost_usd_per_task": 0.0072814,
+        "cost_samples": 2,
+        "cost_reason": null,
+        "steps_per_task": 1.0,
+        "wall_time_s_per_task": 59.396,
+        "cache_read_ratio": null,
+        "cache_samples": 0,
+        "cache_reason": "input tokens not reported",
+        "failure_reasons": {},
+        "window": "24h",
+        "age_s": 0.0
+      },
+      "session_id": "router-proxy-1796096052830-0001-658904a5",
+      "parent_session_id": null,
+      "gateway_session_id": "api-34f2c9802b0b3695",
+      "steps": 1,
+      "wall_time_s": 65.407
+    },
+    "_router_headers": {
+      "X-Applied-Layer": "router-proxy",
+      "X-Applied-Declared": "false"
+    }
+  }
+}

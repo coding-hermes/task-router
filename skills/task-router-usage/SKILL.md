@@ -540,3 +540,18 @@ call, against ~0.10–0.12 s for request refusals that short-circuit. That wait 
 known order defect, not a hang; do not retry it in a loop. A bootstrapped decision is
 ~1 s warm and verify ~0.11 s.
 
+
+## Classified proxy (TR-067) — drive it like a lane (run 50, verified live 2026-12-01)
+
+Scratch-instance recipe (never bind :9092/:9093/:9391 — check `ss -tln`; 9391 carries a live fleet listener):
+
+```bash
+TASK_ROUTER_HOME=$SCRATCH/home ROUTER_STATE_DIR=$SCRATCH/state \
+ROUTING_REGISTRY=$SCRATCH/home/registry.json \
+ROUTER_PROXY_AUTH=passthrough ROUTER_PROXY_UPSTREAM=http://127.0.0.1:8642 \
+ROUTER_CLASSIFIER_BASE_URL=http://127.0.0.1:8642/v1 \
+ROUTER_CLASSIFIER_MODEL=$(_pick_from_models_list) ROUTER_CLASSIFIER_KEY_ENV=API_SERVER_KEY \
+scripts/router_server.py --mode read-only --host 127.0.0.1 --port 19491
+```
+
+POST /v1/chat/completions with `model: "router"`. Live-verified on 643e742a: `x-router-scorer: jev` rates off-box in ~1-3 s (`complexity_source: jev`, 45.7 s vs 42.5 s direct); `ROUTER_EMPTY_MATRIX_PROFILE=P7_MOCK` applies visibly (`requirements.profile` names it) when rating fails; `x-router-max-hops: 1` bounds the ladder; invalid passthrough credentials return the upstream's 401 verbatim in ~2 s. Debug from `_router` FIRST: `gate_reasons`/`skipped_hops` say why each lane lost, `degrade_reason`+`degraded_wall_s` size an unrated call, `served_by.tokens_in` exposes upstream context injection (47k tokens measured on the agent-class gateway — read it before trusting `cost_usd`). Do NOT use the `classifier` scorer against a slow/agent-class upstream on the documented defaults: boot self-check (hard 10 s) warns every start and each call burns the 60+60 s lane budgets then serves default (PERF-5); set `ROUTER_CLASSIFIER_TIMEOUT_S` or use jev. Gates read persisted state — breaker/outcome state from earlier probes reroutes later calls (hop 1 → hop 14 without config change); that is correct behavior, not flakiness.
