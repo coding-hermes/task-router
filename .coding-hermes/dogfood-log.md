@@ -3393,3 +3393,55 @@ At the receipt tip `95e529ab` (HEAD == origin/main, parity 0 0)
 `git status --porcelain` is EMPTY. This fire still staged, reverted and
 committed none of those owner paths; the clean state is the sibling's, not
 this fire's.
+## 2026-12-01 — fire 13: carried install clause answered, fresh install + archive-bound test pinned, one P5 row
+
+tick task-router-dogfood-2026-12-01-03-03-09
+
+Fire 13 of the tick (16 turn_context deliveries counted across agent.log*, this one
+2026-12-01 08:28:42,664; prior fires 1-12 logged below). Receipt tip at start:
+479a29de == origin/main, parity clean, working tree clean; product content = 7ea10444
+(fire-12 addendum 2 had left "current-tip install/test surface UNVERIFIED" because the
+fire-12 battery graded 76c21064, pre-7ea10444).
+
+Arms walked (one named carried clause + real use):
+- Clause answer, fresh install at HEAD: `git archive HEAD` -> scratch tree; uv venv
+  (CPython 3.14.5) + editable install -> task-router 0.3.0 installs clean (pyproject/setup
+  unchanged by 7ea10444, as fire-12 addendum 2 predicted). The 7 test files 7ea10444
+  changed: 1 failed, 123 passed in 87.6s. The failure
+  (tests/test_tr168_model_uniqueness.py::test_only_the_five_twin_lines_were_removed_and_survivors_edited,
+  `git show 1fcd9aa:...` exit 128) reproduces ONLY in the archive transport: the same file
+  passes 11/11 in a full-history clone (101.2s). Not a product defect — corroborates
+  QA-TASKROUTER-7 (blocked); audit event 1794115000000000172 appended to that row, no
+  sibling filed. Clause closes with a bound reading: fresh-install cell PASS at HEAD;
+  tests surface = suite is archive-incompatible at exactly one new test, owned by
+  QA-TASKROUTER-7.
+- Real use on scratch TASK_ROUTER_HOME (real data home untouched): `router seed` ->
+  registry.json 10.6 MB, 918/918 ratings servable, honest DECLARED UNMEASURED disclosure
+  for math tiers 0..5; `router spawn P1_CODING` -> resolved_as=profile, head=deepseek-flash,
+  21-hop chain, rc 0. `router --list-profiles` and --help passthrough work.
+- Perf (Step 2b, per coding-hermes-perf): warm resolve 0.30s wall / 60.6 MB maxrss; cold
+  bare-home bootstrap 0.37s / 77.4 MB; second run 0.34s. Nothing a user notices — no PERF
+  row filed; the numbers live in the entry on purpose (a win nobody can feel is not a
+  finding).
+
+Findings filed:
+- TR-1000976681059316 (P5, new): `'--profile X --prompt y'` silently drops the profile —
+  scripts/router_spawn.py:5898 promotes prompt-scored adhoc requirements over the passed
+  --profile, and the warning branch (5896-5898) fires only when --profile-req was also
+  passed, so the --profile case degrades with zero signal. The demotion itself is designed
+  (owner TR-1000518706784133); this row asks only for warning parity + one doc sentence.
+- Observation, NOT filed (verified deliberate): usage errors of fail-open subcommands exit 0
+  by design — cli.py:271 USAGE_ERROR_PROPAGATES excludes spawn (TR-058 AC2 pins
+  `router spawn --bogus` at 0). Recorded here so the next fire does not re-derive or re-file it.
+
+Board: validate rc=1 with 465 pre-existing [error] lines (legacy 'superseded' statuses +
+one legacy event-id ordering); none name this fire's row; this fire's row emitted one title/priority warning at creation,
+fixed by aligning priority to P5 — then the PM lanes took the row live before this entry
+was committed: sibling commits b6ada984 (cycle-11 rewrote the acceptance arms from prose
+into runnable commands after my create tripped acceptance_gate FAIL on a prose arm) and
+1af64f9e (priority canonicalization P5 -> P3; landed priority is P3, not P5 as this
+fire's own update had set).
+
+Evidence: `.coding-hermes/evidence/dogfood-20261201-03-03-09-fire13/` (summary.md with the
+full trail, fresh-tree pytest result, spawn transcripts, warm/cold timings; secret scan clean).
+Row status recheck at pre-commit: TR-1000976681059316 pending, unclaimed, no worktree/branch.
