@@ -1882,3 +1882,54 @@ memory key `/dogfood/ticks/task-router/task-router-dogfood-2026-12-01-03-03-09-f
 (`event/2026-11/current.jsonl`) before this entry was written). The delivery's
 own records commit follows this entry and is pushed with the same gate
 evidence in its own push note.
+
+## 2026-12-01 — Run 50 fire 3 (third delivery): fresh-head lifecycle consistency
+
+Tick `task-router-dogfood-2026-12-01-03-03-09`, third delivery of the same label,
+tested commit `d10918531291e99ab2ef8ec89afe5a7522739ae7` (fresh `git clone --no-local`;
+the shared checkout's six owner data files stayed modified and unstaged). The
+dispatch-plane fact comes first: the scheduler tick row is still
+`status=running`, `spawned_at=2026-11-30T22:03:09-05:00`, `completed_at` empty
+after ~95 minutes, `exit_code=0`, zero commits/board commits; this is a re-fire
+of a never-closed tick, not a new run identity.
+
+**Promise tested:** a fresh clone can install, seed, validate and resolve a
+real model ladder from the committed data. **Verdict: PROMISING-BUT-ROUGH,
+trust-scoped.** The CLI worked (seed rc 0, 10,570 KB registry; `validate
+--json` valid=true 14 checks; `spawn P1_CODING` 22 hops, head
+xkiro/openai/gpt-6-luna; estimate 22 hops/$5.855 chain), but a dead provider
+still contributed premium fallback lanes.
+
+**Top findings:**
+1. `TR-1000976681059315` — committed `providers.jsonl` says xkiro-2 is
+   `archive=true, valid_to=2026-11-16` and "routing must not serve premium on
+   it", yet four child rows remain unretired (`gpt-6.2-astra` $9.28/M,
+   `gpt-6.2-sol` $2.32/M, `glm-5.3-flashx` and `glm-5.3-flashx-legal`
+   $0.4052/M). `router spawn P0_FORE` ranks three at hops 5/7/14. The
+   eligibility code checks only model lifecycle (`router_seed.py:2260`,
+   `router_spawn.py:3588-3600`), never the provider archive. Distinct from
+   `TR-1000976681059311` (xkiro primary only).
+2. The install leg was explicit, not inherited: `bunker-mvp` agent `96af9a35`
+   fresh install OK; `tests FAIL` is the known `QA-TASKROUTER-14` CPython 3.12
+   `::ffff:127.0.0.1` loopback assertion at `tests/test_metrics_endpoint.py:350`
+   (1 failed, 942 passed, 10 skipped in 626.87 s). Full non-`-x` suite and
+   `act` were still running at evidence collection.
+3. No new perf row: cold seed 50.52 s at loadavg 32.8–45.1 (same mechanism as
+   PERF-3 at 93.7–96.8 s/load 48); warm `spawn P1_CODING` 433.9 ms ± 65.9 ms
+   on an **empty outcomes store**, so explicitly not a PERF-2 re-measurement.
+
+**Time-to-first-success:** fresh clone to seeded `router spawn` in ~55 s
+(50.52 s seed + 1.48 s cold spawn), zero source reads on the happy path.
+**Friction:** provider lifecycle is not transitive; bunker toolchain bootstrap
+takes ~15 min before the suite; `bunker-qa.sh` is bash, not Python.
+
+Left in the repo: `docs/dogfood/2026-12-01-run50-fire3-integration.md`,
+`docs/dogfood/2026-12-01-run50-fire3-diagnostics.md`, the provider-archive
+audit section in `skills/task-router-usage/SKILL.md`, evidence under
+`.coding-hermes/evidence/dogfood-20261201-run50-fire3/`, and board row
+`TR-1000976681059315`. No product code, existing-row status, visibility,
+permission or credential changes.
+
+Memory key `/dogfood/ticks/task-router/task-router-dogfood-2026-12-01-03-03-09-fire3`
+(record id `98e4de94-eee8-44fb-89fc-740a135dc896`, verified present on disk
+(`event/2026-11/current.jsonl` line 383) before this entry was committed.

@@ -555,3 +555,25 @@ scripts/router_server.py --mode read-only --host 127.0.0.1 --port 19491
 ```
 
 POST /v1/chat/completions with `model: "router"`. Live-verified on 643e742a: `x-router-scorer: jev` rates off-box in ~1-3 s (`complexity_source: jev`, 45.7 s vs 42.5 s direct); `ROUTER_EMPTY_MATRIX_PROFILE=P7_MOCK` applies visibly (`requirements.profile` names it) when rating fails; `x-router-max-hops: 1` bounds the ladder; invalid passthrough credentials return the upstream's 401 verbatim in ~2 s. Debug from `_router` FIRST: `gate_reasons`/`skipped_hops` say why each lane lost, `degrade_reason`+`degraded_wall_s` size an unrated call, `served_by.tokens_in` exposes upstream context injection (47k tokens measured on the agent-class gateway — read it before trusting `cost_usd`). Do NOT use the `classifier` scorer against a slow/agent-class upstream on the documented defaults: boot self-check (hard 10 s) warns every start and each call burns the 60+60 s lane budgets then serves default (PERF-5); set `ROUTER_CLASSIFIER_TIMEOUT_S` or use jev. Gates read persisted state — breaker/outcome state from earlier probes reroutes later calls (hop 1 → hop 14 without config change); that is correct behavior, not flakiness.
+
+## Provider archive is NOT transitive (run 50 fire 3, 2026-12-01)
+
+The resolver gates each MODEL row's `archive`/`valid_to`/`disabled`, not the provider row
+(`scripts/router_seed.py:2260`, `scripts/router_spawn.py:3588-3600`). A provider can say it is
+dead while premium children still rank. Before trusting a seeded ladder, audit the pair:
+
+```bash
+jq -r 'select(.id=="xkiro-2") | {archive,valid_to,plan}' data/tables/providers.jsonl
+TODAY=$(date -u +%F)
+jq --arg today "$TODAY" -r 'select(.provider=="xkiro-2"
+              and (.archive//false)==false
+              and .disabled!=true
+              and (.valid_to==null or .valid_to>$today)) | .model' \
+  data/tables/models.jsonl
+```
+
+The second command must print nothing for a dead provider. On the 2026-12-01 head it printed
+four xkiro-2 premium lanes (gpt-6.2-astra, gpt-6.2-sol, glm-5.3-flashx, glm-5.3-flashx-legal)
+and `router spawn P0_FORE` ranked three at hops 5/7/14; tracked as `TR-1000976681059315`.
+Do not assume a provider's `archive=true` protects you — retire the child rows too, or add a
+lifecycle join/lint before calling the chain trustworthy.

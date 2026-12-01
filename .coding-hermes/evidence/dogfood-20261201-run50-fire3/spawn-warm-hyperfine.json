@@ -1,0 +1,50 @@
+{
+  "results": [
+    {
+      "command": "env HOME=/home/kara/.hermes/cache/scratch/dogfood-run50-fire3/home TASK_ROUTER_HOME=/home/kara/.hermes/cache/scratch/dogfood-run50-fire3/state ROUTER_STATE_DIR=/home/kara/.hermes/cache/scratch/dogfood-run50-fire3/state /home/kara/.hermes/cache/scratch/dogfood-run50-fire3/venv/bin/router spawn P1_CODING --format json >/dev/null",
+      "mean": 0.4338753647399999,
+      "stddev": 0.06593380535392132,
+      "median": 0.44600209544,
+      "user": 0.24291522,
+      "system": 0.0580819,
+      "min": 0.31337031694,
+      "max": 0.52872753594,
+      "times": [
+        0.31337031694,
+        0.46875173494,
+        0.52872753594,
+        0.48439082994,
+        0.42838016994,
+        0.39937346594,
+        0.46362402094,
+        0.49146777194,
+        0.36185414194,
+        0.39881365894
+      ],
+      "memory_usage_byte": [
+        63795200,
+        63795200,
+        63795200,
+        63795200,
+        63795200,
+        63795200,
+        63795200,
+        63795200,
+        63795200,
+        63795200
+      ],
+      "exit_codes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  ]
+}

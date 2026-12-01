@@ -1,0 +1,374 @@
+{
+ "from": "2026-08-31",
+ "to": "2026-09-01",
+ "profiles": [
+  {
+   "profile": "P0_FORE",
+   "note": null,
+   "head": {
+    "from": "ollama-cloud/deepseek-v4-flash",
+    "to": "ollama-cloud/deepseek-v4-flash:0731"
+   },
+   "head_move": {
+    "from": "ollama-cloud/deepseek-v4-flash",
+    "to": "ollama-cloud/deepseek-v4-flash:0731",
+    "from_price": 0.033,
+    "to_price": 0.033
+   },
+   "new_lanes": [
+    "deepseek-duckbrain-sync/deepseek-v4-flash",
+    "neuralwatt/deepseek-v4-flash-flex",
+    "neuralwatt/glm-5.2-fast",
+    "neuralwatt/glm-5.2-flex",
+    "neuralwatt/glm-5.2-short",
+    "neuralwatt/glm-5.2-short-fast-flex",
+    "neuralwatt/glm-5.2-short-flex",
+    "neuralwatt/kimi-k2.7-code-flex",
+    "neuralwatt/kimi-k3-fast",
+    "neuralwatt/kimi-k3-flex"
+   ],
+   "dropped_lanes": [
+    "ollama-cloud/deepseek-v4-flash"
+   ],
+   "price_changes": [],
+   "hops": {
+    "from": 28,
+    "to": 37
+   }
+  },
+  {
+   "profile": "P1_CODING",
+   "note": null,
+   "head": {
+    "from": "opencode-go/mimo-v2.5",
+    "to": "opencode-go/mimo-v2.5"
+   },
+   "head_move": null,
+   "new_lanes": [
+    "deepseek-duckbrain-sync/deepseek-v4-flash",
+    "neuralwatt/deepseek-v4-flash-flex",
+    "neuralwatt/glm-5.2-short-fast",
+    "synthetic/hf:zai-org/GLM-5.3-Flash"
+   ],
+   "dropped_lanes": [
+    "clinepass/deepseek-v4-pro",
+    "clinepass/glm-5.2",
+    "clinepass/mimo-v2.5-pro",
+    "clinepass/qwen3.7-max",
+    "neuralwatt/deepseek-v4-pro",
+    "neuralwatt/glm-5.2",
+    "neuralwatt/glm-5.3",
+    "neuralwatt/kimi-k2.7-code",
+    "ollama-cloud/deepseek-v4-flash",
+    "opencode-go/deepseek-v4-pro",
+    "opencode-go/glm-5.3",
+    "opencode-go/hy4-preview",
+    "opencode-go/qwen3.7-max"
+   ],
+   "price_changes": [],
+   "hops": {
+    "from": 49,
+    "to": 40
+   }
+  },
+  {
+   "profile": "P2_AGENTIC",
+   "note": null,
+   "head": {
+    "from": "kimi-for-coding/kimi-k2.7-code",
+    "to": "ollama-cloud/kimi-k2.7-code"
+   },
+   "head_move": {
+    "from": "kimi-for-coding/kimi-k2.7-code",
+    "to": "ollama-cloud/kimi-k2.7-code",
+    "from_price": 0.05,
+    "to_price": 0.05
+   },
+   "new_lanes": [
+    "neuralwatt/kimi-k2.7-code-flex",
+    "neuralwatt/kimi-k3-fast",
+    "neuralwatt/kimi-k3-flex",
+    "openai-codex/gpt-5.6-sol",
+    "stepfun/step-3.5-flash",
+    "synthetic/hf:moonshotai/Kimi-K3",
+    "synthetic/hf:zai-org/GLM-5.3-Flash"
+   ],
+   "dropped_lanes": [],
+   "price_changes": [],
+   "hops": {
+    "from": 12,
+    "to": 19
+   }
+  },
+  {
+   "profile": "P3_DOCS",
+   "note": null,
+   "head": {
+    "from": "ollama-cloud/deepseek-v4-flash",
+    "to": "ollama-cloud/deepseek-v4-flash:0731"
+   },
+   "head_move": {
+    "from": "ollama-cloud/deepseek-v4-flash",
+    "to": "ollama-cloud/deepseek-v4-flash:0731",
+    "from_price": 0.033,
+    "to_price": 0.033
+   },
+   "new_lanes": [
+    "deepseek-duckbrain-sync/deepseek-v4-flash",
+    "neuralwatt/deepseek-v4-flash-flex",
+    "neuralwatt/glm-5.2-fast",
+    "neuralwatt/glm-5.2-flex",
+    "neuralwatt/glm-5.2-short",
+    "neuralwatt/glm-5.2-short-fast-flex",
+    "neuralwatt/glm-5.2-short-flex",
+    "synthetic/hf:nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-NVFP4",
+    "synthetic/hf:zai-org/GLM-5.2",
+    "synthetic/hf:zai-org/GLM-5.3-Flash"
+   ],
+   "dropped_lanes": [
+    "ollama-cloud/deepseek-v4-flash"
+   ],
+   "price_changes": [],
+   "hops": {
+    "from": 14,
+    "to": 23
+   }
+  },
+  {
+   "profile": "P4_SECURITY",
+   "note": null,
+   "head": {
+    "from": "ollama-cloud/glm-5.2",
+    "to": "openai-codex/gpt-5.6-sol"
+   },
+   "head_move": {
+    "from": "ollama-cloud/glm-5.2",
+    "to": "openai-codex/gpt-5.6-sol",
+    "from_price": 0.05,
+    "to_price": 0.4
+   },
+   "new_lanes": [
+    "openai-codex/gpt-5.6-sol"
+   ],
+   "dropped_lanes": [
+    "clinepass/glm-5.2",
+    "clinepass/glm-5.3",
+    "neuralwatt/glm-5.2",
+    "neuralwatt/glm-5.3",
+    "ollama-cloud/glm-5.2",
+    "opencode-go/glm-5.2",
+    "opencode-go/glm-5.3",
+    "opencode-go/glm-5.3-flash",
+    "zai-glm/glm-5.2",
+    "zai-glm/glm-5.3",
+    "zai-glm/glm-5.3-flash"
+   ],
+   "price_changes": [],
+   "hops": {
+    "from": 11,
+    "to": 1
+   }
+  },
+  {
+   "profile": "P5_VISION_E2E",
+   "note": null,
+   "head": {
+    "from": "openai-codex/gpt-5.6-luna",
+    "to": "ollama-cloud/kimi-k3"
+   },
+   "head_move": {
+    "from": "openai-codex/gpt-5.6-luna",
+    "to": "ollama-cloud/kimi-k3",
+    "from_price": 0.067,
+    "to_price": 0.067
+   },
+   "new_lanes": [
+    "clinepass/kimi-k3",
+    "neuralwatt/kimi-k3",
+    "neuralwatt/kimi-k3-fast",
+    "neuralwatt/kimi-k3-flex",
+    "ollama-cloud/kimi-k3",
+    "opencode-go/kimi-k3",
+    "synthetic/hf:moonshotai/Kimi-K3"
+   ],
+   "dropped_lanes": [
+    "openai-codex/gpt-5.6-luna",
+    "stepfun/step-3.7-flash"
+   ],
+   "price_changes": [],
+   "hops": {
+    "from": 2,
+    "to": 7
+   }
+  },
+  {
+   "profile": "P6_DEFAULT",
+   "note": null,
+   "head": {
+    "from": "ollama-cloud/deepseek-v4-flash",
+    "to": "ollama-cloud/deepseek-v4-flash:0731"
+   },
+   "head_move": {
+    "from": "ollama-cloud/deepseek-v4-flash",
+    "to": "ollama-cloud/deepseek-v4-flash:0731",
+    "from_price": 0.033,
+    "to_price": 0.033
+   },
+   "new_lanes": [
+    "deepseek-duckbrain-sync/deepseek-v4-flash",
+    "grok-build/grok-4.5",
+    "neuralwatt/deepseek-v4-flash-flex",
+    "neuralwatt/glm-5.2-flex",
+    "neuralwatt/glm-5.2-short-fast-flex",
+    "neuralwatt/glm-5.2-short-flex",
+    "neuralwatt/kimi-k2.7-code-flex",
+    "stepfun/step-3.5-flash"
+   ],
+   "dropped_lanes": [
+    "neuralwatt/glm-5.2",
+    "neuralwatt/glm-5.3",
+    "ollama-cloud/deepseek-v4-flash",
+    "opencode-go/glm-5.3",
+    "synthetic/hf:moonshotai/Kimi-K3"
+   ],
+   "price_changes": [],
+   "hops": {
+    "from": 37,
+    "to": 40
+   }
+  },
+  {
+   "profile": "P7_MOCK",
+   "note": null,
+   "head": {
+    "from": "opencode-go/mimo-v2.5",
+    "to": "opencode-go/mimo-v2.5"
+   },
+   "head_move": null,
+   "new_lanes": [
+    "deepseek-duckbrain-sync/deepseek-v4-flash",
+    "neuralwatt/deepseek-v4-flash-flex",
+    "synthetic/hf:Qwen/Qwen3.6-27B"
+   ],
+   "dropped_lanes": [
+    "ollama-cloud/deepseek-v4-flash"
+   ],
+   "price_changes": [],
+   "hops": {
+    "from": 12,
+    "to": 14
+   }
+  },
+  {
+   "profile": "P8_SYNC",
+   "note": null,
+   "head": {
+    "from": "opencode-go/mimo-v2.5",
+    "to": "opencode-go/mimo-v2.5"
+   },
+   "head_move": null,
+   "new_lanes": [
+    "deepseek-duckbrain-sync/deepseek-v4-flash",
+    "neuralwatt/deepseek-v4-flash-flex",
+    "neuralwatt/glm-5.2-flex",
+    "neuralwatt/glm-5.2-short-fast-flex",
+    "neuralwatt/glm-5.2-short-flex",
+    "neuralwatt/kimi-k2.7-code-flex",
+    "stepfun/step-3.5-flash"
+   ],
+   "dropped_lanes": [
+    "clinepass/qwen3.8-max",
+    "neuralwatt/glm-5.2",
+    "neuralwatt/glm-5.3",
+    "ollama-cloud/deepseek-v4-flash",
+    "opencode-go/glm-5.3",
+    "synthetic/hf:moonshotai/Kimi-K3",
+    "synthetic/hf:openai/gpt-oss-120b",
+    "synthetic/hf:zai-org/GLM-5.2"
+   ],
+   "price_changes": [],
+   "hops": {
+    "from": 41,
+    "to": 40
+   }
+  },
+  {
+   "profile": "P9_REVIEW",
+   "note": null,
+   "head": {
+    "from": "opencode-go/mimo-v2.5",
+    "to": "opencode-go/mimo-v2.5"
+   },
+   "head_move": null,
+   "new_lanes": [
+    "deepseek-duckbrain-sync/deepseek-v4-flash"
+   ],
+   "dropped_lanes": [
+    "clinepass/deepseek-v4-pro",
+    "clinepass/glm-5.2",
+    "clinepass/mimo-v2.5-pro",
+    "clinepass/qwen3.7-max",
+    "clinepass/qwen3.7-plus",
+    "clinepass/qwen3.8-max",
+    "deepseek-foreman/deepseek-v4-flash-vision-exp",
+    "deepseek/deepseek-v4-flash-vision-exp",
+    "deepseek/deepseek-v4-pro",
+    "grok-build/grok-4.20-0309-non-reasoning",
+    "grok-build/grok-4.20-0309-reasoning",
+    "grok-build/grok-4.20-multi-agent-0309",
+    "grok-build/grok-4.3",
+    "grok-build/grok-4.5",
+    "grok-build/grok-4.6",
+    "grok-build/grok-build-0.1",
+    "neuralwatt/Qwen/Qwen3.6-35B-A3B",
+    "neuralwatt/deepseek-v4-pro",
+    "neuralwatt/glm-5.2",
+    "neuralwatt/glm-5.2-fast",
+    "neuralwatt/glm-5.2-flex",
+    "neuralwatt/glm-5.2-short",
+    "neuralwatt/glm-5.2-short-fast-flex",
+    "neuralwatt/glm-5.2-short-flex",
+    "neuralwatt/kimi-k2.6-fast",
+    "neuralwatt/kimi-k2.6-flex",
+    "neuralwatt/kimi-k2.7-code",
+    "neuralwatt/kimi-k2.7-code-flex",
+    "neuralwatt/kimi-k3-fast",
+    "neuralwatt/kimi-k3-flex",
+    "neuralwatt/moonshotai/Kimi-K2.6",
+    "neuralwatt/moonshotai/Kimi-K2.7-Code",
+    "neuralwatt/qwen3.6-35b-fast",
+    "ollama-cloud/deepseek-v4-flash",
+    "opencode-go/deepseek-v4-flash-vision-exp",
+    "opencode-go/deepseek-v4-pro",
+    "opencode-go/grok-4.5",
+    "opencode-go/grok-4.6",
+    "opencode-go/hy4-preview",
+    "opencode-go/longcat-2.0",
+    "opencode-go/mimo-v2-omni",
+    "opencode-go/mimo-v2-pro",
+    "opencode-go/mimo-v2.5-pro",
+    "opencode-go/minimax-m3",
+    "opencode-go/qwen3.6-plus",
+    "opencode-go/qwen3.7-max",
+    "opencode-go/qwen3.7-plus",
+    "synthetic/hf:moonshotai/Kimi-K3",
+    "synthetic/hf:nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-NVFP4",
+    "synthetic/hf:zai-org/GLM-5.2",
+    "zai-glm/glm-5.2"
+   ],
+   "price_changes": [],
+   "hops": {
+    "from": 90,
+    "to": 40
+   }
+  }
+ ],
+ "totals": {
+  "profiles_compared": 10,
+  "head_moves": 6,
+  "new_lanes": 58,
+  "dropped_lanes": 93,
+  "price_changes": 0
+ },
+ "generated_at_source": "docs/chains-<date>.md snapshots"
+}
