@@ -1,0 +1,4 @@
+total 12
+drwxrwxr-x 2 kara kara 4096 Nov 30 19:06 .
+drwxrwxr-x 7 kara kara 4096 Nov 30 19:06 ..
+-rw-rw-r-- 1 kara kara 1451 Nov 30 19:06 quota-state.json

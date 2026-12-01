@@ -1,0 +1,1 @@
+nosuch-provider/nosuch-model               OPEN     class=api_down       failures=1 open_until=2026-12-01T00:49:14+00:00 bogus probe

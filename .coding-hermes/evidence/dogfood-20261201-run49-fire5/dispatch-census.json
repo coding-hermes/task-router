@@ -1,0 +1,15 @@
+{
+  "tick": "task-router-dogfood-2026-11-30-22-01-19",
+  "census_source": "~/.hermes/logs/agent.log* turn_context lines (history=0), grep -h -a",
+  "dispatches": [
+    {"n": 1, "local_ts": "2026-11-30 17:01:23", "model": "cline-pass/kimi-k3", "session": "13f1a1e4-0e0e-44db-8af8-a38afc1c443c", "recorded_as": "run 49 fire 1"},
+    {"n": 2, "local_ts": "2026-11-30 17:46:58", "model": "kimi-k3", "session": "13f1a1e4-0e0e-44db-8af8-a38afc1c443c", "recorded_as": "run 49 fire 2"},
+    {"n": 3, "local_ts": "2026-11-30 18:27:27", "model": "~moonshotai/kimi-latest", "session": "13f1a1e4-0e0e-44db-8af8-a38afc1c443c", "recorded_as": "run 49 fire 3"},
+    {"n": 4, "local_ts": "2026-11-30 18:40:50", "model": "cline-pass/kimi-k3", "session": "13f1a1e4-0e0e-44db-8af8-a38afc1c443c", "recorded_as": "run 49 fire 4"},
+    {"n": 5, "local_ts": "2026-11-30 19:01:59", "model": "kimi-k3", "session": "13f1a1e4-0e0e-44db-8af8-a38afc1c443c", "recorded_as": "run 49 fire 5 (this delivery)"}
+  ],
+  "distinct_inbound_timestamps": 5,
+  "sessions": 1,
+  "foreign_concurrent_owner": false,
+  "note": "all five dispatches land in one gateway session; the duplicate is a scheduler re-dispatch, not a product finding"
+}

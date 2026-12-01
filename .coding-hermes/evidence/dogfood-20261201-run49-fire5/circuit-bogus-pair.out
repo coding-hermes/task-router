@@ -1,0 +1,1 @@
+OPEN nosuch-provider/nosuch-model class=api_down — 1 consecutive failures, cooldown 1800s, open until 2026-12-01T00:49:14+00:00; provider breaker withheld: 1/2 pairs failing — majority not met

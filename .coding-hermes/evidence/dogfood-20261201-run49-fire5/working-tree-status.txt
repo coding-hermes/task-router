@@ -1,0 +1,7 @@
+ M data/lifecycle.jsonl
+ M data/state/seed_cache/manifest.json
+ M data/tables/model_perf.jsonl
+ M data/tables/model_tier.jsonl
+ M data/tables/models.jsonl
+ M data/tables/providers.jsonl
+?? .coding-hermes/evidence/dogfood-20261201-run49-fire5/

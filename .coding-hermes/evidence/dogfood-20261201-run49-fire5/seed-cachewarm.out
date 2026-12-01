@@ -1,0 +1,2 @@
+ns mirror absent — skipped ns export (fresh clone is fine)
+SEED CACHE HIT e91747871b47 — reused registry derived 2026-12-01T00:12:06+00:00 (34 input tables unchanged); set ROUTER_CACHE=0 to force a full rebuild

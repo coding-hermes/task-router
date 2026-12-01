@@ -1469,3 +1469,96 @@ run 49 strand has been refused over since fire 1. No `ALLOW_RED_PUSH`
 override: this push carries dogfood records, not the red-fix. The fire-4
 records strand stays LOCAL with the rest of run 49 until that run is
 re-runnable or the gate opens; disclosed at the amended tip as well.
+## 2026-11-30 run 49 delivery 5 — circuit-breaker learn loop verified, seed derive cost filed
+
+Tick `task-router-dogfood-2026-11-30-22-01-19`, fifth dispatch. Census: five
+distinct inbound `agent.turn_context` timestamps in the live agent.log
+(`grep -h -a`, history=0) — 17:01:23, 17:46:58, 18:27:27, 18:40:50, 19:01:59
+local, all in gateway session `13f1a1e4-0e0e-44db-8af8-a38afc1c443c`, so no
+foreign concurrent owner and no product finding for the duplicate (the
+scheduler re-dispatched the same tick five times; the owning surface is the
+scheduler/gateway, not this board). This fire's own record lives at
+`.coding-hermes/evidence/dogfood-20261201-run49-fire5/dispatch-census.json`.
+
+**Product delta since the tested commit: still zero.** `git diff --name-only
+87eb41a1..HEAD` touches only `.coding-hermes/`, `docs/dogfood/` and
+`skills/task-router-usage/` paths at HEAD `4abcd527`, so the run-49 use result
+is reusable and no prior arm is re-walked. The install leg stays covered by
+fire 1's terminal battery (fresh-install OK; `ci-act` UNVERIFIED is
+harness/hardware-side and not re-run — this is not an install-bearing fire).
+
+**This fire's one new arm: the documented circuit-breaker learn loop**, which
+fires 1-4 never drove. Fresh `git archive HEAD` consumer (1,479 files, uv venv,
+editable install, duckdb 2.0.1, CPython 3.14.5) under
+`/home/kara/.hermes/cache/scratch/tr-df-20261201-f5` with isolated
+HOME/TASK_ROUTER_HOME/ROUTER_STATE_DIR. Result: **the promised learn loop works and
+discloses itself.** `record-failure xkiro openai/gpt-6-luna --class overload`
+rc=0 in 0.18s → `circuit status --json` shows the pair OPEN until
+2026-12-01T00:10:01Z, persisted in `$ROUTER_STATE_DIR/circuit-state.json`
+(494 B); the next `spawn --profile P1_CODING` drops it from hop 1 (22 hops →
+21, head `xkiro/openai/gpt-6-luna` → `deepseek-duckbrain-sync/deepseek-flash`)
+and says so in `exclusions[0].codes=["circuit-open"]` plus `gate_reasons`;
+`record-success` rc=0 in 0.13s prints `CLOSED ... (1 failures)` and the next
+spawn restores the xkiro head at 22 hops; `clear --all` empties the file. All
+verbs 0.13–0.51s, i.e. nothing slow enough for a user to feel.
+
+**Finding filed — validation gap (P2): `TR-1000976681059313`.** The same verbs
+accept a pair that does not exist:
+`router circuit record-failure nosuch-provider nosuch-model "bogus probe"
+--class api_down` exits rc=0 and stores a phantom breaker, which `circuit
+status` then renders as a first-class line — including the provider-majority
+arithmetic ("1/2 pairs failing") computed over a pair that cannot fail. A typo
+or an automation holding a renamed provider records a breaker that can never
+gate a chain, and the user is told a circuit is OPEN for a pair that is not in
+the registry. No registry check on any of record-failure / record-success /
+clear.
+
+**Finding filed — perf (P2): `PERF-3`.** Same command, cold then warm on one
+host (loadavg 48.4 / 16 cores): no-cache `router seed --allow-unsatisfiable`
+rc=0 in **93.72 s wall / 45.60 s user + 4.95 s sys / 225,428 KB maxrss** (a
+repeat run 96.80 s), cache-warm **0.79 s** (`SEED CACHE HIT e91747871b47 ... 34
+input tables unchanged`) — a 118× split, so the first-time user waits on the
+derivation, not process start. cProfile of the same command (53.30 s
+profiled; `py-spy record` failed on this host with `No child process (os error
+10)`, so no sampled flamegraph and the numbers are pstats, read numerically):
+`scripts/router_seed.py:1(<module>)` 25.37 s tottime (the derive body runs as
+module-level statements — unattributable further without restructuring),
+`scripts/router_seed.py:1649(apply_overlay)` 11.10 s tottime / 16.05 s cum, of
+which `scripts/router_seed.py:1629(_lane_spellings)` is 4.89 s over 2,372
+calls, `scripts/router_seed.py:1760(apply_aliases)` 3.07 s / 5.07 s cum,
+registry JSON dump 2.95 s cum, `scripts/router_seed.py:1836(perfs_fold)` 1.41 s
+over 931 calls. Unowned by PERF-1/PERF-2 (different mechanisms) and distinct
+from TR-1000976681059312 (that row removes the first-run cost for fresh
+clones; this one lowers the rebuild cost for every consumer that must derive).
+
+**Corroboration attached as events, no duplicate rows.** (a)
+`TR-1000976681059312` gets a NEW datum: the shipped manifest's `source_hash`
+`e91747871b47` **equals** the live hash of the committed 34 tables, so the
+input side is not what invalidates the entry — only `derivation_fingerprint`
+`8505e3b90c90` ≠ `4d17881d95c2` here (fire 4 saw `1be07df86794` at duckdb
+2.0.0). (b) `TR-1000976681059311` pins re-derived at HEAD: xkiro provider
+`archive=false`/`valid_to=null`, 181 xkiro model rows of which 49 are
+unretired and not disabled, and this fresh consumer's spawn still heads
+`xkiro/openai/gpt-6-luna` — premise LIVE.
+
+**A defect I did NOT file, because it did not reproduce.** Fire 4's caution
+about the seed-cache message made me re-check the "SEED CACHE HIT" line on a
+first-ever derive: with the cache dir removed, seed prints `seed cache: stored
+e91747871b47 (14 tables)` and only the NEXT run prints HIT. The message is
+honest; the earlier HIT I saw was a genuine second run in the same tree. No
+row.
+
+**Push: refused by the pre-push CI gate, left that way on purpose.** origin/main
+is 14 commits behind local HEAD and reachable, but the gate refuses on the
+pre-existing red completed run at the origin tip (the same red the run-49
+strand has been refused over since fire 1). No `ALLOW_RED_PUSH` override: this
+push carries dogfood records and two findings, not the red-fix. The run-49
+records strand stays LOCAL until the gate opens.
+
+Zero product code, board-visibility, permission or credential changes. Left in
+the repo: this entry, `.coding-hermes/evidence/dogfood-20261201-run49-fire5/`
+(summary.json, dispatch-census.json, profile-summary.txt, seed timings and
+outputs, circuit-arm JSON transcript, spawn chains, product-delta), board rows
+`PERF-3` and `TR-1000976681059313`, and two `task_evidence` events on the
+existing owner rows. Memory key:
+`/dogfood/ticks/task-router/task-router-dogfood-2026-11-30-22-01-19-fire5`.

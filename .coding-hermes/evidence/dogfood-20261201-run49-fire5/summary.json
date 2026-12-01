@@ -1,0 +1,57 @@
+{
+  "tick": "task-router-dogfood-2026-11-30-22-01-19",
+  "fire": 5,
+  "lane": "task-router-dogfood (skill-driven dogfood, driver retired)",
+  "tested_commit": "4abcd527c9981cb3cbf11de4a20f68519f11cf41",
+  "base_product_commit": "87eb41a145ece80801980ec339c24748f4746326",
+  "product_delta_since_run49_base": "empty over .coding-hermes/, docs/dogfood/, skills/ excluded (see product-delta-87eb41a1-to-HEAD.txt); every intervening commit is records-only",
+  "duplicate_fire": {
+    "dispatches_seen": 5,
+    "timestamps_local": ["2026-11-30 17:01:23", "2026-11-30 17:46:58", "2026-11-30 18:27:27", "2026-11-30 18:40:50", "2026-11-30 19:01:59"],
+    "session": "13f1a1e4-0e0e-44db-8af8-a38afc1c443c",
+    "source": "agent.log turn_context lines (history=0), grep -h -a across rotated agent.log*",
+    "this_fire": 5,
+    "foreign_owner": false
+  },
+  "arm": "circuit-breaker learn loop (documented, unwalked by fires 1-4): record-failure -> circuit status -> spawn exclusion -> record-success -> clear, on a fresh git-archive HEAD consumer with isolated HOME/TASK_ROUTER_HOME/ROUTER_STATE_DIR",
+  "scratch_root": "/home/kara/.hermes/cache/scratch/tr-df-20261201-f5",
+  "consumer": {"method": "git archive HEAD | tar -x", "files": 1479, "venv": "uv venv + uv pip install -e . ", "duckdb": "2.0.1", "python": "3.14.5"},
+  "circuit_arm": {
+    "baseline": {"pairs": 0, "spawn_head": "xkiro/openai/gpt-6-luna", "hops": 22, "wall_s": 0.95},
+    "record_failure": {"cmd": "router circuit record-failure xkiro openai/gpt-6-luna \"dogfood probe: simulated overload\" --class overload", "rc": 0, "wall_s": 0.18, "stdout": "OPEN xkiro/openai/gpt-6-luna class=overload - 1 consecutive failures, cooldown 1800s, open until 2026-12-01T00:10:01+00:00; provider breaker withheld: 1/2 pairs failing - majority not met"},
+    "status_after_failure": {"state": "OPEN", "failures": 1, "open_until": "2026-12-01T00:10:01+00:00", "class": "overload", "persisted_file": "$ROUTER_STATE_DIR/circuit-state.json (494 B)"},
+    "spawn_after_failure": {"head": "deepseek-duckbrain-sync/deepseek-flash", "hops": 21, "wall_s": 0.51, "pair_excluded": true, "disclosure": "exclusions[0] = {hop:1, provider:xkiro, model:openai/gpt-6-luna, codes:[circuit-open], why:[circuit OPEN until ...]}; gate_reasons names the same pair"},
+    "record_success": {"rc": 0, "wall_s": 0.13, "stdout": "CLOSED xkiro/openai/gpt-6-luna - was open until 2026-12-01T00:10:01+00:00 (1 failures)"},
+    "spawn_after_success": {"head": "xkiro/openai/gpt-6-luna", "hops": 22, "restored": true},
+    "clear_all": {"rc": 0, "stdout": "cleared all circuits", "status_after": {"pairs": 0, "class_counts": {}}},
+    "verdict": "PASS - the documented learn loop works, persists across processes, and the exclusion is disclosed in both exclusions[].codes and gate_reasons; no finding"
+  },
+  "validation_probe": {
+    "cmd": "router circuit record-failure nosuch-provider nosuch-model \"bogus probe\" --class api_down",
+    "rc": 0,
+    "stdout": "OPEN nosuch-provider/nosuch-model class=api_down - 1 consecutive failures, cooldown 1800s, open until 2026-12-01T00:49:14+00:00; provider breaker withheld: 1/2 pairs failing - majority not met",
+    "status_human": "nosuch-provider/nosuch-model OPEN class=api_down failures=1 open_until=2026-12-01T00:49:14+00:00 bogus probe",
+    "verdict": "FAIL (P2) - a typo'd provider/model pair is accepted with rc=0 and stored as a live breaker; filed"
+  },
+  "seed_perf": {
+    "derive_cold": {"cmd": "router seed --allow-unsatisfiable (no cache dir)", "wall_s": 93.72, "user_s": 45.60, "sys_s": 4.95, "maxrss_kb": 225428, "loadavg": "48.41/16c", "repeat_earlier_fire5_run": {"wall_s": 96.80, "maxrss_kb": 226756}},
+    "cache_warm": {"wall_s": 0.79, "maxrss_kb": 75348, "stdout": "SEED CACHE HIT e91747871b47 - reused registry derived 2026-12-01T00:12:06+00:00 (34 input tables unchanged)"},
+    "ratio": "118x warm-vs-cold",
+    "profile": {"tool": "python -m cProfile (py-spy record failed: 'No child process (os error 10)' on this host)", "profiled_total_s": 53.303, "top": [
+      {"frame": "scripts/router_seed.py:1(<module>)", "tottime_s": 25.366, "cumtime_s": 53.267, "note": "derive body runs as module-level statements; no finer attribution without restructuring"},
+      {"frame": "scripts/router_seed.py:1649(apply_overlay)", "tottime_s": 11.098, "cumtime_s": 16.049},
+      {"frame": "scripts/router_seed.py:1629(_lane_spellings)", "ncalls": 2372, "tottime_s": 4.894},
+      {"frame": "scripts/router_seed.py:1760(apply_aliases)", "tottime_s": 3.072, "cumtime_s": 5.071},
+      {"frame": "json/__init__.py:120(dump) [registry write]", "cumtime_s": 2.946},
+      {"frame": "scripts/router_seed.py:1836(perfs_fold)", "ncalls": 931, "tottime_s": 1.411}
+    ]},
+    "shipped_cache_repro": {"shipped_manifest_fingerprint": "8505e3b90c90", "shipped_source_hash": "e91747871b47", "archive_live_source_hash": "e91747871b47", "derived_fingerprint_duckdb_2_0_1": "4d17881d95c2", "derived_fingerprint_duckdb_2_0_0_fire4": "1be07df86794", "meaning": "shipped entry was derived from the SAME 34 input tables (source_hash matches) and is rejected purely on derivation_fingerprint; cost = one full 93.7-96.8s derive on every fresh consumer"}
+  },
+  "ac_pin_recheck": {
+    "TR-1000976681059311": "pins hold at HEAD: providers.jsonl xkiro archive=false/valid_to=null; 181 xkiro model rows, 49 unretired+not-disabled; fresh spawn still heads xkiro/openai/gpt-6-luna (22 hops)",
+    "TR-1000976681059312": "premise re-proved with a NEW datum: source_hash identical, fingerprint differs under duckdb 2.0.1 as under 2.0.0",
+    "note": "attached as task_evidence events, no duplicate rows"
+  },
+  "rows_filed": ["PERF-3", "TR-1000976681059313"],
+  "perf_verdict": "filed PERF-3: 93.7-96.8s cold derive / 0.79s warm is user-feelable and the hot legs (router_seed.py:1649, :1629, :1760) are unowned by PERF-1/PERF-2"
+}

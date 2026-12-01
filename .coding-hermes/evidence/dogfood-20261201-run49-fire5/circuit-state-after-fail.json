@@ -1,0 +1,27 @@
+{
+ "version": 1,
+ "pairs": {
+  "xkiro/openai/gpt-6-luna": {
+   "failures": 1,
+   "open_until": "2026-12-01T00:10:01+00:00",
+   "last_failure": "2026-12-01T00:08:01+00:00",
+   "reason": "dogfood probe: simulated overload",
+   "class": "overload",
+   "cooldown_s": 120
+  }
+ },
+ "v2": {
+  "provider_breakers": {},
+  "classes": {
+   "xkiro": {
+    "openai/gpt-6-luna": [
+     {
+      "class": "overload",
+      "ts": "2026-12-01T00:08:01+00:00"
+     }
+    ]
+   }
+  },
+  "provider_majority": {}
+ }
+}

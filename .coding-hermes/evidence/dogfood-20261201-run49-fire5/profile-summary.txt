@@ -1,0 +1,76 @@
+# cProfile: python -m cProfile -o seed.prof <venv>/bin/router seed --allow-unsatisfiable
+# consumer: git archive 4abcd527 -> scratch tr-df-20261201-f5/src, duckdb 2.0.1, CPython 3.14.5
+# companion wall/CPU: /usr/bin/time wall=93.72 user=45.60 sys=4.95 (loadavg 48.4/16c)
+
+Mon Nov 30 19:20:02 2026    /home/kara/.hermes/cache/scratch/tr-df-20261201-f5/ev/seed.prof
+
+         12336925 function calls (9576157 primitive calls) in 53.303 seconds
+
+   Ordered by: cumulative time
+   List reduced from 1504 to 30 due to restriction <30>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+    142/1    0.020    0.000   53.303   53.303 {built-in method builtins.exec}
+        1    0.000    0.000   53.303   53.303 /home/kara/.hermes/cache/scratch/tr-df-20261201-f5/venv/bin/router:1(<module>)
+        1    0.000    0.000   53.301   53.301 /home/kara/.hermes/cache/scratch/tr-df-20261201-f5/src/task_router/cli.py:593(main)
+        1    0.000    0.000   53.293   53.293 /home/kara/.hermes/cache/scratch/tr-df-20261201-f5/src/task_router/cli.py:563(dispatch)
+        1    0.000    0.000   53.293   53.293 <frozen runpy>:269(run_path)
+        1    0.000    0.000   53.267   53.267 <frozen runpy>:91(_run_module_code)
+        1    0.000    0.000   53.267   53.267 <frozen runpy>:65(_run_code)
+        1   25.366   25.366   53.267   53.267 /home/kara/.hermes/cache/scratch/tr-df-20261201-f5/src/scripts/router_seed.py:1(<module>)
+        1   11.098   11.098   16.049   16.049 /home/kara/.hermes/cache/scratch/tr-df-20261201-f5/src/scripts/router_seed.py:1649(apply_overlay)
+        1    3.072    3.072    5.071    5.071 /home/kara/.hermes/cache/scratch/tr-df-20261201-f5/src/scripts/router_seed.py:1760(apply_aliases)
+     2372    4.894    0.002    4.903    0.002 /home/kara/.hermes/cache/scratch/tr-df-20261201-f5/src/scripts/router_seed.py:1629(_lane_spellings)
+        1    0.022    0.022    3.185    3.185 /home/kara/.hermes/cache/scratch/tr-df-20261201-f5/src/scripts/router_seed.py:2393(_stage_run_outputs)
+        1    0.518    0.518    2.946    2.946 /home/kara/.local/share/uv/python/cpython-3.14.5-linux-x86_64-gnu/lib/python3.14/json/__init__.py:120(dump)
+  1379488    0.332    0.000    2.155    0.000 /home/kara/.local/share/uv/python/cpython-3.14.5-linux-x86_64-gnu/lib/python3.14/json/encoder.py:426(_iterencode)
+4138346/1379488    1.178    0.000    1.824    0.000 /home/kara/.local/share/uv/python/cpython-3.14.5-linux-x86_64-gnu/lib/python3.14/json/encoder.py:339(_iterencode_dict)
+      931    1.411    0.002    1.414    0.002 /home/kara/.hermes/cache/scratch/tr-df-20261201-f5/src/scripts/router_seed.py:1836(perfs_fold)
+1379442/1379434    0.365    0.000    1.152    0.000 /home/kara/.local/share/uv/python/cpython-3.14.5-linux-x86_64-gnu/lib/python3.14/json/encoder.py:280(_iterencode_list)
+        1    0.602    0.602    0.604    0.604 /home/kara/.hermes/cache/scratch/tr-df-20261201-f5/src/scripts/router_seed.py:1419(apply_category_estimates)
+      574    0.567    0.001    0.569    0.001 /home/kara/.hermes/cache/scratch/tr-df-20261201-f5/src/scripts/router_seed.py:1820(perfs_exact)
+        1    0.372    0.372    0.495    0.495 /home/kara/.hermes/cache/scratch/tr-df-20261201-f5/src/scripts/router_seed.py:2340(_build_registry_doc)
+    38845    0.033    0.000    0.467    0.000 /home/kara/.local/share/uv/python/cpython-3.14.5-linux-x86_64-gnu/lib/python3.14/json/__init__.py:304(loads)
+       10    0.068    0.007    0.461    0.046 /home/kara/.hermes/cache/scratch/tr-df-20261201-f5/src/scripts/router_seed.py:439(_load_base_rows)
+        1    0.444    0.444    0.446    0.446 /home/kara/.hermes/cache/scratch/tr-df-20261201-f5/src/scripts/router_seed.py:1592(seed_estimates)
+    38845    0.069    0.000    0.423    0.000 /home/kara/.local/share/uv/python/cpython-3.14.5-linux-x86_64-gnu/lib/python3.14/json/decoder.py:340(decode)
+        1    0.328    0.328    0.329    0.329 /home/kara/.hermes/cache/scratch/tr-df-20261201-f5/src/scripts/router_seed.py:1533(apply_quality_estimates)
+    38845    0.307    0.000    0.307    0.000 /home/kara/.local/share/uv/python/cpython-3.14.5-linux-x86_64-gnu/lib/python3.14/json/decoder.py:351(raw_decode)
+  1417376    0.292    0.000    0.292    0.000 {method 'write' of '_io.TextIOWrapper' objects}
+    37890    0.054    0.000    0.257    0.000 /home/kara/.local/share/uv/python/cpython-3.14.5-linux-x86_64-gnu/lib/python3.14/json/__init__.py:185(dumps)
+  1529861    0.252    0.000    0.252    0.000 {built-in method builtins.isinstance}
+        1    0.000    0.000    0.242    0.242 /home/kara/.hermes/cache/scratch/tr-df-20261201-f5/src/scripts/router_seed.py:2438(_publish_run)
+
+
+
+=== TOTTIME TOP 20 ===
+Mon Nov 30 19:20:02 2026    /home/kara/.hermes/cache/scratch/tr-df-20261201-f5/ev/seed.prof
+
+         12336925 function calls (9576157 primitive calls) in 53.303 seconds
+
+   Ordered by: internal time
+   List reduced from 1504 to 20 due to restriction <20>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1   25.366   25.366   53.267   53.267 /home/kara/.hermes/cache/scratch/tr-df-20261201-f5/src/scripts/router_seed.py:1(<module>)
+        1   11.098   11.098   16.049   16.049 /home/kara/.hermes/cache/scratch/tr-df-20261201-f5/src/scripts/router_seed.py:1649(apply_overlay)
+     2372    4.894    0.002    4.903    0.002 /home/kara/.hermes/cache/scratch/tr-df-20261201-f5/src/scripts/router_seed.py:1629(_lane_spellings)
+        1    3.072    3.072    5.071    5.071 /home/kara/.hermes/cache/scratch/tr-df-20261201-f5/src/scripts/router_seed.py:1760(apply_aliases)
+      931    1.411    0.002    1.414    0.002 /home/kara/.hermes/cache/scratch/tr-df-20261201-f5/src/scripts/router_seed.py:1836(perfs_fold)
+4138346/1379488    1.178    0.000    1.824    0.000 /home/kara/.local/share/uv/python/cpython-3.14.5-linux-x86_64-gnu/lib/python3.14/json/encoder.py:339(_iterencode_dict)
+        1    0.602    0.602    0.604    0.604 /home/kara/.hermes/cache/scratch/tr-df-20261201-f5/src/scripts/router_seed.py:1419(apply_category_estimates)
+      574    0.567    0.001    0.569    0.001 /home/kara/.hermes/cache/scratch/tr-df-20261201-f5/src/scripts/router_seed.py:1820(perfs_exact)
+        1    0.518    0.518    2.946    2.946 /home/kara/.local/share/uv/python/cpython-3.14.5-linux-x86_64-gnu/lib/python3.14/json/__init__.py:120(dump)
+        1    0.444    0.444    0.446    0.446 /home/kara/.hermes/cache/scratch/tr-df-20261201-f5/src/scripts/router_seed.py:1592(seed_estimates)
+        1    0.372    0.372    0.495    0.495 /home/kara/.hermes/cache/scratch/tr-df-20261201-f5/src/scripts/router_seed.py:2340(_build_registry_doc)
+1379442/1379434    0.365    0.000    1.152    0.000 /home/kara/.local/share/uv/python/cpython-3.14.5-linux-x86_64-gnu/lib/python3.14/json/encoder.py:280(_iterencode_list)
+  1379488    0.332    0.000    2.155    0.000 /home/kara/.local/share/uv/python/cpython-3.14.5-linux-x86_64-gnu/lib/python3.14/json/encoder.py:426(_iterencode)
+        1    0.328    0.328    0.329    0.329 /home/kara/.hermes/cache/scratch/tr-df-20261201-f5/src/scripts/router_seed.py:1533(apply_quality_estimates)
+    38845    0.307    0.000    0.307    0.000 /home/kara/.local/share/uv/python/cpython-3.14.5-linux-x86_64-gnu/lib/python3.14/json/decoder.py:351(raw_decode)
+  1417376    0.292    0.000    0.292    0.000 {method 'write' of '_io.TextIOWrapper' objects}
+  1529861    0.252    0.000    0.252    0.000 {built-in method builtins.isinstance}
+       16    0.190    0.012    0.190    0.012 {built-in method posix.fsync}
+    37891    0.138    0.000    0.138    0.000 /home/kara/.local/share/uv/python/cpython-3.14.5-linux-x86_64-gnu/lib/python3.14/json/encoder.py:207(iterencode)
+   465047    0.112    0.000    0.112    0.000 {built-in method _json.encode_basestring_ascii}
+
+
