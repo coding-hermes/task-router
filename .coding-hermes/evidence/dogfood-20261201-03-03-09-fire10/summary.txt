@@ -1,0 +1,46 @@
+Tick task-router-dogfood-2026-12-01-03-03-09 — fire 10 close summary
+Run this: 2026-12-01 05:25 delivery (gateway session 9b09a2e3-…)
+
+Verdict: PROVENANCE-CLEAN (records-only duplicate delivery); zero product rows.
+
+Twelfth delivery of the label; fire 9 had covered deliveries 1–11. No open
+unverified arm carried a new product delta: product allowlist diff
+af83a28e..HEAD is empty (both post-fire-9 commits are record-board-only:
+ec005923 fire 9 records, 3e1cd3e9 PM board reconcile). No new dogfood arm
+opened — no fresh surface exists that any of the label's deliveries left
+touched and unverified, and the product tree has not moved.
+
+State at close:
+  tip          3e1cd3e9 == origin/main (parity 0 0)
+  board        tasks 618 / distinct 618 / duplicate ids 0 / pending 186
+               events 1225 rows (34 event rows carry no event_type)
+  owner files  six data paths modified and UNSTAGED (owner rulings)
+  install leg  covered — run-50 battery at 71608737 (fresh-install OK; tests
+               1 failed owned by QA-TASKROUTER-14, 958 passed, 10 skipped);
+               no SKIPPED-install-bunker row due
+  rows filed   0; no row status changed by this fire
+  boardctl validate not re-run this fire (no row appended; the standing
+               baseline of legacy event-ordinal errors is unchanged and does
+               not name this label — never "fixed" to make it green)
+
+AC pins re-derived live at HEAD (ac-pins.txt), all still open: PERF-5,
+TR-1000976681059311 (committed xkiro row still un-dropped), TR-1000976681059315
+(xkiro-2: 7 unretired+unexpired child lanes by resolver predicate), TR-...9314
+(README:339 2026-09-21 citation), QA-TASKROUTER-14 anchor, TASKROUTER-DOGFOOD-1
+(recall_ttl_s parsed :135-143, never applied; RecallCache defaults to 900 s).
+
+Performance: nothing re-measured — the product tree is byte-identical to
+run 51's numbers (router_jev.py --text 367.0 ms mean / cold import 37.8 ms /
+cache hit 32.7 ms). No number a user could feel; PERF-5 remains the only perf
+work owed.
+
+Records left in the repo:
+  .coding-hermes/evidence/dogfood-20261201-03-03-09-fire10/{delivery-census,
+  product-delta,ac-pins}.txt + summary.txt, and the fire-10 entry in
+  .coding-hermes/dogfood-log.md.
+Memory: DuckBrain ns task-router key
+  /dogfood/ticks/task-router/task-router-dogfood-2026-12-01-03-03-09-fire10
+  (record cec87d6e-cb81-4ffa-9501-fae6b5491bfa, event/2026-12/), verified by
+  exact-key recall and on-disk grep BEFORE this entry.
+
+No code, board-row status, visibility, permission or credential change.

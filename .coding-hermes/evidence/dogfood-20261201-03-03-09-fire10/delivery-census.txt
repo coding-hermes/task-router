@@ -1,0 +1,38 @@
+Tick task-router-dogfood-2026-12-01-03-03-09
+
+Census command:
+  for f in ~/.hermes/logs/agent.log*; do
+    [ -f "$f" ] && grep -h -a -F 'task-router-dogfood-2026-12-01-03-03-09' "$f" \
+      | grep -a 'turn_context'
+  done | sort
+
+All turn_context stamps for the label (13 lines):
+  H=0 (a delivery)          H=470 (fire 4's own later turn)
+  2026-11-30 22:03:22 H=0   2026-12-01 02:29:43 H=470
+  2026-11-30 22:54:55 H=0
+  2026-11-30 23:08:31 H=0
+  2026-12-01 00:31:48 H=0
+  2026-12-01 01:17:02 H=0
+  2026-12-01 03:00:35 H=0
+  2026-12-01 03:34:49 H=0
+  2026-12-01 04:07:06 H=0
+  2026-12-01 04:36:31 H=0
+  2026-12-01 04:55:02 H=0
+  2026-12-01 05:13:22 H=0
+  2026-12-01 05:25:05 H=0
+
+12 history=0 stamps = TWELFTH delivery of the label (log ordinal fire 10).
+Fire 9's census recorded the first 11 (through 05:13:22,000, its own stamp);
+the only new stamp is 2026-12-01 05:25:05,162 = this fire.
+Millis correction (records defect in fire 9's entry, left unedited): fire 9
+quoted its stamp as "05:13:22,375"; the census lines carry 05:13:22,000, and
+the ,375 belongs to 04:55:02,375 — the millisecond digits were transposed
+between two stamps. The second-level census is identical either way, so the
+delivery count and map stand.
+All stamps are gateway session 9b09a2e3-…; no foreign concurrent owner.
+Delivery→entry map: stamps 1–11 covered by the label's committed entries
+(fire2 956edaba, re-fire4 7618af97, fire5 a2ffea43, fire6 cc945387,
+fire7 2b6ffba3+af83a28e, fire8 269a2eb4, fire9 ec005923 per its own census,
+whose evidence file lists commits 956edaba/7618af97/a2ffea43/cc945387/
+f74428e4/2b6ffba3 for stamps 1–10 and itself for stamp 11); stamp 12 is this
+entry. No undocumented dispatch.

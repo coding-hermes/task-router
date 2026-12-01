@@ -1,0 +1,27 @@
+Product allowlist: task_router scripts tests data README.md pyproject.toml
+Tested tip of fire 9 (prior entry's tree): af83a28e
+This fire's tip: 3e1cd3e9
+
+git diff --name-only af83a28e..HEAD -- task_router scripts tests data README.md pyproject.toml
+=> (empty)
+
+Commits in af83a28e..HEAD (2), neither a product commit:
+  ec005923 2026-12-01T05:23:18-05:00 records(dogfood): 03-03-09 label fire 9
+           provenance close, 0 rows, product delta empty
+           files: .coding-hermes/dogfood-log.md + evidence/dogfood-20261201-03-03-09-fire9/* (5 paths, 233 insertions)
+  3e1cd3e9 2026-12-01T05:23:34-05:00 pm(task-router): reconcile pending-with-
+           blocker rows; gate 2 with live probes
+           files: .coding-hermes/board/tasks.jsonl only (4 insertions, 4 deletions)
+
+Conclusion: the product tree is byte-identical to fire 9's tested tip af83a28e
+(and transitively to the run-50/51 install/tested tree 71608737 for the
+battery-covered paths). The run-50 install battery (fresh-install OK,
+duckdb-2.0.1/pyyaml-6.0.4/task-router-0.3.0; tests 1 failed [QA-TASKROUTER-14],
+958 passed, 10 skipped) remains authoritative; no battery relaunched, no
+SKIPPED-install-bunker row due.
+
+Working tree untouched by this fire. Six owner-owned paths stay modified and
+UNSTAGED as the owner rulings require (data/lifecycle.jsonl,
+data/state/seed_cache/manifest.json, data/tables/{model_perf,model_tier,
+models,providers}.jsonl). Parity: HEAD == 3e1cd3e9 == origin/main,
+rev-list --left-right --count HEAD...origin/main = 0 0.

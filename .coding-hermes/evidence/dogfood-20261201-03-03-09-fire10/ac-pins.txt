@@ -1,0 +1,68 @@
+AC pins re-derived LIVE at HEAD 3e1cd3e9 (2026-12-01 ~05:35 -0500). No pin
+inherited from fire 9; every line below was re-read at this tip.
+
+PERF-5 (pending)
+  scripts/router_server.py:6128        still:                 timeout_s=10,
+  scripts/router_classify.py:312       still: 'timeout': _env_float('ROUTER_CLASSIFIER_TIMEOUT_S', 60.0)})
+  scripts/router_classify.py:319       still: 'timeout': _env_float('ROUTER_CLASSIFIER_FALLBACK_TIMEOUT_S', 60.0)})
+  grep -c ROUTER_CLASSIFIER_TIMEOUT_S README.md  = 0  (env value still undocumented)
+  grep -c 'agent-class' README.md                = 0  (classifier key name still wrong: fleet env has ZAI_API_KEY)
+  git grep -c 'PERF-5' HEAD -- task_router scripts tests = 0  (no in-source fix)
+  => LIVE: 60-90s classifier lane still unboundable/undocumented.
+
+TR-1000976681059314 (pending)
+  README.md:339 still: ### Verified recipe (live-tested 2026-09-21 on :9391, real requests)
+  grep -c 'agent-class' README.md = 0
+  => LIVE: README recipe citation older than the current classifier wiring.
+
+TR-1000976681059311 (pending)
+  COMMITTED tree (git show HEAD:data/tables/providers.jsonl):
+    {"id":"xkiro","plan":"$200 coding","archive":false,"valid_to":null}
+  The owner's 2026-11-30 DROPPED ruling lives ONLY in the unstaged working-tree
+  copy of data/tables/providers.jsonl (there the row reads
+  plan "DROPPED 2026-11-30 (Bane ruling: xkiro has been dropped)...",
+  archive=true, valid_to=2026-11-30). Owner-file discipline respected, exactly
+  as fire 9 read it. NOTE: fire 10 itself initially read the ruling as landed
+  (jq on the working tree) and corrected itself before recording — quoted here
+  to keep the distinction visible for the next fire.
+  => LIVE: carrier removal not committed.
+
+TR-1000976681059315 (pending)
+  COMMITTED tree: {"id":"xkiro-2","archive":true,"valid_to":"2026-11-16"}
+  Unretired + unexpired child lanes by the RESOLVER predicate
+  ((.archive//false)==false and .disabled!=true and (valid_to == null/""
+   or > today)): SEVEN rows —
+    inclusionai/ling-3.1-flash, inclusionai/ling-3.1-flash-1019,
+    meta/muse-spark-1.2, meta/muse-spark-1.3, meta/muse-spark-1.3-contributor,
+    meta/muse-spark-open, tencent/hy4
+  Count note: fire 9 recorded "four premium children"; fire 10's resolver
+  predicate finds 7 unretired child ROUTES (pricing fields null on these rows,
+  so a premium-price filter is not applicable to the count — the predicate
+  named here is the number, and it is LARGER than the prior figure).
+  => LIVE: archived provider still carries 7 unretired model rows.
+
+QA-TASKROUTER-14 (pending)
+  tests/test_metrics_endpoint.py:350 still:
+    assert _peer_is_loopback("::ffff:127.0.0.1") is True
+  => LIVE: red pinned test unchanged.
+
+TASKROUTER-DOGFOOD-1 (pending)
+  scripts/router_ask.py:586 still:
+      cache = cache if cache is not None else RecallCache(ttl_s=ttl_s)
+  with ttl_s defaulting to None -> RecallCache.__init__ (router_ask.py:533)
+  falls back to DEFAULT_RECALL_TTL_S (900 s); the ask-config's
+  `recall_ttl_s` is parsed at router_ask.py:135-143 into cfg but never threaded
+  into the cache. docs/configuration.md still documents the 900 s default
+  (line 74: ROUTER_CLASSIFY_CACHE_TTL_S default 900 (15 minutes)).
+  => LIVE: configured TTL parsed but not applied (premise of Run 51).
+  Corrected attribution note: fire 9's entry said the construct "still
+  constructs RecallCache(ttl_s=ttl_s) without the config" — confirmed exact at
+  this tip.
+
+Board row statuses at HEAD (owner + reconciled rows):
+  PERF-5 / TR-1000976681059311 / TR-1000976681059314 / TR-1000976681059315 /
+  QA-TASKROUTER-14 / TASKROUTER-DOGFOOD-1 / TR-117  = pending
+  TR-266 = blocked (pending->blocked by PM commit 3e1cd3e9, OTHER_REPO
+           reconfirmed with live grep probe), TR-1000242751831738 = blocked
+           (pending->blocked by 3e1cd3e9), INT-CI-20 = pending (phantom
+           blocked_on=pm-tick cleared after INT-CI-21 terminal).

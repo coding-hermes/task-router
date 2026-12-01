@@ -3032,3 +3032,104 @@ change. The five owner data files (`data/lifecycle.jsonl`,
 and UNSTAGED, as their owner rulings require. Left in the repo:
 `.coding-hermes/evidence/dogfood-20261201-03-03-09-fire9/` (`summary.txt`,
 `delivery-census.txt`, `product-delta.txt`, `ac-pins.txt`) and this entry.
+## 2026-12-01 — 03-03-09 label fire 10: records-only provenance at HEAD 3e1cd3e9
+
+Tick `task-router-dogfood-2026-12-01-03-03-09`, **twelfth delivery** of the
+label (log ordinal fire 10). Census re-derived from `agent.turn_context`
+history=0 lines across `agent.log` + rotated members: 12 unique stamps,
+matching fire 9's eleven plus exactly one new stamp,
+`2026-12-01 05:25:05,162` = this fire. (One same-session stamp at `02:29:43`
+with `history=470` is fire 4's own later turn, not a new dispatch.) All 12
+stamps are the one gateway session `9b09a2e3-…`, so there is no foreign
+concurrent owner. Delivery→entry map: stamps 1–11 are covered by the label's
+committed entries (fire 2 `956edaba`, re-fire 4 `7618af97`, fire 5
+`a2ffea43`, fire 6 `cc945387`, fire 7 `2b6ffba3`, fire 8 `269a2eb4`, fire 9
+`ec005923`); stamp 12 is this entry. No undocumented dispatch. Full capture:
+`.coding-hermes/evidence/dogfood-20261201-03-03-09-fire10/delivery-census.txt`.
+
+**Millis correction (records defect in the fire 9 entry, which stays
+unedited).** Fire 9's entry and its evidence file quote its own stamp as
+`05:13:22,375`; the census lines carry `05:13:22,000`, and the `,375`
+belongs to `04:55:02,375` — two stamps' millisecond digits were transposed.
+The second-level census is identical either way, so fire 9's delivery count
+(11) and map stand.
+
+**Attribution of the tip.** Since fire 9's tested tip `af83a28e`, two commits
+landed: `ec005923` (this label's fire 9 records close; log + evidence paths
+only, 233 insertions) and `3e1cd3e9` (the PM lane's board-only commit
+"reconcile pending-with-blocker rows; gate 2 with live probes",
+`.coding-hermes/board/tasks.jsonl` alone, 4 rows net-status-changed:
+TR-266 pending→blocked (OTHER_REPO reconfirmed by live grep probe across the
+gateway repos), TR-1000242751831738 pending→blocked (with a load-gate
+re-probe note), INT-CI-20 restored to pending with the phantom
+`blocked_on=pm-tick` field cleared after INT-CI-21 went terminal, TR-117
+phantom `blocked_on=pm-tick` re-cleared). Neither commit is this fire's work;
+commits 05:23:18/05:23:34 predate this fire's delivery stamp 05:25:05. Both
+are PUSHED: `git rev-parse HEAD == origin/main == 3e1cd3e9`,
+`rev-list --left-right --count HEAD...origin/main` = `0 0`.
+
+**Tested tree / parity at this close:** as above. Board census at the
+`3e1cd3e9` blob: `tasks.jsonl` 618 rows / 618 distinct ids / 0 duplicate ids /
+186 pending (fire 9 read 188 pending; the difference is exactly the two
+pending→blocked reconciliations in `3e1cd3e9`); `events.jsonl` 1225 rows
+(34 event rows carry no `event_type` — historical legacy rows, unchanged
+since fire 9). Product allowlist diff
+`af83a28e..HEAD -- task_router scripts tests data README.md pyproject.toml`
+is EMPTY (`product-delta.txt`); the graded install tree `71608737` stays
+authoritative.
+
+**Owner files untouched.** The six owner-ruling paths
+(`data/lifecycle.jsonl`, `data/state/seed_cache/manifest.json`,
+`data/tables/{model_perf,model_tier,models,providers}.jsonl`) stay modified
+and UNSTAGED, exactly as fire 9 left them — this fire never staged,
+reverted or committed them.
+
+**Install leg: covered, not silent.** Covered by the run-50 battery at
+`71608737` (fresh-install OK duckdb-2.0.1/pyyaml-6.0.4/task-router-0.3.0;
+tests `1 failed` [owned by `QA-TASKROUTER-14`], 958 passed, 10 skipped) on
+the empty product diff; no battery relaunched, no SKIPPED-install-bunker row.
+
+**AC pins re-derived live at `3e1cd3e9` (never inherited)** — all still open:
+`PERF-5` — `scripts/router_server.py:6128` still `timeout_s=10,`;
+`router_classify.py:312/319` still the 60 s env defaults; README still zero
+`ROUTER_CLASSIFIER_TIMEOUT_S` and zero `agent-class`; zero `PERF-5` hits in
+source. `TR-1000976681059314` — `README.md:339` still "live-tested
+2026-09-21". `TR-1000976681059311` — the COMMITTED tree still carries
+`xkiro plan "$200 coding", archive=false, valid_to=null` (the DROPPED ruling
+lives only in the working-tree copy; this fire's own first read took the
+ruling as landed from the working tree and was corrected before recording).
+`TR-1000976681059315` — `xkiro-2` archived 2026-11-16 with SEVEN
+unretired+unexpired child lanes by the resolver predicate
+(ling-3.1-flash/-1019, muse-spark-1.2/1.3/1.3-contributor/open, hy4) —
+larger than fire 9's "four premium children" figure; the predicate is named
+in the evidence so the difference is countable rather than a dispute.
+`QA-TASKROUTER-14` — `tests/test_metrics_endpoint.py:350` anchor unchanged.
+`TASKROUTER-DOGFOOD-1` — `scripts/router_ask.py:586` still constructs
+`RecallCache(ttl_s=ttl_s)` with ttl defaulting to 900 s, and the ask-config's
+`recall_ttl_s` is still parsed at `:135-143` and never threaded into the
+cache; `docs/configuration.md` still documents the 900 s default.
+Commands/outputs:
+`.coding-hermes/evidence/dogfood-20261201-03-03-09-fire10/ac-pins.txt`.
+
+**Performance.** Nothing re-measured — the product tree is byte-identical to
+run 51's numbers (`router_jev.py --text` 367.0 ms mean / cold import 37.8 ms /
+cache hit 32.7 ms); no number a user could feel, no PERF row. `PERF-5` stays
+the only perf work owed.
+
+**Rows filed by this fire: 0**; no row status changed by this fire.
+`boardctl validate` intentionally not re-run (no row appended; the standing
+legacy event-ordinal error baseline does not name this label and is never
+"fixed" to turn it green).
+
+**Run record:** DuckBrain namespace `task-router`, key
+`/dogfood/ticks/task-router/task-router-dogfood-2026-12-01-03-03-09-fire10`
+(record `cec87d6e-cb81-4ffa-9501-fae6b5491bfa`, partition
+`event/2026-12/`), verified by exact-key recall AND on-disk grep BEFORE
+this entry (key count 1, record-id count 1 in
+`~/duckbrain/namespaces/task-router/event/2026-12/current.jsonl`).
+
+**Verdict: PROVENANCE-CLEAN (records-only duplicate delivery); zero product
+rows.** No code, board-row status, visibility, permission or credential
+change. Left in the repo:
+`.coding-hermes/evidence/dogfood-20261201-03-03-09-fire10/` (`summary.txt`,
+`delivery-census.txt`, `product-delta.txt`, `ac-pins.txt`) and this entry.
