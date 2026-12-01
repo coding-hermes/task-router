@@ -1,0 +1,8 @@
+2026-12-01T17:23:26Z collect-start
+COLLECT-ADOPT reason=recent tick-death-orphan agent=5e8410f5 new_tick_pid=3446119
+EVIDENCE-DIR=/home/kara/.hermes/qa/evidence/task-router/qa-20261201T172326Z
+EVIDENCE-LOGS=/home/kara/.hermes/qa/evidence/task-router/qa-20261201T172326Z/logs
+EVIDENCE-SHA256=c90176887e54b20233867920828cf9baecda4cc7691b18ec2413414b3543923f EVIDENCE-ROWS=29
+→ QA collect complete — evidence: /tmp/bunker-qa-evidence-20261201T151343Z-1108121.jsonl
+COLLECTED agent=5e8410f5 rows=25 evidence=/tmp/bunker-qa-evidence-20261201T151343Z-1108121.jsonl
+2026-12-01T17:24:41Z collect-exit=0

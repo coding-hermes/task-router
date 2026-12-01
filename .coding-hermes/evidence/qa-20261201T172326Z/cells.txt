@@ -1,0 +1,31 @@
+target-binding	OK	target=task-router runner=task-router-qa repo=task-router identity_source=origin-remote remote=git@github.com:coding-hermes/task-router.git head=e1862d66e38d31bdbdc2dcb015b58684c8abcb43 evidence_project=task-router
+launch	OK	agent=5e8410f5 server=bunker-las-03 ttl=4h cpu= memory=default script_bytes=209335 — battery started detached (qa-run.sh); phase B: bunker-qa.sh collect --evidence /tmp/bunker-qa-evidence-20261201T151343Z-1108121.jsonl
+toolchain-bootstrap	OK	go 1.27.4 installed (discovered; ~/tools/go; floor=none ambient=absent installed=1.27.4)
+toolchain-bootstrap	OK	python venv ready + pytest (~/tools/venv)
+toolchain-bootstrap	OK	system gcc/g++ toolchain (~/tools/bin wrappers -> gcc/g++) — preferred over zig-cc for C++ cgo deps (MCP-008)
+toolchain-bootstrap	OK	make available (preinstalled) — GNU Make 4.4.1
+toolchain-bootstrap	OK	jq present (/usr/bin/jq)
+toolchain-bootstrap	OK	go+node ready
+fresh-install	OK	Successfully installed duckdb-2.0.1 pyyaml-6.0.4 task-router-0.3.0; no artifact expected for [pip install -e .[dev] 2>/dev/null || pip install -e .] — a compile/dependency-install leg ships code, not binaries (set QA_EXPECTED_ARTIFACT=<name> to assert one); ar
+lint	N/A	no supported lint trigger (declared linter, Makefile lint target, package lint script, ruff, or Go files)
+tests	FAIL	rc=1 cmd=[pytest -x -q] — …........... [ 29%]|.............................................................s.......... [ 31%]|........................................................................ [ 34%]|.............................................sss......
+docker_build	N/A	no Dockerfile trigger
+compose_config	N/A	no compose file trigger
+toolchain-bootstrap	OK	compose plugin installed (~/.docker/cli-plugins/docker-compose)
+toolchain-bootstrap	OK	buildx plugin installed (github.com/docker/buildx v0.39.1 334b63fe2bb0f0e89a8fd067704a0d113f57ec25)
+toolchain-bootstrap	OK	HARNESS-COMPOSE=ok (docker compose version passes)
+toolchain-bootstrap	OK	HARNESS_NODE=ok (node v22.23.4, npm 10.9.9)
+ci-pass	FAIL	native rc=1: FAILED tests/test_regression.py::test_seed_is_idempotent - subprocess.Timeout...| (act leg act_result=fail rc=1: [ci/test] | 54.14s call tests/test_seed_cache.py::test_derivation_is_idempotent_over_its_own_output|[ci/test] | 52.93s call tests/test
+ci-act	UNVERIFIED	act failed rc=1 act_result=fail: [ci/test] | 54.14s call tests/test_seed_cache.py::test_derivation_is_idempotent_over_its_own_output|[ci/test] | 52.93s call tests/test_tier_ladder_stability.py::test_quantile_path_would_move_other_models_so_the_pin_has_teeth|[c
+upgrade	N/A	no release tags in repo
+docker-deploy	SKIPPED	safety gate: controller is the live Hermes host; Compose lifecycle cells are forced off
+ui-probe	N/A	no web UI detected
+chaos-disconnect	UNVERIFIED	disconnect log lacks NETWORK_CUT_APPLIED or suite counts — the cut/result is unverified: FAILED tests/test_capabilities.py::test_seed_round_trips_capabilities_null_and_value !!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!! 1 fai
+chaos-shutdown	SKIPPED	safety gate: controller is the live Hermes host; Compose lifecycle cells are forced off
+chaos-corruption	INFO	text/append-log state ./data/catalogs/commandcode.json (referenced by ./scripts/fix_overlay_wipes_tr198.py); torn-line control: INFO — truncated ./data/catalogs/commandcode.json (referenced by ./scripts/fix_overlay_wipes_tr198.py): next start exited rc=2 but t
+chaos-resource	FAIL	rc=1 under the 3G cap with NO kill/OOM signature in the log (so the cap did not kill the runner — this is a suite result, not a cap artifact): what failed under the cap: packages=[tests/test_capabilities.py] tests=[tests/test_capabilities.py::test_seed_round_t
+chaos-errorpath	OK	clean error on missing config (rc=2)
+collect	OK	agent=5e8410f5 (bunker-las-03) — pulled=25 agent_lines=25 evidence row(s), merge-deduped by ts; evidence dir: /home/kara/.hermes/qa/evidence/task-router/qa-20261201T172326Z; evidence OUTSIDE the checkout: /tmp/bunker-qa-evidence-20261201T151343Z-1108121.jsonl;
+evidence-outside-repo	WARN	collect evidence /tmp/bunker-qa-evidence-20261201T151343Z-1108121.jsonl resolves outside the checkout /home/kara/.hermes/scripts — a closeout citing it cites a deletable path
+rows=29 parseable=29 malformed=0
+COUNTS: FAIL=3 INFO=1 N/A=5 OK=15 SKIPPED=2 UNVERIFIED=2 WARN=1
