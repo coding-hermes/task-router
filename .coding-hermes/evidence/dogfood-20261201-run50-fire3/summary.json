@@ -1,0 +1,43 @@
+{
+  "run": "task-router dogfood run 50, delivery 3",
+  "tick": "task-router-dogfood-2026-12-01-03-03-09",
+  "tested_commit": "d10918531291e99ab2ef8ec89afe5a7522739ae7",
+  "fresh_clone": "/home/kara/.hermes/cache/scratch/dogfood-run50-fire3/product",
+  "scratch_state": "/home/kara/.hermes/cache/scratch/dogfood-run50-fire3/state",
+  "finding_row": "TR-1000976681059315",
+  "verdict": "PROMISING-BUT-ROUGH (trust-scoped)",
+  "install_leg": {
+    "agent": "96af9a35",
+    "server": "bunker-mvp",
+    "launched_at": "2026-12-01T04:21:49Z",
+    "final_collect": "2026-12-01T05:25:44Z+ (24 rows synced)",
+    "fresh_install": "OK (duckdb-2.0.1 pyyaml-6.0.4 task-router-0.3.0)",
+    "toolchain_bootstrap": "OK (go 1.27.4, python 3.12 venv + pytest, gcc/g++, jq 1.8.2, node 22.15.0, compose/buildx)",
+    "tests": "FAIL (known QA-TASKROUTER-14: tests/test_metrics_endpoint.py.py:350 asserts _peer_is_loopback('::ffff:127.0.0.1') is True; 1 failed, 942 passed, 10 skipped in 626.87s)",
+    "ci_pass": "FAIL (same native failure + act leg timeout rc=124; QA-TASKROUTER-20-R2 owns the 2-core 3150-test budget)",
+    "ci_act": "UNVERIFIED (act timeout rc=124)",
+    "chaos_disconnect": "UNVERIFIED (known QA-TASKROUTER-10 / QA-TASKROUTER-16-R2 surface)",
+    "note": "No new install row was filed; every non-OK leg is an already-tracked owner."
+  },
+  "perf": {
+    "seed_cold_wall_s": 50.52,
+    "seed_maxrss_kb": 225196,
+    "spawn_cold_wall_s": 1.48,
+    "spawn_warm_mean_ms": 433.9,
+    "spawn_warm_stdev_ms": 65.9,
+    "outcomes_store_note": "scratch state carries an empty outcomes store; warm number is NOT a re-measurement of PERF-2"
+  },
+  "evidence_sha256": {
+    "install_bunker_jsonl": "6c814ac88dde11421f1525c591f65b32ce6e4aba4eba5c55a194b89a299700f9"
+  },
+  "evidence_files": [
+    "install-bunker.jsonl",
+    "xkiro2-provider.json",
+    "xkiro2-unretired-models.json",
+    "spawn-p0-fore.json",
+    "spawn-cold.json",
+    "estimate.json",
+    "validate.json",
+    "status.json"
+  ]
+}

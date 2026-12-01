@@ -64,9 +64,10 @@ No new PERF row was filed: no measured wait was user-feelable in a way not alrea
 - `fresh-install OK` — `Successfully installed duckdb-2.0.1 pyyaml-6.0.4 task-router-0.3.0`
 - toolchain bootstrap OK — Go 1.27.4, Python 3.12 venv + pytest, gcc/g++, jq 1.8.2, node 22.15.0, compose/buildx
 - `tests FAIL` — `pytest -x -q` stopped at `tests/test_metrics_endpoint.py:350`, the known CPython 3.12 `::ffff:127.0.0.1` loopback bug (`QA-TASKROUTER-14`): 1 failed, 942 passed, 10 skipped in 626.87 s
-- full non-`-x` suite and `act` CI replay were still running at evidence collection; their rows are in `install-bunker.jsonl`
+- `ci-pass FAIL` / `ci-act UNVERIFIED` — the same native failure, plus the act leg timing out at 1800 s; the 3150-test/2-core budget is `QA-TASKROUTER-20-R2`
+- `chaos-disconnect UNVERIFIED` — the known `QA-TASKROUTER-10` / `QA-TASKROUTER-16-R2` probe/verify surface
 
-This is an explicit, not silent, install outcome: the fresh install itself passed; the test failure is a previously filed environment defect, and the row cites it rather than creating a duplicate.
+This is an explicit, not silent, install outcome: the fresh install itself passed; all non-OK cells are previously filed battery owners, and the row cites each rather than creating a duplicate. The battery's final digest row `summary.json` and `install-bunker.jsonl` sha `6c814ac8…` are in this evidence directory.
 
 ## Errors hit by this dogfood (not product defects)
 

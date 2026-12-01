@@ -58,7 +58,7 @@ assert _peer_is_loopback("::ffff:127.0.0.1") is False
 1 failed, 942 passed, 10 skipped in 626.87s
 ```
 
-That is the CPython 3.12 patch-level loopback classification already on the board, not a new install defect. The full non-`-x` suite and the `act` CI replay were still running when this report was written; the collected evidence preserves their rows.
+That is the CPython 3.12 patch-level loopback classification already on the board, not a new install defect. The full battery also graded `ci-pass FAIL` (same native failure plus an `act` timeout at 1800 s) and `ci-act UNVERIFIED` — both owned by `QA-TASKROUTER-20-R2` (3150 tests at the observed rate cannot fit the 2-core act budget) — while `chaos-disconnect UNVERIFIED` is the known `QA-TASKROUTER-10` / `-16-R2` surface. No new battery row was filed.
 
 ## Friction a new user would hit
 
