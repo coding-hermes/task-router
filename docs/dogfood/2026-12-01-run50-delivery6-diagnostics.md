@@ -35,7 +35,7 @@ At the first probe the product tree was `fdcaaa33`; while the tick ran, `origin/
 ## Install batteries
 
 - `fdcaaa33` battery, agent `b9d9dc9b`, evidence `/tmp/bunker-qa-evidence-20261201T063546Z-939376.jsonl`: `target-binding OK` at `fdcaaa33`, `fresh-install OK`, `tests FAIL` with `1 failed, 942 passed, 10 skipped in 667.59s` and the known `test_peer_is_loopback_fails_closed` assertion. The 17-row capture is in the evidence dir as `battery-fdcaaa33.jsonl`.
-- `71608737` battery, agent `eee04b54`, evidence `/tmp/bunker-qa-evidence-20261201T070822Z-1950670.jsonl`: `target-binding OK` at `71608737`; launched detached after the product delta was detected. Its later cells are not claimed by this report until collected; the current-commit install is independently proven by the consumer arm.
+- `71608737` battery, agent `eee04b54`, evidence `/tmp/bunker-qa-evidence-20261201T070822Z-1950670.jsonl`: `target-binding OK` at `71608737`; `fresh-install OK` (`duckdb-2.0.1`, `pyyaml-6.0.4`, `task-router-0.3.0`); `tests FAIL rc=1` with **1 failed, 958 passed, 10 skipped in 680.24 s** at the same `QA-TASKROUTER-14` loopback assertion; `docker_build`/`compose_config` N/A by trigger absence. The current-commit install is independently proven by the consumer arm.
 
 ## How to re-run this surface
 

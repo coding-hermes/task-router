@@ -2095,21 +2095,25 @@ seed's `SEED CACHE MISS 73d6dddd0c98` + `entry rejected ... 8505e3b90c90 !=
 4d17881d95c2` is open `TR-1000976681059312`; the xkiro head/lanes are open
 `TR-1000976681059311` / `TR-1000976681059315`; the cold seed is `PERF-3`; the
 classifier-budget recipe is `PERF-5`. **Board rows filed: 0** — every observation
-is already owned, so a sibling row would be a duplicate. The board stays 615 rows
-/ 615 unique ids / 0 duplicate ids; `boardctl validate` remains the pre-existing
-`FAIL (465 error(s), 630 warning(s))`, all descending `events.jsonl` ordinals and
-none naming this fire.
+is already owned, so a sibling row would be a duplicate. At this fire's census the
+board was 615 rows / 615 unique ids / 0 duplicate ids; a concurrent run 51
+subsequently filed `TASKROUTER-DOGFOOD-1`, so the current board is 616 rows. This
+fire filed 0 rows. `boardctl validate` remains the pre-existing `FAIL (465
+error(s), 630 warning(s))`, all descending `events.jsonl` ordinals and none naming
+this fire.
 
-**Install leg at the changed commit is launched, and its install cell is green; its
-tests are not claimed.** Because `fdcaaa33` no longer matched the tree, a second
-battery was launched at `71608737`: `TARGET-BINDING verdict=bound`, `fresh-install
-OK` (`duckdb-2.0.1`, `pyyaml-6.0.4`, `task-router-0.3.0`), agent `eee04b54` @
-bunker-mvp, ttl 4h, evidence
-`/tmp/bunker-qa-evidence-20261201T070822Z-1950670.jsonl`. Its `tests` cell was still
-running when this entry was written (pytest process alive, >1,500 s elapsed under a
-second battery's load), so it is recorded as RUNNING, not as a pass. The current-
-commit install is independently proven by the consumer arm above. This entry does
-not need a SKIPPED-install-bunker row because the battery ran.
+**Install leg at the changed commit is terminal and not silent.** Because
+`fdcaaa33` no longer matched the tree, a second battery was launched at
+`71608737`: `TARGET-BINDING verdict=bound`, `fresh-install OK` (`duckdb-2.0.1`,
+`pyyaml-6.0.4`, `task-router-0.3.0`), agent `eee04b54` @ bunker-mvp, ttl 4h,
+evidence `/tmp/bunker-qa-evidence-20261201T070822Z-1950670.jsonl`. Its `tests`
+cell ended `FAIL rc=1` — **1 failed, 958 passed, 10 skipped in 680.24 s** — at the
+same known `tests/test_metrics_endpoint.py::test_peer_is_loopback_fails_closed`
+(`::ffff:127.0.0.1` False, CPython 3.12.3) owned by `QA-TASKROUTER-14`.
+`docker_build` / `compose_config` are N/A by trigger absence. The install cell ran,
+so no SKIPPED-install row is needed; the red is not refiled. The fresh consumer
+arm above independently proves the current commit installs and its 16 ask tests
+pass.
 
 **Left in the repo:** `docs/dogfood/2026-12-01-run50-delivery6-integration.md`,
 `docs/dogfood/2026-12-01-run50-delivery6-diagnostics.md`, the ask-loop section in

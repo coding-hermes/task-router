@@ -75,10 +75,10 @@ agent=eee04b54 @ bunker-mvp, ttl 4h
 evidence=/tmp/bunker-qa-evidence-20261201T070822Z-1950670.jsonl
 ```
 
-At report-write time it has `target-binding OK` and `launch OK`; the install/tests cells are still pending. This report does **not** claim a green current-HEAD battery. The fresh consumer arm above independently proves the current commit installs (`uv pip install -e .`) and that its 16 ask tests pass.
+At report-write time the current-commit battery has `target-binding OK`, `fresh-install OK` (`duckdb-2.0.1`, `pyyaml-6.0.4`, `task-router-0.3.0`), and `tests FAIL rc=1` — **1 failed, 958 passed, 10 skipped in 680.24 s**, the same `QA-TASKROUTER-14` loopback assertion. The fresh consumer arm above independently proves the current commit installs (`uv pip install -e .`) and that its 16 ask tests pass.
 
 ## Verdict
 
 **PROMISING-BUT-ROUGH, surface-scoped.** The consumer path works end to end at `71608737`: a clean archive installs, seeds in 67 s, validates 14/14, resolves a 77-hop chain from the seeded registry in sub-second time, and the new heuristic ask loop works without a key or network, with disk-backed caches that actually invalidate. The rough edges are inherited and named: the CPython 3.12 loopback red, the never-serving seed cache, the xkiro head/lanes, and the visible but inactive spawn ledger.
 
-No product code, board-row status, visibility, permission or credential changes. Evidence: `.coding-hermes/evidence/dogfood-20261201-run50-delivery6/` (`summary.json`, seed/validate/spawn/ask captures, two-process consumer JSON, board validate log, `battery-fdcaaa33.jsonl`). Rows cited, not duplicated: `QA-TASKROUTER-14`, `TR-1000976681059312`, `TR-1000976681059311`, `TR-1000976681059315`, `PERF-3`, `PERF-5`.
+No product code, board-row status, visibility, permission or credential changes. Evidence: `.coding-hermes/evidence/dogfood-20261201-run50-delivery6/` (`summary.json`, seed/validate/spawn/ask captures, two-process consumer JSON, board validate log, `battery-fdcaaa33.jsonl`). At this fire's census: 615 rows / 615 unique ids / 0 duplicate ids; a concurrent run 51 subsequently filed `TASKROUTER-DOGFOOD-1`, making the current board 616 rows. This fire filed 0 rows. Rows cited, not duplicated: `QA-TASKROUTER-14`, `TR-1000976681059312`, `TR-1000976681059311`, `TR-1000976681059315`, `PERF-3`, `PERF-5`.

@@ -77,13 +77,22 @@
       "server": "bunker-mvp",
       "evidence": "/tmp/bunker-qa-evidence-20261201T070822Z-1950670.jsonl",
       "target_binding": "OK head=716087372d3d253b8bdc66b37d4152a7e52f472b",
-      "status": "launched; collect pending at summary write"
+      "fresh_install": "OK task-router-0.3.0 (duckdb-2.0.1, pyyaml-6.0.4)",
+      "lint": "N/A (no trigger)",
+      "tests": "FAIL rc=1; 1 failed, 958 passed, 10 skipped in 680.24s; tests/test_metrics_endpoint.py::test_peer_is_loopback_fails_closed (::ffff:127.0.0.1 False) — known QA-TASKROUTER-14",
+      "docker_build": "N/A (no Dockerfile)",
+      "compose_config": "N/A (no compose file)",
+      "status": "tests FAIL on known QA-TASKROUTER-14; install cell OK"
     }
   },
   "board": {
-    "rows": 615,
-    "unique_ids": 615,
-    "duplicate_ids": 0,
+    "rows_at_this_fire_census": 615,
+    "unique_ids_at_this_fire_census": 615,
+    "duplicate_ids_at_this_fire_census": 0,
+    "rows_after_concurrent_run51": 616,
+    "new_rows_this_fire": 0,
+    "new_rows_by_concurrent_run51": 1,
+    "concurrent_run51_row": "TASKROUTER-DOGFOOD-1",
     "validate": "FAIL (465 errors, 630 warnings) — pre-existing descending event-id ordinals, none naming this fire",
     "new_rows": 0
   },
