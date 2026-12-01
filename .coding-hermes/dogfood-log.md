@@ -1799,3 +1799,86 @@ Tick `task-router-dogfood-2026-12-01-03-03-09`, tested commit `643e742a990074d6e
 **The defect (PERF-5, P2): on the README's documented upstream the classifier scorer can never classify.** The gateway's `/v1/models` serves exactly one id (`Hermes Agent`) and answers classify calls in ~40 s (agent-class pipeline); the boot self-check pings with a hardcoded `timeout_s=10` (`scripts/router_server.py:6128`) and times out on every start ("starting anyway (transient)"), and the per-request classify at `scripts/router_server.py:3655` runs two unlabeled default lanes of 60 s each (`scripts/router_classify.py:312/319`) before degrading: measured classifier arm 125.066 s (fresh server) / 86.9-121.2 s (repeats), every one ending `complexity_source=default` with `_router.degraded_wall_s=120.0`. The `ROUTER_CLASSIFIER_TIMEOUT_S` knob exists but the recipe never sets it. Filed `TR-1000976681059314` (P2, docs) for the recipe itself: the 2026-09-21 verified recipe's upstream is now agent-class, so every routed call bills ~47k injected input tokens regardless of prompt size (measured `$0.0024-$0.0075`/call) and takes 26.9-125.1 s — the `_router` cost figure is honest (`price_basis: public split`), the pairing is what should be disclosed. Neither finding is owned by an existing row (checked PERF-2/PERF-4/TR-320-323: different surfaces/mechanisms).
 
 **Verdict: PROMISING-BUT-ROUGH, surface-scoped.** The proxy contract is genuinely working software — honest metadata, working scorers, bounded ladders, real gates — and jev is the latency-safe scorer on any agent-class upstream; the rough edge is that the README's own recipe routes new users into the one scorer combination that cannot succeed on it. Zero product code, board-row status (beyond the two new pending rows), visibility, permission or credential changes; the six owner data files stayed modified and UNSTAGED. Left in the repo: `docs/dogfood/2026-12-01-run50-integration.md`, `docs/dogfood/2026-12-01-run50-diagnostics.md`, `.coding-hermes/evidence/dogfood-20261201-run50/` (full payloads, digests, server logs, validate.log, proxy-results.json fingerprint `adf5b058…`), a proxy/scorer section in `skills/task-router-usage/SKILL.md`, board rows `PERF-5` + `TR-1000976681059314` (appender: `APPENDED=2 PRIOR=610 TOTAL=612`; duplicate-id census 0; `boardctl validate` still FAIL 465/629 on pre-existing descending event ordinals, none naming the new rows). Memory key `/dogfood/ticks/task-router/task-router-dogfood-2026-12-01-03-03-09` (record id `2d747eb0-46e9-41e2-b36c-aa03e320e2eb`, verified present on disk before this entry was written).
+
+## Dogfood run 50, delivery 2 (2026-12-01) — provenance closeout, AC-pin decay, prior records pushed
+
+Scheduler tick `task-router-dogfood-2026-12-01-03-03-09`, second delivery of
+the same label. This is the records-only provenance closeout: delivery 1
+already completed a fresh documented product surface (the TR-067 classified
+proxy, above) and left no open product clause, so no product arm was re-run.
+
+**Census: 2 deliveries, one gateway session, no foreign owner.** Counted from
+the `agent.turn_context` family in `~/.hermes/logs/agent.log`/`.1` with
+`history=0` and the tick label: `2026-11-30 22:03:22,758` (seat glm-5.3-flash,
+delivery 1) and `2026-11-30 22:54:55,344` (seat deepseek-flash, delivery 2) —
+both in session `9b09a2e3-0929-499e-a398-8043ca1e30f7`. The shipped census
+script (`scripts/re-fire-census.py --repo /home/kara/task-router --tick
+<tick> --track PERF-5,TR-1000976681059314`, named flags) agrees: turn_context
+count 2, inbound family 0, larger family 2. The scheduler tick row is still
+`status=running` with `spawned_at 2026-11-30T22:03:09-05:00` and an empty
+`completed_at`; the re-dispatch engine is the close path, not this board.
+
+**Why no product arm.** `git diff 643e742a..a68f2be` (delivery 1's tree) names
+only `.coding-hermes/board/*`, `.coding-hermes/dogfood-log.md`,
+`.coding-hermes/evidence/*`, `docs/dogfood/*`, `skills/*` — a records-only
+delta over the tested commit; the product byte-tree is unchanged. Install leg
+stays inherited-covered by run 49 fire 1/2's terminal battery (agent
+`e4ba4967`, fresh-install OK): same reasoning delivery 1's entry already
+states, quoted rather than re-launched.
+
+**Sibling landed mid-fire; the prior records commit was re-bound, not forced.**
+The first push attempt of delivery 1's records commit `a68f2be` was rejected
+non-fast-forward: origin gained two QA-lane commits
+(`5a1c61b9 qa(task-router-qa): full clean-machine battery; file
+QA-TASKROUTER-28, annotate QA-TASKROUTER-7 + INT-CI-34` and `8b339bab fix(ci):
+ratchet usability baseline 164 -> 158 defects (INT-CI-34 red-fix)`, the latter
+touching only `.coding-hermes/board/*` + `data/state/usability-baseline.json`).
+The local records commit was rebased onto `origin/main` with
+`git rebase origin/main --autostash` (board merge driver: `613 rows (611 ours
++ 612 theirs, base 610)`; local main stayed 1 ahead / 0 behind). The re-bound
+records commit is `ea2eff4c27d6a9e293870d0ed4e292963d23cde0`, and its normal
+ff push printed verbatim:
+
+```
+CI GATE: ea2eff4c2 has no completed run (no runs found) — checking main tip 8b339bab2.
+CI GATE: 8b339bab2 has no completed run (1 run(s) in flight) — proceeding.
+board_commit_boundary_gate: OK (0 completion flip(s) in the diff, all evidence-bound; 0 off-vocabulary priority emission(s))
+=== inv4 (TR-362): diff gate 8b339bab2af3..ea2eff4c27d6 ===
+  PASS (0 routable perf-less lanes added/changed)
+To github.com:coding-hermes/task-router.git
+   8b339bab..ea2eff4c  main -> main
+```
+
+Post-push: local `HEAD` = `origin/main` = `ea2eff4c27d6a9e293870d0ed4e292963d23cde0`,
+`rev-list --left-right --count HEAD...origin/main` = `0 0`. No
+`ALLOW_RED_PUSH`, no `--no-verify`, no force; and the gate's own wording is
+quoted as printed — a gate that *proceeds while a run is still in flight*
+remains an operator-facing risk, not a green CI claim.
+
+**AC-pin decay: every pin intact, zero new rows.**
+- `PERF-5` (pending P2): `scripts/router_server.py` boot self-check still
+  passes the literal `timeout_s=10` at `:6128`; `scripts/router_classify.py`
+  still defaults both primary and fallback lanes to 60 s at `:312`/`:319`;
+  README still has no `ROUTER_CLASSIFIER_TIMEOUT_S` mention (grep exit 1);
+  evidence fingerprint `adf5b058…` byte-matches `proxy-results.json`. LIVE.
+- `TR-1000976681059314` (pending P2): README line 339 still reads
+  `### Verified recipe (live-tested 2026-09-21 on :9391, real requests)` and
+  still discloses neither the agent-class upstream nor the token/latency cost.
+  LIVE.
+- `ci-act` remains UNVERIFIED at execution (runtime budget, unchanged by any
+  product delta); `QA-TASKROUTER-14` remains open and unreproduced here.
+
+Board stays healthy after the merged rebase: `tasks.jsonl` now 613 rows, 613
+distinct ids, 0 duplicate ids; `PERF-5` and `TR-1000976681059314` both still
+`pending`. Zero product code, board-row status, visibility, permission or
+credential changes; the six owner data files (`data/lifecycle.jsonl`,
+`data/state/seed_cache/manifest.json`,
+`data/tables/{model_perf,model_tier,models,providers}.jsonl`) stayed modified
+and UNSTAGED. This delivery leaves:
+`.coding-hermes/evidence/dogfood-20261201-run50-fire2/` (`summary.json`,
+`decay-notes.txt`), `decay-notes.txt` anchored to the AC rows, and the child
+memory key `/dogfood/ticks/task-router/task-router-dogfood-2026-12-01-03-03-09-fire2`
+(record id `08997dbb-7ce0-4188-a783-786b5460640e`, verified on disk
+(`event/2026-11/current.jsonl`) before this entry was written). The delivery's
+own records commit follows this entry and is pushed with the same gate
+evidence in its own push note.

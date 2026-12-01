@@ -1,0 +1,81 @@
+{
+  "tick": "task-router-dogfood-2026-12-01-03-03-09",
+  "delivery_ordinal": 2,
+  "mode": "records-only provenance + AC-pin decay",
+  "generated_at": "2026-12-01T04:00:00Z",
+  "dispatch_census": {
+    "source": "~/.hermes/logs/agent.log agent.turn_context lines with history=0 and the tick label, re-derived by grep -h -a over agent.log + agent.log.1",
+    "turn_context_deliveries": [
+      "2026-11-30 22:03:22,758 model=glm-5.3-flash provider=custom session=9b09a2e3-0929-499e-a398-8043ca1e30f7",
+      "2026-11-30 22:54:55,344 model=deepseek-flash provider=custom session=9b09a2e3-0929-499e-a398-8043ca1e30f7"
+    ],
+    "unique_timestamps": 2,
+    "inbound_family_unique_timestamps": 0,
+    "delivery_count_larger_family": 2,
+    "gateway_session": "9b09a2e3-0929-499e-a398-8043ca1e30f7",
+    "foreign_owner": "none (all deliveries are this tick's own gateway session; re-fire-census.py reported the same 2-delivery count)",
+    "scheduler_tick_row": "status=running, spawned_at 2026-11-30T22:03:09-05:00, completed_at empty (dispatch is re-firing; scheduler/gateway close path is the engine, quoted at delivery 0 telemetry)"
+  },
+  "prior_fire": {
+    "ordinal": 1,
+    "seat": "glm-5.3-flash",
+    "tested_commit": "643e742a990074d6e0d466801b6f7a2e5caaf5c2",
+    "records_commit": "a68f2be5ed10d1b4df7489e50882ee9bcbf16f3d",
+    "surfaces_walked": "TR-067 classified proxy: chat/completions + /v1/responses mirror, x-router-scorer jev vs classifier, x-router-max-hops, ROUTER_EMPTY_MATRIX_PROFILE=P7_MOCK degrade, ROUTER_PROXY_AUTH=passthrough invalid credential, gate exclusion honesty, breaker persistence across restarts",
+    "rows_filed": ["PERF-5", "TR-1000976681059314"],
+    "memory_key": "/dogfood/ticks/task-router/task-router-dogfood-2026-12-01-03-03-09",
+    "memory_record_id": "2d747eb0-46e9-41e2-b36c-aa03e320e2eb",
+    "memory_on_disk": "verified by exact-key recall (1 hit) before delivery 2 began; record id greps 1 in ~/duckbrain/namespaces/task-router/event/2026-11/current.jsonl"
+  },
+  "product_delta": {
+    "base_commit": "643e742a990074d6e0d466801b6f7a2e5caaf5c2",
+    "head_at_census": "a68f2be5ed10d1b4df7489e50882ee9bcbf16f3d",
+    "origin_main_at_fetch": "643e742a990074d6e0d466801b6f7a2e5caaf5c2",
+    "product_paths_allowlist_excluded": [
+      ".coding-hermes/board/*",
+      ".coding-hermes/dogfood-log.md",
+      ".coding-hermes/evidence/*",
+      "docs/dogfood/*",
+      "skills/*"
+    ],
+    "product_code_delta": "zero (git diff 643e742a..a68f2be names only the five record path families; scripts/, data/, tests/, docs/ product surface untouched)",
+    "consequence": "fire 1 completed this tick's fresh product arm; delivery 2 runs no new product arm and reuses the same scratch consumer class"
+  },
+  "install_leg": {
+    "status": "inherited, not silent",
+    "evidence": "run 49 fire 1/2's terminal battery (agent e4ba4967, fresh-install OK; repo-snapshot sha256 02692d57...)",
+    "reason": "product tree byte-identical since run 49's tested commit; run 50 fire 1 (also this tick) inherited it and left the same verdict",
+    "skipped_install_row": "not owed"
+  },
+  "board_state_at_delivery_2": {
+    "tasks_jsonl": "612 rows, 612 distinct ids, 0 duplicate ids (jq -s census)",
+    "events_jsonl": "1219 rows",
+    "tracked_rows": [
+      {"id": "PERF-5", "status": "pending", "priority": "P2"},
+      {"id": "TR-1000976681059314", "status": "pending", "priority": "P2"}
+    ],
+    "board_validate_baseline": "standing FAIL 465 errors / 629 warnings on pre-existing descending legacy event ordinals (committed .coding-hermes/evidence/dogfood-20261201-run50/validate.log); no error names PERF-5 or TR-1000976681059314"
+  },
+  "ac_pin_decay": {
+    "PERF-5": {
+      "anchor_router_server_boot": "scripts/router_server.py contains the classify self-check call with a literal timeout_s=10 at the row's cited site (HEAD show lines 6120-6140 verified; 'starting anyway (transient)' branch unchanged)",
+      "anchor_classify_lanes": "scripts/router_classify.py lane table still defaults ROUTER_CLASSIFIER_TIMEOUT_S to 60.0 and the fallback lane to 60.0 (shown lines 300-330)",
+      "anchor_readme_missing_knob": "grep README.md for ROUTER_CLASSIFIER_TIMEOUT_S exits 1 (no mention)",
+      "evidence_fingerprint": "proxy-results.json sha256 adf5b058c1ba22d72f51b280c70daed088c355034d445e0e5633c48023297985 matches the row's detail fingerprint byte-for-byte",
+      "verdict": "LIVE/pending; premise intact"
+    },
+    "TR-1000976681059314": {
+      "anchor_readme_recipe": "README.md line 339 still reads '### Verified recipe (live-tested 2026-09-21 on :9391, real requests)' and still pins http://127.0.0.1:8642 for both mirror and classifier without disclosing the agent-class upstream",
+      "verdict": "LIVE/pending; premise intact"
+    },
+    "other_open_rows": {
+      "ci-act": "UNVERIFIED at execution by run 49 fire 7 (full pytest suite + guard re-run ~917s each against a 75-min cap on a load-heavy host)",
+      "QA-TASKROUTER-14": "open, not reproduced; premise is CPython-3.12.3 loopback-specific and this host is 3.14.9"
+    }
+  },
+  "open_clauses": [
+    "ci-act execution remains unverified (runtime budget only, not workflow structure)",
+    "QA-TASKROUTER-14 remains open and unreproduced on this host"
+  ],
+  "verdict": "PROVENANCE-CLEAN, zero new rows filed"
+}

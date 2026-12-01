@@ -1,0 +1,34 @@
+AC-PIN DECAY RE-DERIVATION — tick task-router-dogfood-2026-12-01-03-03-09, delivery 2
+tested HEAD a68f2be5ed10d1b4df7489e50882ee9bcbf16f3d (records-only descendant of 643e742a990074d6e0d466801b6f7a2e5caaf5c2)
+
+PERF-5 (pending P2)
+- `git show HEAD:scripts/router_server.py | sed -n '6120,6140p'` shows the boot
+  self-check calling `_rc.classify("ping", ..., timeout_s=10)` with the literal
+  hardcoded budget and the "starting anyway (transient)" degrade branch —
+  anchor scripts/router_server.py:6128 INTACT.
+- `git show HEAD:scripts/router_classify.py | sed -n '300,330p'` shows both
+  classifier lanes with `_env_float('ROUTER_CLASSIFIER_TIMEOUT_S', 60.0)` and
+  `_env_float('ROUTER_CLASSIFIER_FALLBACK_TIMEOUT_S', 60.0)` — anchors
+  scripts/router_classify.py:312 and :319 INTACT (the recipe never sets either).
+- `grep -n -F ROUTER_CLASSIFIER_TIMEOUT_S README.md` -> exit 1, no match: the
+  documented recipe still does not name the budget knob (AC 4 unmet at HEAD).
+- evidence fingerprint: `sha256sum .coding-hermes/evidence/dogfood-20261201-run50/proxy-results.json`
+  -> adf5b058c1ba22d72f51b280c70daed088c355034d445e0e5633c48023297985 (matches
+  the row detail fingerprint exactly; byte-live).
+
+TR-1000976681059314 (pending P2)
+- `grep -n -F 'Verified recipe (live-tested 2026-09-21' README.md` -> line 339,
+  heading unchanged; the recipe still points ROUTER_PROXY_UPSTREAM and the
+  classifier at the same agent-class gateway (127.0.0.1:8642) with no
+  upstream-class/tokens disclosure. Premise INTACT at HEAD.
+
+Rows the tick filed earlier but whose work is not this delivery's product arm:
+- ci-act: execution still UNVERIFIED (run-49 fire-7 narrowing stands: full suite
+  + guard re-run ~917 s each, host runtime budget was the blocker).
+- QA-TASKROUTER-14: still open; not reproduced here (this host is CPython
+  3.14.9, the row premise is 3.12.3 loopback-specific).
+
+Rig disclosure: no code was read as substitution for use — zero product probes
+were run at all; every anchor above is a committed-tree text/fingerprint check
+because delivery 1 already completed the fresh product surface and the product
+delta is records-only.
