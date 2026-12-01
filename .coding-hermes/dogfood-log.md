@@ -2100,14 +2100,16 @@ is already owned, so a sibling row would be a duplicate. The board stays 615 row
 `FAIL (465 error(s), 630 warning(s))`, all descending `events.jsonl` ordinals and
 none naming this fire.
 
-**Install leg at the changed commit is launched, not claimed green.** Because
-`fdcaaa33` no longer matched the tree, a second battery was launched at
-`71608737`: `TARGET-BINDING verdict=bound`, agent `eee04b54` @ bunker-mvp, ttl 4h,
-evidence `/tmp/bunker-qa-evidence-20261201T070822Z-1950670.jsonl`. At entry time
-it has `target-binding OK` + `launch OK` and the remaining cells are pending; the
-current-commit install is independently proven by the consumer arm above. This
-entry does not turn a pending battery into a pass, and does not need a
-SKIPPED-install-bunker row because the battery ran.
+**Install leg at the changed commit is launched, and its install cell is green; its
+tests are not claimed.** Because `fdcaaa33` no longer matched the tree, a second
+battery was launched at `71608737`: `TARGET-BINDING verdict=bound`, `fresh-install
+OK` (`duckdb-2.0.1`, `pyyaml-6.0.4`, `task-router-0.3.0`), agent `eee04b54` @
+bunker-mvp, ttl 4h, evidence
+`/tmp/bunker-qa-evidence-20261201T070822Z-1950670.jsonl`. Its `tests` cell was still
+running when this entry was written (pytest process alive, >1,500 s elapsed under a
+second battery's load), so it is recorded as RUNNING, not as a pass. The current-
+commit install is independently proven by the consumer arm above. This entry does
+not need a SKIPPED-install-bunker row because the battery ran.
 
 **Left in the repo:** `docs/dogfood/2026-12-01-run50-delivery6-integration.md`,
 `docs/dogfood/2026-12-01-run50-delivery6-diagnostics.md`, the ask-loop section in
@@ -2154,8 +2156,11 @@ by the preceding fire at 07:08:22Z (`target-binding OK` at `71608737`, agent
 `eee04b54` @ bunker-mvp, ttl 4h). This fire collected its JSONL rather than
 relaunching: `fresh-install OK` (`duckdb-2.0.1`, `pyyaml-6.0.4`,
 `task-router-0.3.0`; artifact `/home/bunker-eee04b54/tools/venv/bin/router`), `lint
-N/A`. The later test/chaos cells were pending at collection and are **not claimed
-green**. No SKIPPED-install row is needed because the install cell ran.
+N/A`. Its test cell is **not green**: `1 failed, 958 passed, 10 skipped in 680.24 s`
+at the known CPython loopback assertion
+(`tests/test_metrics_endpoint.py::test_peer_is_loopback_fails_closed`), already owned
+by `QA-TASKROUTER-14`; docker/compose are N/A by trigger absence. The install cell
+ran, so no SKIPPED-install row is needed, and the test red is not refiled.
 
 **Left in the repo:** `docs/dogfood/2026-12-01-run51-integration.md`,
 `docs/dogfood/2026-12-01-run51-diagnostics.md`, the known-bug warning in

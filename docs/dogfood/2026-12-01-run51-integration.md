@@ -70,10 +70,12 @@ target-binding OK head=716087372d3d253b8bdc66b37d4152a7e52f472b
 launch OK agent=eee04b54 server=bunker-mvp ttl=4h
 fresh-install OK: duckdb-2.0.1, pyyaml-6.0.4, task-router-0.3.0
 artifact: /home/bunker-eee04b54/tools/venv/bin/router
-lint N/A (no lint trigger)
+tests FAIL rc=1: 1 failed, 958 passed, 10 skipped in 680.24 s
+  tests/test_metrics_endpoint.py::test_peer_is_loopback_fails_closed
+lint N/A (no lint trigger); docker_build/compose_config N/A (no triggers)
 ```
 
-This proves the current commit installs on a fresh bunker. It does **not** claim the later test/chaos cells: they were pending at collection time. The independent clean worktree install above is the controller-side install proof.
+This proves the current commit installs on a fresh bunker. It does **not** claim a green battery: the single test failure is the known CPython-patch loopback assertion already owned by `QA-TASKROUTER-14`, not a new finding and not a pass. The independent clean worktree install above is the controller-side install proof.
 
 ## Verdict
 

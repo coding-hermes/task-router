@@ -40,7 +40,7 @@ The fix direction is small: call `load_config()` in `recall()` when `cache` is a
 2. **No `router ask` subcommand.** `router --help` has 27 commands, none named `ask`; use the scripts directly.
 3. **Direct `recall()` signature.** `recall(text, provider, corpus_version=..., cache=...)` — passing the version positionally as the provider raises `TypeError: got multiple values for argument 'provider'`.
 4. **Explicit TTL differs from configured TTL.** Any probe that constructs `RecallCache(ttl_s=...)` proves the TTL algorithm and says nothing about the config contract.
-5. **The install battery was inherited.** The current-commit battery had already been launched by the preceding fire at 07:08:22Z; this fire copied its JSONL into `install-bunker.jsonl` rather than relaunching. Fresh-install is OK; the later test/chaos cells were pending at collection, so they are not claimed.
+5. **The install battery was inherited and its test cell is red.** The current-commit battery had already been launched by the preceding fire at 07:08:22Z; this fire copied its final JSONL into `install-bunker.jsonl` rather than relaunching. `fresh-install` is OK; `tests` ended `1 failed, 958 passed, 10 skipped in 680.24 s` at `test_peer_is_loopback_fails_closed` (`::ffff:127.0.0.1` → False on the agent's CPython 3.12), the known `QA-TASKROUTER-14`; docker/compose/lint are N/A by trigger absence. Do not read the collected artifacts as a "green battery" or as a new regression.
 
 ## Board validation baseline
 
