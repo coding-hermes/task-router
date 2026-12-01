@@ -1,0 +1,24 @@
+{"category": "code_gen", "keywords": ["implement", "add", "build", "write", "create", "feature", "endpoint"], "weight": 1.0}
+{"category": "debug", "keywords": ["debug", "bug", "error", "traceback", "failing", "fails", "crash", "regression", "flaky"], "weight": 2.0}
+{"category": "test", "keywords": ["test", "tests", "pytest", "assert", "coverage", "suite", "fixture"], "weight": 2.0}
+{"category": "refactor", "keywords": ["refactor", "rename", "extract", "restructure", "cleanup", "migrate", "migration"], "weight": 2.0}
+{"category": "reasoning", "keywords": ["why", "design", "tradeoff", "architecture", "decision", "strategy", "invariant"], "weight": 1.0}
+{"category": "agent_tick", "keywords": ["tick", "cron", "scheduler", "lane", "heartbeat"], "weight": 1.0}
+{"category": "delegation", "keywords": ["delegate", "worker", "workers", "subagent", "handoff", "foreman", "supervisor"], "weight": 1.0}
+{"category": "guard", "keywords": ["gate", "hook", "guard", "lint", "ruleset", "enforcement", "pre-commit"], "weight": 1.0}
+{"category": "review", "keywords": ["review", "audit", "verify", "verifies", "verification", "verdict", "criteria", "checks"], "weight": 1.0}
+{"category": "spec_docs", "keywords": ["spec", "requirement", "acceptance", "contract"], "weight": 1.0}
+{"category": "schema", "keywords": ["schema", "table", "column", "jsonl", "sql", "duckdb", "index"], "weight": 1.0}
+{"category": "security", "keywords": ["secret", "credential", "injection", "auth", "cve", "token", "sandbox"], "weight": 2.0}
+{"category": "terminal", "keywords": ["shell", "bash", "cli", "command", "terminal", "stdout"], "weight": 1.0}
+{"category": "tool_use", "keywords": ["tool", "tools", "mcp", "api", "endpoint", "client"], "weight": 1.0}
+{"category": "ui_frontend", "keywords": ["ui", "page", "component", "css", "frontend", "browser"], "weight": 1.0}
+{"category": "vision", "keywords": ["image", "screenshot", "vision", "pixel", "ocr"], "weight": 1.0}
+{"category": "e2e_vision", "keywords": ["e2e", "end-to-end", "playwright", "visual", "screenshot"], "weight": 1.0}
+{"category": "creative", "keywords": ["story", "narrative", "poem", "voice", "brand", "tone"], "weight": 1.0}
+{"category": "long_doc", "keywords": ["document", "handbook", "chapter", "report", "essay", "readme"], "weight": 1.0}
+{"category": "long_horizon", "keywords": ["roadmap", "phase", "milestone", "weeks", "quarter"], "weight": 1.0}
+{"category": "math", "keywords": ["formula", "proof", "equation", "probability", "statistics", "matrix"], "weight": 2.0}
+{"category": "mechanical", "keywords": ["format", "boilerplate", "mass edit", "renumber"], "weight": 0.5}
+{"category": "mock", "keywords": ["mock", "stub", "fake", "fixture", "seed"], "weight": 1.0}
+{"category": "multilingual", "keywords": ["translate", "translation", "spanish", "locale", "language"], "weight": 1.0}

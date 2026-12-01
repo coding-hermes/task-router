@@ -93,6 +93,38 @@ structured/thinking rung is recorded in classifier call metadata when available.
 
 ---
 
+## Ask loop (AUG-SURGERY-1)
+
+The CHD surgery loop asks the router "how hard is this?" before every ask. JEV
+is the DEFAULT generator; the generator is selected by **config**, so the loop
+still answers when JEV is unavailable or unwanted (no key, no HTTP round-trip).
+With none of these keys set, behavior is unchanged. All three are optional.
+
+| Variable | Used by | Effect | Default |
+|---|---|---|---|
+| `ROUTER_ASK_GENERATOR` | `router_ask.py`, `router_jev.py` | Which generator answers: `jev` (default) or `heuristic` (deterministic, no network, no key). Outranks the config file. An unknown value raises `ValueError` — a typo never falls back silently to paying JEV. | `jev` |
+| `ROUTER_ASK_CONFIG` | `router_ask.py` | Path to the optional JSON ask config (`{"generator": "heuristic", "recall_ttl_s": 900}`). A file that exists but cannot be parsed is reported in the result's `problems`, never silently treated as unset. | `data/classifier/ask-config.json` (absent by default) |
+| `ROUTER_ASK_STATE_DIR` | `router_ask.py` | Root for the ask-loop corpus and both caches. Falls back to `ROUTER_STATE_DIR`, then `~/.hermes/model-router`. | `$ROUTER_STATE_DIR/ask` |
+
+Caches (append-only JSONL under that root, torn lines skipped):
+
+* `candidates.jsonl` — generated candidates keyed
+  `(namespace, project, corpus state hash)`. The hash is content-addressed over
+  the project's ask corpus, so an unchanged corpus is a cache hit and a decision
+  write invalidates by construction. One live entry per `(namespace, project)`;
+  stale-hash entries are evicted.
+* `recall-cache.jsonl` — embedding-provider results keyed
+  `(query, corpus version)` with a TTL (`recall_ttl_s`, default 900s). The ~20s
+  round-trip is paid once per distinct query, not once per ask or per process.
+
+The heuristic's per-category keyword pressure is DATA
+(`data/classifier/ask-heuristic.jsonl`) and its severity bands are the same
+`data/classifier/jev-bands.jsonl` file JEV uses — retune the data, not the code.
+The heuristic labels itself `scorer: heuristic` and reports `cost: null`: it is
+an estimate, not a model read of the task.
+
+---
+
 ## Proxy
 
 ### Proxy endpoints
