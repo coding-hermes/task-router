@@ -133,7 +133,7 @@ def test_spawn_resolves_normally_despite_many_in_flight(tmp_path):
     # hermetic head is xkiro/openai/gpt-6-luna (identical on host and CI; 2026-11-09 generation
     # refresh moved the head off the retired gpt-5.6-terra). In-flight rows
     # must target the head lane.
-    head_lane = ("xkiro", "openai/gpt-6-luna")
+    head_lane = ("opencode-go", "deepseek-flash")  # 2026-12-01: xkiro provider retired 2026-11-30 (providers.xkiro archive=true valid_to=2026-11-30) and the 14 orphan live model lanes the sweep missed were archived 2026-12-01; heads re-derived per the 09-18 golden-head law (dead head -> next cheapest acceptable lane). hermetic head is now opencode-go/deepseek-flash; in-flight rows target the head lane.
     with open(env["LEDGER_FILE"], "a") as f:
         for i in range(99):
             row = {"ts": datetime.datetime.now(datetime.timezone.utc).isoformat(),
@@ -187,16 +187,20 @@ def test_soft_gate_default_off_does_not_exclude_busy_models(tmp_path):
     its configured limit, that model is still resolved (gate off)."""
     tables = _load_tables()
     provs = _open_providers(tables)
-    # Only leave xkiro open; gate all others so the head must be the
+    # Leave only opencode-go open; gate all others so the head must be the
     # provider's cheapest test-eligible lane if it is not excluded by the
-    # (disabled) soft gate. 2026-10-04: after the xkiro seat retirement
-    # (gpt-5.6-luna valid_to 2026-10-03) that head is z-ai/glm-5.3-flash,
-    # matching the golden fixed-point fixture.
+    # (disabled) soft gate. 2026-12-01: xkiro retired 2026-11-30 (provider row
+    # archived; the 14 orphan live lanes archived 2026-12-01). opencode-go is
+    # the open provider because the policy gate FAILS CLOSED on providers
+    # absent from quota-state.json (deepseek-duckbrain-sync is lane-only, so
+    # opening it alone yields head None) and its lanes clear P1_CODING.
     for p in provs:
-        if p != "xkiro":
+        if p != "opencode-go":
             provs[p] = {"status": "gated", "reason": "gate-off-test"}
+    # 2026-12-01: xkiro provider retired 2026-11-30 (providers.xkiro archive=true valid_to=2026-11-30) and the 14 orphan live model lanes the sweep missed were archived 2026-12-01; heads re-derived per the 09-18 golden-head law (dead head -> next cheapest acceptable lane). the open provider is deepseek-duckbrain-sync (xkiro retired 11-30);
+    # the head must be the provider's cheapest live lane if not excluded by the (disabled) soft gate.
     qdoc = {"updated": "test", "providers": provs,
-            "models": {"xkiro/openai/gpt-6-luna": {"concurrency_limit": 5}}}
+            "models": {"opencode-go/deepseek-flash": {"concurrency_limit": 5}}}
     d = tmp_path / "state"
     d.mkdir(exist_ok=True)
     json.dump(qdoc, open(d / "quota-state.json", "w"))
@@ -208,8 +212,8 @@ def test_soft_gate_default_off_does_not_exclude_busy_models(tmp_path):
     with open(env["LEDGER_FILE"], "a") as f:
         for i in range(5):
             row = {"ts": datetime.datetime.now(datetime.timezone.utc).isoformat(),
-                   "trace_id": f"tr-limit-{i}", "provider": "xkiro",
-                   "model": "openai/gpt-6-luna", "outcome": "started"}
+                   "trace_id": f"tr-limit-{i}", "provider": "opencode-go",
+                   "model": "deepseek-flash", "outcome": "started"}
             f.write(json.dumps(row) + "\n")
 
     p = _run(SCRIPT, "coding-hermes-scheduler", "--format", "json", env_extra=env)
@@ -218,7 +222,7 @@ def test_soft_gate_default_off_does_not_exclude_busy_models(tmp_path):
     assert data.get("error") is None, data.get("error")
     assert data["head"] is not None
     # 2026-11-09 generation refresh: hermetic head moved off the retired gpt-5.6-terra
-    assert (data["head"]["provider"], data["head"]["model"]) == ("xkiro", "openai/gpt-6-luna")
+    assert (data["head"]["provider"], data["head"]["model"]) == ("opencode-go", "deepseek-flash")
 
 
 def test_soft_gate_on_excludes_busy_models(tmp_path):

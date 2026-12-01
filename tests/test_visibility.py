@@ -174,7 +174,7 @@ def test_corrupt_registry_source_fallback_and_warning(monkeypatch, tmp_path):
     # the fallback data is the committed registry — head must match the
     # golden fixed-point head for this profile (same tables as registry.json)
     # 2026-11-09 xkiro generation refresh: head moved gpt-5.6-terra (retired) -> gpt-6-luna
-    assert _pair(r["head"]) == "xkiro/openai/gpt-6-luna"
+    assert _pair(r["head"]) == "opencode-go/deepseek-flash"  # 2026-12-01: xkiro provider retired 2026-11-30 (providers.xkiro archive=true valid_to=2026-11-30) and the 14 orphan live model lanes the sweep missed were archived 2026-12-01; heads re-derived per the 09-18 golden-head law (dead head -> next cheapest acceptable lane).
     # 2026-11-02 (INT-CI-16): hermetic golden — _resolve pins ROUTING_AVERAGES_FILE to an absent
     # tmp path, so the TR-354 outcome floor is inert in this fixture (0 known outcomes = pass).
     # The 11-01 commandcode-2 golden encoded host-live outcomes leakage (repo data/state/
@@ -215,7 +215,7 @@ def test_missing_health_state_reported_false(monkeypatch, tmp_path):
     # gate — the chain still resolves to the healthy head
     assert r["head"] is not None
     # 2026-11-09 xkiro generation refresh: head moved gpt-5.6-terra (retired) -> gpt-6-luna
-    assert _pair(r["head"]) == "xkiro/openai/gpt-6-luna"
+    assert _pair(r["head"]) == "opencode-go/deepseek-flash"  # 2026-12-01: xkiro provider retired 2026-11-30 (providers.xkiro archive=true valid_to=2026-11-30) and the 14 orphan live model lanes the sweep missed were archived 2026-12-01; heads re-derived per the 09-18 golden-head law (dead head -> next cheapest acceptable lane).
     # 2026-11-02 (INT-CI-16): hermetic golden — _resolve pins ROUTING_AVERAGES_FILE to an absent
     # tmp path, so the TR-354 outcome floor is inert in this fixture (0 known outcomes = pass).
     # The 11-01 commandcode-2 golden encoded host-live outcomes leakage (repo data/state/

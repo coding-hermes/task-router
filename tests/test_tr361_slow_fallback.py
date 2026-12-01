@@ -48,7 +48,7 @@ UNSAT_MATRIX = {'math': 5, 'security': 5}
 
 #: The order-1 always-run lane (data/tables/fallback_lanes.jsonl) — the head
 #: in every all-slow scenario, unchanged by this fix.
-DEGRADED_HEAD = ('xkiro', 'openai/gpt-6.1-terra')  # 2026-11-09 generation refresh: fallback order-1 retargeted gpt-5.6-terra (retired) -> gpt-6.1-terra
+DEGRADED_HEAD = ("opencode-go", "glm-5.3-flash")  # 2026-12-01: xkiro provider retired 2026-11-30 (providers.xkiro archive=true valid_to=2026-11-30) and the 14 orphan live model lanes the sweep missed were archived 2026-12-01; heads re-derived per the 09-18 golden-head law (dead head -> next cheapest acceptable lane). the degraded always-run head is now opencode-go/glm-5.3-flash.  # 2026-11-09 generation refresh: fallback order-1 retargeted gpt-5.6-terra (retired) -> gpt-6.1-terra
 
 
 def _committed_tables():

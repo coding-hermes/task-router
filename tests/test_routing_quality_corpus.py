@@ -284,6 +284,9 @@ class CorpusRunner:
 # values are the BASELINE RUN pinned in the module docstring.
 # ---------------------------------------------------------------------------
 CASES = [
+    # 2026-12-01: xkiro provider retired 2026-11-30 (providers.xkiro archive=true valid_to=2026-11-30) and the 14 orphan live model lanes the sweep missed were archived 2026-12-01; heads re-derived per the 09-18 golden-head law (dead head -> next cheapest acceptable lane).
+    # (heads re-pinned 2026-12-01 across all cases below; prices re-pinned from the same
+    #  run's hermetic resolve output).
     # --- the 11 declared profiles, exactly as task_profiles.jsonl names them ---
     {
         'id': 'profile/P0_FORE', 'kind': 'eligible',
@@ -300,8 +303,8 @@ CASES = [
                 # cheapest acceptable lane takes the head (09-18 golden-head law).
             # INT-CI-26 (2026-11-13): reverted to the golden head — TR-403's
             # effort re-pin rested on a degenerate ladder (see module docstring).
-            'head': ['xkiro', 'openai/gpt-6-luna'],
-            'head_usd_1m': 0.116,
+            'head': ['zai-glm', 'glm-5.3-flash'],
+            'head_usd_1m': 0.082,
             'must_include': [['commandcode', 'Qwen/Qwen3.8-27B'],
                              ['commandcode', 'google/gemini-3.8-flash']],
             'must_exclude': [['clinepass', 'dots-3-note-preview:free'],
@@ -318,8 +321,8 @@ CASES = [
             # 5.6 lane); head is the cheapest refactor-clearing plan lane gpt-6-luna
             # (perf_refactor=0.5 family-inherited from the measured predecessor,
             # live-probe replacement pending).
-            'head': ['xkiro', 'openai/gpt-6-luna'],
-            'head_usd_1m': 0.116,
+            'head': ['deepseek-duckbrain-sync', 'deepseek-flash'],
+            'head_usd_1m': 0.1456,
             'must_include': [['commandcode', 'moonshotai/Kimi-K2.7-Code'],
                              ['deepseek', 'deepseek-flash']],
             'must_exclude': [['clinepass', 'dots-3-note-preview:free']],
@@ -339,12 +342,12 @@ CASES = [
             # 2026-11-08 (XK-404-001-R3 archival): the dead xkiro :free head lane was
                 # archived (catalog-absent + chat 404 on both seats, 44 lanes); the next
                 # cheapest acceptable lane takes the head (09-18 golden-head law).
-            'head': ['xkiro', 'nvidia/nemotron-3-nano-omni'],
-            'head_usd_1m': 0.056,  # 2026-11-17 nemotron-3-nano-omni head after the command-r7b Bane pause,
+            'head': ['stepfun', 'step-5-preview'],
+            'head_usd_1m': 1.388,  # 2026-11-17 nemotron-3-nano-omni head after the command-r7b Bane pause,
             'must_include': [['commandcode', 'deepseek/deepseek-v4-pro'],
                              ['deepseek', 'deepseek-flash']],
             'must_exclude': [['clinepass', 'dots-3-note-preview:free']],
-            'min_chain': 188,  # 2026-11-21 (2nd pin, daily tick): 190->188 — the 4 dead-id/catalog-removed lanes archived/disabled this tick (openrouter meta-llama/llama-3.2-1b-instruct probe-404, openrouter meituan/longcat-2.0 catalog-removed trusted-complete, openrouter dots-studio/dots-3-note-preview:free catalog-removed+STUCK, fireworks routers/glm-5p3-spot chat-400 deserialization dead-id) leave this pool; heads unchanged  #  # 2026-11-21: 191->190 — the 4 dead-id/catalog-absent archives (grok-build-0.1 x2, openrouter cohere/north-mini-code:free + thinkingmachines/inkling-2-small:free) leave the eligible pool; head unchanged  # 2026-11-21: 198->191 — neuralwatt lanes disabled (owner cancelled the provider 2026-11-16; live probe 402 overage cap, key valid); head unchanged  # 2026-11-17: 204->198 — merged-tree pool after the cull execution + the 11-17 arrival/archival wave
+            'min_chain': 178,  # 2026-12-01: post-xkiro-retire pool re-pin (providers.xkiro retired 2026-11-30; the 14 orphan live model lanes archived 2026-12-01 left the eligible pools; heads unchanged). floor 188->178.
         },
     },
     {
@@ -358,8 +361,8 @@ CASES = [
                 # cheapest acceptable lane takes the head (09-18 golden-head law).
             # INT-CI-26 (2026-11-13): reverted to the golden head — TR-403's
             # effort re-pin rested on a degenerate ladder (see module docstring).
-            'head': ['xkiro', 'openai/gpt-6-luna'],
-            'head_usd_1m': 0.116,
+            'head': ['zai-glm', 'glm-5.3-flash'],
+            'head_usd_1m': 0.082,
             'must_include': [['commandcode', 'meituan/LongCat-2.0']],
             'must_exclude': [['clinepass', 'dots-3-note-preview:free']],
             # 2026-11-08: floor 130->117 — XK-404-001-R3 archival removed the
@@ -375,7 +378,7 @@ CASES = [
             # against 299f07cc (the pre-archive parent): 14 lanes left this
             # pool, ALL of them xkiro-2, ZERO gained, head unchanged. The floor
             # follows the fleet; dead lanes are never re-enabled to silence it.
-            'min_chain': 92,  # 2026-11-21 (2nd pin, daily tick): 94->92 — the 4 dead-id/catalog-removed lanes archived/disabled this tick (openrouter meta-llama/llama-3.2-1b-instruct probe-404, openrouter meituan/longcat-2.0 catalog-removed trusted-complete, openrouter dots-studio/dots-3-note-preview:free catalog-removed+STUCK, fireworks routers/glm-5p3-spot chat-400 deserialization dead-id) leave this pool; heads unchanged  #  # 2026-11-21: 95->94 — the 4 dead-id/catalog-absent archives (grok-build-0.1 x2, openrouter cohere/north-mini-code:free + thinkingmachines/inkling-2-small:free) leave the eligible pool; head unchanged  # 2026-11-21: 96->95 — neuralwatt lanes disabled (owner cancelled the provider 2026-11-16; live probe 402 overage cap, key valid); head unchanged  # 2026-11-17: merged-tree pool after the cull execution + the 11-17 arrival/archival wave
+            'min_chain': 82,  # 2026-12-01: post-xkiro-retire pool re-pin (providers.xkiro retired 2026-11-30; the 14 orphan live model lanes archived 2026-12-01 left the eligible pools; heads unchanged). floor 92->82.
         },
     },
     {
@@ -386,8 +389,8 @@ CASES = [
             # 2026-11-08 (XK-404-001-R3 archival): the dead xkiro :free head lane was
                 # archived (catalog-absent + chat 404 on both seats, 44 lanes); the next
                 # cheapest acceptable lane takes the head (09-18 golden-head law).
-            'head': ['xkiro', 'openai/gpt-6-luna'],
-            'head_usd_1m': 0.116,
+            'head': ['kimi-for-coding', 'k3-256k'],
+            'head_usd_1m': 0.4643,
             # 2026-11-17 (red main @ 12cabad5): commandcode/Qwen/Qwen3.7-Plus
             # LEFT the P3_DOCS pool — the 2026-11-17 market ingest wrote
             # source=market long_doc 0.4667 for qwen/qwen3.7-plus
@@ -486,12 +489,12 @@ CASES = [
                 # cheapest acceptable lane takes the head (09-18 golden-head law).
             # INT-CI-26 (2026-11-13): reverted to the golden head — TR-403's
             # effort re-pin rested on a degenerate ladder (see module docstring).
-            'head': ['xkiro', 'openai/gpt-6-luna'],
-            'head_usd_1m': 0.116,
+            'head': ['zai-glm', 'glm-5.3-flash'],
+            'head_usd_1m': 0.082,
             'must_include': [['commandcode', 'meituan/LongCat-2.0'],
                              ['deepseek', 'deepseek-flash']],
             'must_exclude': [['clinepass', 'dots-3-note-preview:free']],
-            'min_chain': 102,  # 2026-11-21 (2nd pin, daily tick): 104->102 — the 4 dead-id/catalog-removed lanes archived/disabled this tick (openrouter meta-llama/llama-3.2-1b-instruct probe-404, openrouter meituan/longcat-2.0 catalog-removed trusted-complete, openrouter dots-studio/dots-3-note-preview:free catalog-removed+STUCK, fireworks routers/glm-5p3-spot chat-400 deserialization dead-id) leave this pool; heads unchanged  #  # 2026-11-21: 105->104 — the 4 dead-id/catalog-absent archives (grok-build-0.1 x2, openrouter cohere/north-mini-code:free + thinkingmachines/inkling-2-small:free) leave the eligible pool; head unchanged  # 2026-11-21: 108->105 — neuralwatt lanes disabled (owner cancelled the provider 2026-11-16; live probe 402 overage cap, key valid); head unchanged
+            'min_chain': 96,  # 2026-12-01: post-xkiro-retire pool re-pin (providers.xkiro retired 2026-11-30; the 14 orphan live model lanes archived 2026-12-01 left the eligible pools; heads unchanged). floor 102->96.
         },
     },
     {
@@ -500,8 +503,8 @@ CASES = [
         'capability_tags': {'code_gen': -2, 'creative': -3, 'long_doc': -2,
                             'mechanical': 2, 'mock': -3, 'reasoning': -1},
         'expect': {
-            'head': ['xkiro', 'openai/gpt-6-luna'],
-            'head_usd_1m': 0.116,
+            'head': ['stepfun', 'step-5-preview'],
+            'head_usd_1m': 1.388,
             'must_include': [['commandcode', 'Qwen/Qwen3.8-27B'],
                              ['deepseek', 'deepseek-flash']],
             'must_exclude': [['clinepass', 'dots-3-note-preview:free']],
@@ -523,12 +526,12 @@ CASES = [
                 # cheapest acceptable lane takes the head (09-18 golden-head law).
             # INT-CI-26 (2026-11-13): reverted to the golden head — TR-403's
             # effort re-pin rested on a degenerate ladder (see module docstring).
-            'head': ['xkiro', 'openai/gpt-6-luna'],
-            'head_usd_1m': 0.116,
+            'head': ['zai-glm', 'glm-5.3-flash'],
+            'head_usd_1m': 0.082,
             'must_include': [['commandcode', 'gpt-6-astra'],
                              ['deepseek', 'deepseek-flash']],
             'must_exclude': [['clinepass', 'dots-3-note-preview:free']],
-            'min_chain': 107,  # 2026-11-21 (2nd pin, daily tick): 110->107 — the 4 dead-id/catalog-removed lanes archived/disabled this tick (openrouter meta-llama/llama-3.2-1b-instruct probe-404, openrouter meituan/longcat-2.0 catalog-removed trusted-complete, openrouter dots-studio/dots-3-note-preview:free catalog-removed+STUCK, fireworks routers/glm-5p3-spot chat-400 deserialization dead-id) leave this pool; heads unchanged  #
+            'min_chain': 100,  # 2026-12-01: post-xkiro-retire pool re-pin (providers.xkiro retired 2026-11-30; the 14 orphan live model lanes archived 2026-12-01 left the eligible pools; heads unchanged). floor 107->100.
         },
     },
     {
@@ -545,8 +548,8 @@ CASES = [
             # 2026-11-08 (XK-404-001-R3 archival): the dead xkiro :free head lane was
                 # archived (catalog-absent + chat 404 on both seats, 44 lanes); the next
                 # cheapest acceptable lane takes the head (09-18 golden-head law).
-            'head': ['xkiro', 'nvidia/nemotron-3-nano-omni'],
-            'head_usd_1m': 0.056,  # 2026-11-17 nemotron-3-nano-omni head after the command-r7b Bane pause,
+            'head': ['stepfun', 'step-5-preview'],
+            'head_usd_1m': 1.388,  # 2026-11-17 nemotron-3-nano-omni head after the command-r7b Bane pause,
             'must_include': [['aws-bedrock', 'anthropic.claude-fable-5'],
                              ['deepseek', 'deepseek-flash']],
             'must_exclude': [['opencode-go', 'space-bunny-free'],
@@ -580,7 +583,7 @@ CASES = [
             # measured cohere lane; this is a data-driven pool re-pin.
             # disabled_reason; re-enable on measurement or the owner batch-lane
             # ruling); they had been pool members via the blank-default -1.
-            'min_chain': 271,  # 2026-11-21 (2nd pin, daily tick): 272->271 — the 4 dead-id/catalog-removed lanes archived/disabled this tick (openrouter meta-llama/llama-3.2-1b-instruct probe-404, openrouter meituan/longcat-2.0 catalog-removed trusted-complete, openrouter dots-studio/dots-3-note-preview:free catalog-removed+STUCK, fireworks routers/glm-5p3-spot chat-400 deserialization dead-id) leave this pool; heads unchanged  #  # 2026-11-21: 274->272 — the 4 dead-id/catalog-absent archives (grok-build-0.1 x2, openrouter cohere/north-mini-code:free + thinkingmachines/inkling-2-small:free) leave the eligible pool; head unchanged  # 2026-11-21: 285->274 — neuralwatt lanes disabled (owner cancelled the provider 2026-11-16; live probe 402 overage cap, key valid); head unchanged  # 2026-11-15 ELIGIBILITY GATE: 539->285, pre-authorized re-pin (see the note above; head unchanged). Prior history: 545->541 2026-11-12: carrier-death archival wave (openrouter seed/xing4.0 lanes + TR-362 arrivals disabled) removed 4 live review-eligible lanes; 541->540 2026-11-13: TR-362 battery day-2 re-disabled the probe-alive unmeasured arrivals on TR-369 zero headroom (particle-1:free clinepass left the live review pool); 540->539 2026-11-14: clinepass lfm-2.5-2.6b:free archived (true removal — absent from GET /models + 404/402 at every form + upstream OR removal), per the 09-18 law the floor follows the fleet, dead lanes are never re-enabled to silence it,
+            'min_chain': 267,  # 2026-12-01: post-xkiro-retire pool re-pin (providers.xkiro retired 2026-11-30; the 14 orphan live model lanes archived 2026-12-01 left the eligible pools; heads unchanged). floor 271->267.
         },
     },
     # --- ad-hoc capability bands (the classifier's output space) ------------
@@ -594,8 +597,8 @@ CASES = [
                 # cheapest acceptable lane takes the head (09-18 golden-head law).
             # INT-CI-26 (2026-11-13): reverted to the golden head — TR-403's
             # effort re-pin rested on a degenerate ladder (see module docstring).
-            'head': ['xkiro', 'openai/gpt-6-luna'],
-            'head_usd_1m': 0.116,
+            'head': ['zai-glm', 'glm-5.3'],
+            'head_usd_1m': 1.52,
             'must_include': [['clinepass', 'qwen3.8-max'],
                              ['commandcode', 'Qwen/Qwen3.8-Max-0902']],
             'must_exclude': [['clinepass', 'dots-3-note-preview:free'],
@@ -621,7 +624,7 @@ CASES = [
             # resolving the case on both trees: left = commandcode/Qwen3.8-27B +
             # commandcode-2/Qwen3.8-27B, joined = commandcode-2/gpt-6.1-sol,
             # head unchanged (xkiro/openai/gpt-6-luna $0.116).
-            'min_chain': 66,  # 2026-11-21 (2nd pin, daily tick): 68->67 — the 4 dead-id/catalog-removed lanes archived/disabled this tick (openrouter meta-llama/llama-3.2-1b-instruct probe-404, openrouter meituan/longcat-2.0 catalog-removed trusted-complete, openrouter dots-studio/dots-3-note-preview:free catalog-removed+STUCK, fireworks routers/glm-5p3-spot chat-400 deserialization dead-id) leave this pool; heads unchanged  #  # 2026-11-17: merged-tree pool after the cull execution + the 11-17 arrival/archival wave
+            'min_chain': 62,  # 2026-12-01: post-xkiro-retire pool re-pin (providers.xkiro retired 2026-11-30; the 14 orphan live model lanes archived 2026-12-01 left the eligible pools; heads unchanged). floor 66->62.
         },
     },
     {
@@ -636,12 +639,12 @@ CASES = [
             # 2026-11-08 (XK-404-001-R3 archival): the dead xkiro :free head lane was
                 # archived (catalog-absent + chat 404 on both seats, 44 lanes); the next
                 # cheapest acceptable lane takes the head (09-18 golden-head law).
-            'head': ['xkiro', 'nvidia/nemotron-3-nano-omni'],
-            'head_usd_1m': 0.056,  # 2026-11-17 nemotron-3-nano-omni head after the command-r7b Bane pause,
+            'head': ['stepfun', 'step-5-preview'],
+            'head_usd_1m': 1.388,  # 2026-11-17 nemotron-3-nano-omni head after the command-r7b Bane pause,
             'must_include': [['commandcode', 'deepseek/deepseek-v4-pro'],
                              ['deepseek', 'deepseek-flash']],
             'must_exclude': [['clinepass', 'dots-3-note-preview:free']],
-            'min_chain': 190,  # 2026-11-21 (2nd pin, daily tick): 192->190 — the 4 dead-id/catalog-removed lanes archived/disabled this tick (openrouter meta-llama/llama-3.2-1b-instruct probe-404, openrouter meituan/longcat-2.0 catalog-removed trusted-complete, openrouter dots-studio/dots-3-note-preview:free catalog-removed+STUCK, fireworks routers/glm-5p3-spot chat-400 deserialization dead-id) leave this pool; heads unchanged  #  # 2026-11-21: 193->192 — the 4 dead-id/catalog-absent archives (grok-build-0.1 x2, openrouter cohere/north-mini-code:free + thinkingmachines/inkling-2-small:free) leave the eligible pool; head unchanged  # 2026-11-21: 203->193 — neuralwatt lanes disabled (owner cancelled the provider 2026-11-16; live probe 402 overage cap, key valid); head unchanged
+            'min_chain': 184,  # 2026-12-01: post-xkiro-retire pool re-pin (providers.xkiro retired 2026-11-30; the 14 orphan live model lanes archived 2026-12-01 left the eligible pools; heads unchanged). floor 190->184.
         },
     },
     {
@@ -666,13 +669,13 @@ CASES = [
             # 2026-11-08 (XK-404-001-R3 archival): the dead xkiro :free head lane was
                 # archived (catalog-absent + chat 404 on both seats, 44 lanes); the next
                 # cheapest acceptable lane takes the head (09-18 golden-head law).
-            'head': ['xkiro', 'nvidia/nemotron-3-nano-omni'],
-            'head_usd_1m': 0.056,
+            'head': ['kimi-for-coding', 'k3-256k'],
+            'head_usd_1m': 0.4643,
             'head_context_min': 200000,
             'must_include': [['commandcode', 'MiniMaxAI/MiniMax-M3'],
                              ['deepseek', 'deepseek-flash']],
             'must_exclude': [['clinepass', 'dots-3-note-preview:free']],
-            'min_chain': 173,
+            'min_chain': 161,  # 2026-12-01: post-xkiro-retire pool re-pin (providers.xkiro retired 2026-11-30; the 14 orphan live model lanes archived 2026-12-01 left the eligible pools; heads unchanged). floor 173->161.
         },
     },
     {
@@ -700,8 +703,8 @@ CASES = [
         'input': {'adhoc': ['mechanical=2']},
         'capability_tags': {'mechanical': 2},
         'expect': {
-            'head': ['xkiro', 'openai/gpt-6-luna'],
-            'head_usd_1m': 0.116,
+            'head': ['kimi-for-coding', 'kimi-k2.7-code'],
+            'head_usd_1m': 0.2344,
             'must_include': [['commandcode', 'Qwen/Qwen3.8-Max-0902'],
                              ['deepseek', 'deepseek-flash']],
             'must_exclude': [['clinepass', 'dots-3-note-preview:free']],
@@ -718,8 +721,8 @@ CASES = [
             # 2026-11-08 (XK-404-001-R3 archival): the dead xkiro :free head lane was
                 # archived (catalog-absent + chat 404 on both seats, 44 lanes); the next
                 # cheapest acceptable lane takes the head (09-18 golden-head law).
-            'head': ['xkiro', 'openai/gpt-6-luna'],
-            'head_usd_1m': 0.116,
+            'head': ['kimi-for-coding', 'kimi-k2.7-code'],
+            'head_usd_1m': 0.2344,
             'must_include': [['commandcode', 'Qwen/Qwen3.8-Max-0902'],
                              ['deepseek', 'deepseek-flash']],
             'must_exclude': [['clinepass', 'dots-3-note-preview:free']],
@@ -736,8 +739,8 @@ CASES = [
                 # cheapest acceptable lane takes the head (09-18 golden-head law).
             # INT-CI-26 (2026-11-13): reverted to the golden head — TR-403's
             # effort re-pin rested on a degenerate ladder (see module docstring).
-            'head': ['xkiro', 'openai/gpt-6-luna'],
-            'head_usd_1m': 0.116,
+            'head': ['kimi-for-coding', 'k3'],
+            'head_usd_1m': 0.4713,
             # 2026-11-07 (INT-CI-23 re-pin): deepseek-flash left the pool — its
             # measured tool_use (0.75, n=1 probe; BFCL 41/66 third-party) sits
             # below the TR-363-raised tier-0 cut (0.85), so the lane is excluded
@@ -762,7 +765,7 @@ CASES = [
             # against 299f07cc: 17 lanes left this pool, all xkiro-2, zero
             # gained, head unchanged (the pool was 144 then, so the 135 floor
             # was already slack; the new floor is the measured 127).
-            'min_chain': 113,  # 2026-11-21 (2nd pin, daily tick): 115->113 — the 4 dead-id/catalog-removed lanes archived/disabled this tick (openrouter meta-llama/llama-3.2-1b-instruct probe-404, openrouter meituan/longcat-2.0 catalog-removed trusted-complete, openrouter dots-studio/dots-3-note-preview:free catalog-removed+STUCK, fireworks routers/glm-5p3-spot chat-400 deserialization dead-id) leave this pool; heads unchanged  #  # 2026-11-21: 116->115 — the 4 dead-id/catalog-absent archives (grok-build-0.1 x2, openrouter cohere/north-mini-code:free + thinkingmachines/inkling-2-small:free) leave the eligible pool; head unchanged  # 2026-11-21: 117->116 — neuralwatt lanes disabled (owner cancelled the provider 2026-11-16; live probe 402 overage cap, key valid); head unchanged  # 2026-11-17: merged-tree pool after the cull execution + the 11-17 arrival/archival wave
+            'min_chain': 102,  # 2026-12-01: post-xkiro-retire pool re-pin (providers.xkiro retired 2026-11-30; the 14 orphan live model lanes archived 2026-12-01 left the eligible pools; heads unchanged). floor 113->102.
         },
     },
     {
@@ -783,8 +786,8 @@ CASES = [
             # xkiro + xkiro-2 5.6-terra lanes from this pool (measured).
             # 2026-11-08: floor 769->760 — XK-404-001-R3 archival removed the
             # dead xkiro :free lanes (+ mercury trio) from this pool (measured).
-            'head': ['xkiro', 'nvidia/nemotron-3-nano-omni'],
-            'head_usd_1m': 0.056,  # 2026-11-17 nemotron-3-nano-omni head after the command-r7b Bane pause,
+            'head': ['ollama-cloud', 'gpt-oss:20b'],
+            'head_usd_1m': 0.185,  # 2026-11-17 nemotron-3-nano-omni head after the command-r7b Bane pause,
             'must_include': [['aws-bedrock', 'amazon.nova-micro-v1:0'],
                              ['deepseek', 'deepseek-flash']],
             'must_exclude': [],
@@ -803,7 +806,7 @@ CASES = [
             # plan-rail sweep (6 paid + 7 :free; measured/paid members left this pool) plus
             # the 2 expired-archive completions (opencode-go-2/glm-5.2, openrouter
             # tencent/hy3-preview); head unchanged (xkiro nemotron-3-nano-omni).
-            'min_chain': 455,  # 2026-11-22 (TR-290): 456->455 — opencode-go space-bunny-free disabled (free-promo window closed: id absent from GET https://opencode.ai/zen/go/v1/models, 200 OK 30 ids, zero bunny ids; dated catalog-removal in models.jsonl); head unchanged  # 2026-11-21 (2nd pin, daily tick): 468->466 — the 4 dead-id/catalog-removed lanes archived/disabled this tick (openrouter meta-llama/llama-3.2-1b-instruct probe-404, openrouter meituan/longcat-2.0 catalog-removed trusted-complete, openrouter dots-studio/dots-3-note-preview:free catalog-removed+STUCK, fireworks routers/glm-5p3-spot chat-400 deserialization dead-id) leave this pool; heads unchanged  #  # 2026-11-21: 472->468 — the 4 dead-id/catalog-absent archives (grok-build-0.1 x2, openrouter cohere/north-mini-code:free + thinkingmachines/inkling-2-small:free) leave the eligible pool; head unchanged  # 2026-11-21: 500->472 — neuralwatt lanes disabled (owner cancelled the provider 2026-11-16; live probe 402 overage cap, key valid); head unchanged  # 2026-11-20: 507->500 — the tree now carries the 11-18 fireworks dead-id disable wave (23 lanes leave the pool) plus this tick's arrival-day filings (gpt-6.2 family, gemini-4-neon + :batch, qwen4-max mirror seats enter measured); head unchanged
+            'min_chain': 445,  # 2026-12-01: post-xkiro-retire pool re-pin (providers.xkiro retired 2026-11-30; the 14 orphan live model lanes archived 2026-12-01 left the eligible pools; heads unchanged). floor 455->445.
         },
     },
     {
@@ -820,12 +823,12 @@ CASES = [
                 # cheapest acceptable lane takes the head (09-18 golden-head law).
             # INT-CI-26 (2026-11-13): reverted to the golden head — TR-403's
             # effort re-pin rested on a degenerate ladder (see module docstring).
-            'head': ['xkiro', 'openai/gpt-6-luna'],
-            'head_usd_1m': 0.116,
+            'head': ['zai-glm', 'glm-5.3-flash'],
+            'head_usd_1m': 0.082,
             'must_include': [['commandcode', 'gpt-6-astra'],
                              ['deepseek', 'deepseek-flash']],
             'must_exclude': [['clinepass', 'dots-3-note-preview:free']],
-            'min_chain': 107,  # 2026-11-21 (2nd pin, daily tick): 110->107 — the 4 dead-id/catalog-removed lanes archived/disabled this tick (openrouter meta-llama/llama-3.2-1b-instruct probe-404, openrouter meituan/longcat-2.0 catalog-removed trusted-complete, openrouter dots-studio/dots-3-note-preview:free catalog-removed+STUCK, fireworks routers/glm-5p3-spot chat-400 deserialization dead-id) leave this pool; heads unchanged  #
+            'min_chain': 100,  # 2026-12-01: post-xkiro-retire pool re-pin (providers.xkiro retired 2026-11-30; the 14 orphan live model lanes archived 2026-12-01 left the eligible pools; heads unchanged). floor 107->100.
         },
     },
     # --- refusals -----------------------------------------------------------
@@ -872,8 +875,10 @@ CASES = [
         # FALLBACK reason on the record, never a silent mis-route.
         'expect': {
             # 2026-11-09: fallback order-1 retargeted gpt-5.6-terra (retired) -> gpt-6.1-terra
-            'head': ['xkiro', 'openai/gpt-6.1-terra'],
-            'head_unmet': [['math', 5, -1], ['security', 5, -1]],
+            'head': ['opencode-go', 'glm-5.3-flash'],
+            # 2026-12-01: re-pinned from the post-xkiro-retire hermetic resolve (providers.xkiro retired 2026-11-30; orphan lanes archived 2026-12-01). the degraded head opencode-go/glm-5.3-flash carries security tier 2 (measured),
+            # so the unmet list names security 5 vs tier 2, not the blank default.
+            'head_unmet': [['math', 5, -1], ['security', 5, 2]],
         },
     },
     {

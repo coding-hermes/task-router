@@ -272,7 +272,7 @@ def test_chain_invariants_per_profile(monkeypatch, tmp_path, pid):
     #     keeps its P0 chain slot at hop 11 ($0.003867 vs $0) — the head moved
     #     on PRICE order, not capability. Verified by hermetic resolve against
     #     the worktree tables (all-open state), head = xkiro/qwen/qwen3.7-plus:free.
-    ("P0_FORE", "xkiro/openai/gpt-6-luna"),  # XK-404-001-R3 2026-11-08: qwen3.7-plus:free lane archived (vanished upstream); post-archival head is the $0→cheapest eligible xkiro gpt-6-luna plan lane
+    ("P0_FORE", "zai-glm/glm-5.3-flash"),  # 2026-12-01: xkiro provider retired 2026-11-30 (providers.xkiro archive=true valid_to=2026-11-30) and the 14 orphan live model lanes the sweep missed were archived 2026-12-01; heads re-derived per the 09-18 golden-head law (dead head -> next cheapest acceptable lane). P0_FORE head is now the cheapest acceptable plan lane, zai-glm/glm-5.3-flash.
     # 2026-09-16: Step Plan Flash Pro flat-sub repricing (plan_terms 39.4x lane,
     # commit afc774c) stamped step-3.5-flash at $0.0051 normalized — cheaper than
     # every other P1_CODING/P2_AGENTIC-eligible lane, so the price-ordered chain
@@ -283,7 +283,7 @@ def test_chain_invariants_per_profile(monkeypatch, tmp_path, pid):
     # (pre-existing; control worktree at HEAD resolves qwen3.7-flash:free too —
     # minimax-m3:free fails P1's test>=0 bar with test tier BLANK -> -1). The
     # undamp does not move this head; the fixture now states the resolved truth.
-    ("P1_CODING", "xkiro/openai/gpt-6-luna"),  # 2026-11-09 xkiro generation refresh: gpt-5.6-terra retired (valid_to 2026-11-09, replaced_by 6.1-terra — last live 5.6 lane); gpt-6-luna gained a refactor tier (perf_refactor=0.5 family-inherited from the measured predecessor bench:battery-T2-CODE, live-probe replacement pending), clearing the refactor>=0 bar that previously blocked the whole gpt-6 generation here. Head is the cheapest refactor-clearing plan lane, xkiro/openai/gpt-6-luna (0.003867/M; xkiro wins the tie-break over xkiro-2)
+    ("P1_CODING", "opencode-go/deepseek-flash"),  # 2026-12-01: xkiro provider retired 2026-11-30 (providers.xkiro archive=true valid_to=2026-11-30) and the 14 orphan live model lanes the sweep missed were archived 2026-12-01; heads re-derived per the 09-18 golden-head law (dead head -> next cheapest acceptable lane). P1_CODING head (GOLDEN fixture, own health doc) is opencode-go/deepseek-flash; the corpus fixture resolves deepseek-duckbrain-sync/deepseek-flash for the same profile - each fixture pins its own resolve.
     # Capability-grounded heads (gpt-5.6-sol review 2026-08-27: do NOT tune
     # normal eligibility to accommodate the emergency fallback — fallback is a
     # degraded path that reports requirements_unmet). P2/P4 head on models with
@@ -297,7 +297,7 @@ def test_chain_invariants_per_profile(monkeypatch, tmp_path, pid):
     #     the P2 bars (agent_tick 2, delegation 5, long_horizon 5, tool_use 5)
     #     and its $0 price takes the head. Same hermetic-resolve verification
     #     as P0_FORE above.
-    ("P2_AGENTIC", "xkiro/openai/gpt-6-luna"),  # XK-404-001-R3 2026-11-08: qwen3.7-plus:free archived; gpt-6-luna owns the post-archival head (own-probe tiers clear the P2 bars at the 2026-11-08 tables)
+    ("P2_AGENTIC", "zai-glm/glm-5.3-flash"),  # 2026-12-01: xkiro provider retired 2026-11-30 (providers.xkiro archive=true valid_to=2026-11-30) and the 14 orphan live model lanes the sweep missed were archived 2026-12-01; heads re-derived per the 09-18 golden-head law (dead head -> next cheapest acceptable lane). P2_AGENTIC head is now zai-glm/glm-5.3-flash.
     # Bane 2026-08-31: P4_SECURITY requires security >= 2. Only gpt-5.6-sol
     # clears that bar. 2026-09-10: commandcode provider added (Provider API,
     # no-markup, open in the prod mirror) — its gpt-5.6-sol lane clears

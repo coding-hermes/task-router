@@ -1286,11 +1286,6 @@
 {"model": "anthropic/claude-opus-5:batch", "category": "mechanical", "perf": 0.803571428571, "source": "bench", "source_ref": "bench:market", "reasoning_effort": "default"}
 {"model": "anthropic/claude-opus-5:batch", "category": "spec_docs", "perf": 0.833333333333, "source": "bench", "source_ref": "bench:market", "reasoning_effort": "default"}
 {"model": "anthropic/claude-opus-5:batch", "category": "ui_frontend", "perf": 0.943089430894, "source": "bench", "source_ref": "bench:market", "reasoning_effort": "default"}
-{"model": "anthropic/claude-sonnet-4.5:batch", "category": "code_gen", "perf": 0.589595375723, "source": "bench", "source_ref": "bench:market", "reasoning_effort": "default"}
-{"model": "anthropic/claude-sonnet-4.5:batch", "category": "creative", "perf": 0.740384615385, "source": "bench", "source_ref": "bench:market", "reasoning_effort": "default"}
-{"model": "anthropic/claude-sonnet-4.5:batch", "category": "e2e_vision", "perf": 0.525, "source": "bench", "source_ref": "bench:market", "reasoning_effort": "default"}
-{"model": "anthropic/claude-sonnet-4.5:batch", "category": "long_horizon", "perf": 0.566473988439, "source": "bench", "source_ref": "bench:market", "reasoning_effort": "default"}
-{"model": "anthropic/claude-sonnet-4.5:batch", "category": "ui_frontend", "perf": 0.575418994413, "source": "bench", "source_ref": "bench:market", "reasoning_effort": "default"}
 {"model": "anthropic/claude-sonnet-4.6:batch", "category": "agent_tick", "perf": 0.865384615385, "source": "bench", "source_ref": "bench:market", "reasoning_effort": "default"}
 {"model": "anthropic/claude-sonnet-4.6:batch", "category": "code_gen", "perf": 0.815028901734, "source": "bench", "source_ref": "bench:market", "reasoning_effort": "default"}
 {"model": "anthropic/claude-sonnet-4.6:batch", "category": "creative", "perf": 0.85534591195, "source": "bench", "source_ref": "bench:market", "reasoning_effort": "default"}
@@ -3185,7 +3180,7 @@
 {"model": "gpt-5.6-luna", "category": "reasoning", "perf": 1.0, "source": "bench", "source_ref": "bench:live-probe-2026-09-27/T3-REASON", "reasoning_effort": "default"}
 {"model": "gpt-5.6-luna", "category": "refactor", "perf": 0.5, "source": "bench", "source_ref": "bench:battery-T2-CODE", "reasoning_effort": "default"}
 {"model": "gpt-5.6-luna", "category": "schema", "perf": 1.0, "source": "bench", "source_ref": "bench:live-probe-2026-09-27/SCHEMA", "reasoning_effort": "default"}
-{"model": "gpt-5.6-luna", "category": "terminal", "perf": 0.85, "source": "estimate", "source_ref": "PROFILE_TAGS:gpt-5.6 luna", "reasoning_effort": "default"}
+{"model": "gpt-5.6-luna", "category": "terminal", "perf": 0.847, "source": "bench", "source_ref": "bench:Terminal-Bench", "reasoning_effort": "default"}
 {"model": "gpt-5.6-luna", "category": "test", "perf": 1.0, "source": "bench", "source_ref": "bench:live-probe-2026-09-27/TEST", "reasoning_effort": "default"}
 {"model": "gpt-5.6-luna", "category": "tool_use", "perf": 1.0, "source": "bench", "source_ref": "bench:live-probe-2026-09-27/T1-TOOL", "reasoning_effort": "default"}
 {"model": "gpt-5.6-luna", "category": "vision", "perf": 1.0, "source": "bench", "source_ref": "bench:106 hard browser tasks", "reasoning_effort": "default"}
@@ -5068,7 +5063,6 @@
 {"model": "moonshotai/kimi-k2.7-code", "category": "tool_use", "perf": 1.0, "source": "bench", "source_ref": "bench:T1-TOOL", "reasoning_effort": "default"}
 {"model": "moonshotai/kimi-k2.7-code", "category": "ui_frontend", "perf": 0.782122905028, "source": "bench", "source_ref": "bench:market", "reasoning_effort": "default"}
 {"model": "moonshotai/kimi-k2.8-preview-agent", "category": "agent_tick", "perf": 0.75, "source": "bench", "source_ref": "bench:AGENT-TICK", "reasoning_effort": "default"}
-{"model": "moonshotai/kimi-k2.8-preview-agent", "category": "code_gen", "perf": 0.72, "source": "estimate", "source_ref": "PROFILE_TAGS:kimi k2", "reasoning_effort": "default"}
 {"model": "moonshotai/kimi-k2.8-preview-agent", "category": "delegation", "perf": 1.0, "source": "bench", "source_ref": "bench:DELEGATION", "reasoning_effort": "default"}
 {"model": "moonshotai/kimi-k2.8-preview-agent", "category": "guard", "perf": 1.0, "source": "bench", "source_ref": "bench:GUARD", "reasoning_effort": "default"}
 {"model": "moonshotai/kimi-k2.8-preview-agent", "category": "long_doc", "perf": 1.0, "source": "bench", "source_ref": "bench:LONG-DOC", "reasoning_effort": "default"}
@@ -5076,12 +5070,10 @@
 {"model": "moonshotai/kimi-k2.8-preview-agent", "category": "mechanical", "perf": 1.0, "source": "bench", "source_ref": "bench:MECHANICAL", "reasoning_effort": "default"}
 {"model": "moonshotai/kimi-k2.8-preview-agent", "category": "mock", "perf": 1.0, "source": "bench", "source_ref": "bench:MOCK", "reasoning_effort": "default"}
 {"model": "moonshotai/kimi-k2.8-preview-agent", "category": "multilingual", "perf": 1.0, "source": "bench", "source_ref": "bench:MULTILINGUAL", "reasoning_effort": "default"}
-{"model": "moonshotai/kimi-k2.8-preview-agent", "category": "refactor", "perf": 0.72, "source": "estimate", "source_ref": "PROFILE_TAGS:kimi k2", "reasoning_effort": "default"}
 {"model": "moonshotai/kimi-k2.8-preview-agent", "category": "review", "perf": 1.0, "source": "bench", "source_ref": "bench:REVIEW", "reasoning_effort": "default"}
 {"model": "moonshotai/kimi-k2.8-preview-agent", "category": "schema", "perf": 1.0, "source": "bench", "source_ref": "bench:SCHEMA", "reasoning_effort": "default"}
 {"model": "moonshotai/kimi-k2.8-preview-agent", "category": "spec_docs", "perf": 1.0, "source": "bench", "source_ref": "bench:SPEC-DOCS", "reasoning_effort": "default"}
 {"model": "moonshotai/kimi-k2.8-preview-agent", "category": "test", "perf": 1.0, "source": "bench", "source_ref": "bench:TEST", "reasoning_effort": "default"}
-{"model": "moonshotai/kimi-k2.8-preview-agent", "category": "tool_use", "perf": 0.85, "source": "estimate", "source_ref": "PROFILE_TAGS:kimi k2", "reasoning_effort": "default"}
 {"model": "moonshotai/kimi-k3", "category": "agent_tick", "perf": 0.75, "source": "bench", "source_ref": "bench:live-probe-2026-09-27/AGENT-TICK", "reasoning_effort": "default"}
 {"model": "moonshotai/kimi-k3", "category": "code_gen", "perf": 0.667, "source": "bench", "source_ref": "bench:live-probe-2026-09-27/T2-CODE", "reasoning_effort": "default"}
 {"model": "moonshotai/kimi-k3", "category": "creative", "perf": 0.980769230769, "source": "bench", "source_ref": "bench:market", "reasoning_effort": "default"}
@@ -7334,15 +7326,6 @@
 {"model": "z-ai/glm-5-turbo", "category": "schema", "perf": 0.5, "source": "family", "source_ref": "alias:glm-5-turbo", "reasoning_effort": "default"}
 {"model": "z-ai/glm-5-turbo", "category": "tool_use", "perf": 0.5, "source": "family", "source_ref": "alias:glm-5-turbo", "reasoning_effort": "default"}
 {"model": "z-ai/glm-5-turbo", "category": "ui_frontend", "perf": 0.77094972067, "source": "family", "source_ref": "alias:glm-5-turbo", "reasoning_effort": "default"}
-{"model": "z-ai/glm-5.2:batch", "category": "agent_tick", "perf": 0.785714285714, "source": "bench", "source_ref": "bench:market", "reasoning_effort": "default"}
-{"model": "z-ai/glm-5.2:batch", "category": "code_gen", "perf": 0.843930635838, "source": "bench", "source_ref": "bench:market", "reasoning_effort": "default"}
-{"model": "z-ai/glm-5.2:batch", "category": "creative", "perf": 0.899371069182, "source": "bench", "source_ref": "bench:market", "reasoning_effort": "default"}
-{"model": "z-ai/glm-5.2:batch", "category": "e2e_vision", "perf": 0.785714285714, "source": "bench", "source_ref": "bench:market", "reasoning_effort": "default"}
-{"model": "z-ai/glm-5.2:batch", "category": "long_doc", "perf": 0.85, "source": "bench", "source_ref": "bench:market", "reasoning_effort": "default"}
-{"model": "z-ai/glm-5.2:batch", "category": "long_horizon", "perf": 0.809248554913, "source": "bench", "source_ref": "bench:market", "reasoning_effort": "default"}
-{"model": "z-ai/glm-5.2:batch", "category": "mechanical", "perf": 0.571428571429, "source": "bench", "source_ref": "bench:market", "reasoning_effort": "default"}
-{"model": "z-ai/glm-5.2:batch", "category": "spec_docs", "perf": 0.625, "source": "bench", "source_ref": "bench:market", "reasoning_effort": "default"}
-{"model": "z-ai/glm-5.2:batch", "category": "ui_frontend", "perf": 0.857142857143, "source": "bench", "source_ref": "bench:market", "reasoning_effort": "default"}
 {"model": "z-ai/glm-5.3", "category": "code_gen", "perf": 0.85, "source": "estimate", "source_ref": "PROFILE_TAGS:glm-5.3", "reasoning_effort": "default"}
 {"model": "z-ai/glm-5.3", "category": "creative", "perf": 0.45, "source": "estimate", "source_ref": "PROFILE_TAGS:glm-5.3", "reasoning_effort": "default"}
 {"model": "z-ai/glm-5.3", "category": "e2e_vision", "perf": 0.855263157895, "source": "bench", "source_ref": "bench:market", "reasoning_effort": "default"}
@@ -7395,22 +7378,22 @@
 {"model": "z-ai/glm-5.3-flashx", "category": "spec_docs", "perf": 1.0, "source": "bench", "source_ref": "bench:SPEC-DOCS", "reasoning_effort": "default"}
 {"model": "z-ai/glm-5.3-flashx", "category": "test", "perf": 1.0, "source": "bench", "source_ref": "bench:live-probe-2026-09-25", "reasoning_effort": "default"}
 {"model": "z-ai/glm-5.3-flashx", "category": "tool_use", "perf": 1.0, "source": "bench", "source_ref": "bench:live-probe-2026-09-25", "reasoning_effort": "default"}
-{"model": "z-ai/glm-5.3-flashx-legal", "category": "agent_tick", "perf": 1.0, "source": "measured", "source_ref": "models.jsonl:perf_agent_tick", "reasoning_effort": "default"}
-{"model": "z-ai/glm-5.3-flashx-legal", "category": "code_gen", "perf": 1.0, "source": "measured", "source_ref": "models.jsonl:perf_code_gen", "reasoning_effort": "default"}
-{"model": "z-ai/glm-5.3-flashx-legal", "category": "debug", "perf": 0.667, "source": "measured", "source_ref": "models.jsonl:perf_debug", "reasoning_effort": "default"}
-{"model": "z-ai/glm-5.3-flashx-legal", "category": "delegation", "perf": 1.0, "source": "measured", "source_ref": "models.jsonl:perf_delegation", "reasoning_effort": "default"}
-{"model": "z-ai/glm-5.3-flashx-legal", "category": "guard", "perf": 1.0, "source": "measured", "source_ref": "models.jsonl:perf_guard", "reasoning_effort": "default"}
-{"model": "z-ai/glm-5.3-flashx-legal", "category": "long_doc", "perf": 1.0, "source": "measured", "source_ref": "models.jsonl:perf_long_doc", "reasoning_effort": "default"}
-{"model": "z-ai/glm-5.3-flashx-legal", "category": "long_horizon", "perf": 1.0, "source": "measured", "source_ref": "models.jsonl:perf_long_horizon", "reasoning_effort": "default"}
-{"model": "z-ai/glm-5.3-flashx-legal", "category": "mechanical", "perf": 0.833, "source": "measured", "source_ref": "models.jsonl:perf_mechanical", "reasoning_effort": "default"}
-{"model": "z-ai/glm-5.3-flashx-legal", "category": "mock", "perf": 1.0, "source": "measured", "source_ref": "models.jsonl:perf_mock", "reasoning_effort": "default"}
-{"model": "z-ai/glm-5.3-flashx-legal", "category": "multilingual", "perf": 1.0, "source": "measured", "source_ref": "models.jsonl:perf_multilingual", "reasoning_effort": "default"}
-{"model": "z-ai/glm-5.3-flashx-legal", "category": "reasoning", "perf": 1.0, "source": "measured", "source_ref": "models.jsonl:perf_reasoning", "reasoning_effort": "default"}
-{"model": "z-ai/glm-5.3-flashx-legal", "category": "review", "perf": 1.0, "source": "measured", "source_ref": "models.jsonl:perf_review", "reasoning_effort": "default"}
-{"model": "z-ai/glm-5.3-flashx-legal", "category": "schema", "perf": 1.0, "source": "measured", "source_ref": "models.jsonl:perf_schema", "reasoning_effort": "default"}
-{"model": "z-ai/glm-5.3-flashx-legal", "category": "spec_docs", "perf": 1.0, "source": "measured", "source_ref": "models.jsonl:perf_spec_docs", "reasoning_effort": "default"}
-{"model": "z-ai/glm-5.3-flashx-legal", "category": "test", "perf": 1.0, "source": "measured", "source_ref": "models.jsonl:perf_test", "reasoning_effort": "default"}
-{"model": "z-ai/glm-5.3-flashx-legal", "category": "tool_use", "perf": 1.0, "source": "measured", "source_ref": "models.jsonl:perf_tool_use", "reasoning_effort": "default"}
+{"model": "z-ai/glm-5.3-flashx-legal", "category": "agent_tick", "perf": 1.0, "source": "family", "source_ref": "alias:glm-5.3-flashx", "reasoning_effort": "default"}
+{"model": "z-ai/glm-5.3-flashx-legal", "category": "code_gen", "perf": 1.0, "source": "family", "source_ref": "alias:glm-5.3-flashx", "reasoning_effort": "default"}
+{"model": "z-ai/glm-5.3-flashx-legal", "category": "debug", "perf": 0.667, "source": "family", "source_ref": "alias:glm-5.3-flashx", "reasoning_effort": "default"}
+{"model": "z-ai/glm-5.3-flashx-legal", "category": "delegation", "perf": 1.0, "source": "family", "source_ref": "alias:glm-5.3-flashx", "reasoning_effort": "default"}
+{"model": "z-ai/glm-5.3-flashx-legal", "category": "guard", "perf": 1.0, "source": "family", "source_ref": "alias:glm-5.3-flashx", "reasoning_effort": "default"}
+{"model": "z-ai/glm-5.3-flashx-legal", "category": "long_doc", "perf": 1.0, "source": "family", "source_ref": "alias:glm-5.3-flashx", "reasoning_effort": "default"}
+{"model": "z-ai/glm-5.3-flashx-legal", "category": "long_horizon", "perf": 1.0, "source": "family", "source_ref": "alias:glm-5.3-flashx", "reasoning_effort": "default"}
+{"model": "z-ai/glm-5.3-flashx-legal", "category": "mechanical", "perf": 0.833, "source": "family", "source_ref": "alias:glm-5.3-flashx", "reasoning_effort": "default"}
+{"model": "z-ai/glm-5.3-flashx-legal", "category": "mock", "perf": 1.0, "source": "family", "source_ref": "alias:glm-5.3-flashx", "reasoning_effort": "default"}
+{"model": "z-ai/glm-5.3-flashx-legal", "category": "multilingual", "perf": 1.0, "source": "family", "source_ref": "alias:glm-5.3-flashx", "reasoning_effort": "default"}
+{"model": "z-ai/glm-5.3-flashx-legal", "category": "reasoning", "perf": 1.0, "source": "family", "source_ref": "alias:glm-5.3-flashx", "reasoning_effort": "default"}
+{"model": "z-ai/glm-5.3-flashx-legal", "category": "review", "perf": 1.0, "source": "family", "source_ref": "alias:glm-5.3-flashx", "reasoning_effort": "default"}
+{"model": "z-ai/glm-5.3-flashx-legal", "category": "schema", "perf": 1.0, "source": "family", "source_ref": "alias:glm-5.3-flashx", "reasoning_effort": "default"}
+{"model": "z-ai/glm-5.3-flashx-legal", "category": "spec_docs", "perf": 1.0, "source": "family", "source_ref": "alias:glm-5.3-flashx", "reasoning_effort": "default"}
+{"model": "z-ai/glm-5.3-flashx-legal", "category": "test", "perf": 1.0, "source": "family", "source_ref": "alias:glm-5.3-flashx", "reasoning_effort": "default"}
+{"model": "z-ai/glm-5.3-flashx-legal", "category": "tool_use", "perf": 1.0, "source": "family", "source_ref": "alias:glm-5.3-flashx", "reasoning_effort": "default"}
 {"model": "z-ai/glm-5.3:batch", "category": "code_gen", "perf": 0.872832369942, "source": "bench", "source_ref": "bench:market", "reasoning_effort": "default"}
 {"model": "z-ai/glm-5.3:batch", "category": "creative", "perf": 0.878048780488, "source": "bench", "source_ref": "bench:market", "reasoning_effort": "default"}
 {"model": "z-ai/glm-5.3:batch", "category": "e2e_vision", "perf": 0.855263157895, "source": "bench", "source_ref": "bench:market", "reasoning_effort": "default"}
@@ -7597,6 +7580,21 @@
 {"model": "~deepseek/deepseek-pro-latest", "category": "tool_use", "perf": 0.5, "source": "family", "source_ref": "alias:accounts/fireworks/routers/deepseek-pro-latest", "reasoning_effort": "default"}
 {"model": "~deepseek/deepseek-pro-latest", "category": "ui_frontend", "perf": 0.45, "source": "family", "source_ref": "alias:accounts/fireworks/routers/deepseek-pro-latest", "reasoning_effort": "default"}
 {"model": "~deepseek/deepseek-pro-latest", "category": "vision", "perf": 0.45, "source": "family", "source_ref": "alias:accounts/fireworks/routers/deepseek-pro-latest", "reasoning_effort": "default"}
+{"model": "~google/gemini-carbon-latest", "category": "code_gen", "perf": 0.947976878613, "source": "family", "source_ref": "alias:google/gemini-4-carbon", "reasoning_effort": "default"}
+{"model": "~google/gemini-carbon-latest", "category": "creative", "perf": 0.963414634146, "source": "family", "source_ref": "alias:google/gemini-4-carbon", "reasoning_effort": "default"}
+{"model": "~google/gemini-carbon-latest", "category": "e2e_vision", "perf": 0.95, "source": "family", "source_ref": "alias:google/gemini-4-carbon", "reasoning_effort": "default"}
+{"model": "~google/gemini-carbon-latest", "category": "long_doc", "perf": 0.966666666667, "source": "family", "source_ref": "alias:google/gemini-4-carbon", "reasoning_effort": "default"}
+{"model": "~google/gemini-carbon-latest", "category": "long_horizon", "perf": 0.93063583815, "source": "family", "source_ref": "alias:google/gemini-4-carbon", "reasoning_effort": "default"}
+{"model": "~google/gemini-carbon-latest", "category": "mechanical", "perf": 0.767857142857, "source": "family", "source_ref": "alias:google/gemini-4-carbon", "reasoning_effort": "default"}
+{"model": "~google/gemini-carbon-latest", "category": "ui_frontend", "perf": 0.991869918699, "source": "family", "source_ref": "alias:google/gemini-4-carbon", "reasoning_effort": "default"}
+{"model": "~google/gemini-hydrogen-latest", "category": "code_gen", "perf": 0.942196531792, "source": "family", "source_ref": "alias:gemini-4-hydrogen", "reasoning_effort": "default"}
+{"model": "~google/gemini-hydrogen-latest", "category": "creative", "perf": 0.990384615385, "source": "family", "source_ref": "alias:gemini-4-hydrogen", "reasoning_effort": "default"}
+{"model": "~google/gemini-hydrogen-latest", "category": "long_doc", "perf": 0.733333333333, "source": "family", "source_ref": "alias:gemini-4-hydrogen", "reasoning_effort": "default"}
+{"model": "~google/gemini-hydrogen-latest", "category": "long_horizon", "perf": 0.947976878613, "source": "family", "source_ref": "alias:gemini-4-hydrogen", "reasoning_effort": "default"}
+{"model": "~google/gemini-hydrogen-latest", "category": "ui_frontend", "perf": 0.972067039106, "source": "family", "source_ref": "alias:gemini-4-hydrogen", "reasoning_effort": "default"}
+{"model": "~google/gemini-neon-latest", "category": "agent_tick", "perf": 0.586, "source": "family", "source_ref": "alias:google/gemini-4-neon", "reasoning_effort": "default"}
+{"model": "~google/gemini-neon-latest", "category": "code_gen", "perf": 0.462, "source": "family", "source_ref": "alias:google/gemini-4-neon", "reasoning_effort": "default"}
+{"model": "~google/gemini-neon-latest", "category": "terminal", "perf": 0.652, "source": "family", "source_ref": "alias:google/gemini-4-neon", "reasoning_effort": "default"}
 {"model": "~moonshotai/kimi-latest", "category": "agent_tick", "perf": 0.9216, "source": "family", "source_ref": "alias:accounts/fireworks/routers/kimi-latest", "reasoning_effort": "default"}
 {"model": "~moonshotai/kimi-latest", "category": "code_gen", "perf": 0.75, "source": "family", "source_ref": "alias:accounts/fireworks/routers/kimi-latest", "reasoning_effort": "default"}
 {"model": "~moonshotai/kimi-latest", "category": "creative", "perf": 0.980769230769, "source": "family", "source_ref": "alias:accounts/fireworks/routers/kimi-latest", "reasoning_effort": "default"}
