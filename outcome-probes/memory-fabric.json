@@ -1,0 +1,12 @@
+{
+  "authored_at": "2026-12-01T06:50:19Z",
+  "authored_by": "auger-foreman tick 2026-12-01 t5: unblocking red main CI — probe left missing by the memory-fabric-foreman registry seed c2a15c05",
+  "probes": [
+    {
+      "id": "memory-fabric-P1",
+      "kind": "outcome",
+      "statement": "memory-fabric: its next dispatch lands memory-client work (H3 memory fabric) with the registry seeded in projects.jsonl AND this probe's outcome stated from real dispatch evidence, CI green on the resulting commit"
+    }
+  ],
+  "project": "memory-fabric"
+}
