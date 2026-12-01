@@ -649,6 +649,7 @@
 {"id": "mafia-ai-benchmark-review-qa", "sensitivity": "open", "board_type": "jsonl", "profile": "P9_REVIEW"}
 {"id": "mafia-ai-benchmark-sync", "sensitivity": "open", "board_type": "", "profile": "P8_SYNC"}
 {"id": "mafia-benchmark-sync", "sensitivity": "open", "board_type": "", "profile": "P8_SYNC"}
+{"id": "memory-fabric-foreman", "sensitivity": "open", "board_type": "jsonl", "profile": "P0_FORE"}
 {"id": "mischief-chaos", "sensitivity": "open", "board_type": "jsonl", "profile": "P9_REVIEW"}
 {"id": "mischief-chaos-dogfood", "sensitivity": "open", "board_type": "jsonl", "profile": "P8_SYNC"}
 {"id": "mischief-chaos-pm", "sensitivity": "open", "board_type": "jsonl", "profile": "P8_SYNC"}
