@@ -1,0 +1,30 @@
+{
+  "tick": "task-router-dogfood-2026-11-30-22-01-19",
+  "fire": 4,
+  "tested_commit": "87eb41a145ece80801980ec339c24748f4746326",
+  "local_head": "98d02344140c402f0e15b80097441cddf824c887",
+  "product_delta_since_tested": "empty (all intervening commits touch only .coding-hermes/, docs/dogfood/, skills/task-router-usage/)",
+  "arm": "documented read CLI verbs never driven by fires 1-3 of this tick: router validate, router estimate, router status — on a fresh git archive HEAD consumer",
+  "method": "git archive HEAD -> scratch root; seed (prerequisite) then validate --json cold+warm, estimate, status, all timed with /usr/bin/time",
+  "results": {
+    "seed": {"rc": 0, "wall_s": 96.14, "maxrss_kb": 223056, "note": "loadavg ~61 (49/52 5min); prior same-tick cold seeds 37.63s at lower load, run-47 55.55s, run-48 12.80s on another host — host-load dominated, no new floor"},
+    "seed_stderr": "seed cache: entry rejected — derived by different code (fingerprint 8505e3b90c90 != 1be07df86794)",
+    "validate_cold": {"rc": 0, "wall_s": 0.24, "maxrss_kb": 50660, "json": "valid=true, 0 issues, 14 tables"},
+    "validate_warm": {"rc": 0, "wall_s": 0.39, "maxrss_kb": 50644},
+    "estimate": {"rc": 0, "wall_s": 1.12, "head": "xkiro/openai/gpt-6-luna", "summary": "chain total (all 22 priced hops): $0.0354  · payg 2 · subscription 19", "note": "hop 2 deepseek-duckbrain-sync/deepseek-flash shows billing 'unknown'; 2+19=21 of 22 hops accounted — TR-1000976681059-1 recurrence re-proven at HEAD"},
+    "status": {"rc": 0, "wall_s": 0.94, "registry_rows": 2273, "active": 672, "priced": 654, "providers": 30}
+  },
+  "perf_verdict": "no PERF row: every daily-driver CLI verb is 0.24-1.12s warm at 50-66MB RSS — slower than a user would notice; the seed 96s is an already-measured surface (runs 47-49: 12.8/37.6/55.6/96.1s) whose variance is host load, and its mechanism cost (the dead fast path) is owned by the new row",
+  "fingerprint_attribution": {
+    "shipped_manifest_fp": "8505e3b90c90fc763a152271e819a813a24a1de30d6a4777159b02902a49e021",
+    "derived_today": "1be07df86794036add70326c97fdbe47d5602a0b2f0af2230bdfa3c6ada74585",
+    "candidates_tested": [
+      "repo tree scripts == archive scripts (identical bytes both derive 1be07...)",
+      "code at manifest re-stamp commits 8da9c5e3 (11-29) and fe84457c (11-25) derives 1be07...",
+      "env variants AU=1/AU=0/RL=1/both -> 484f/cd0e/e70e/80c0 — none match",
+      "duckdb-absent variant -> 9060970f850a — no match",
+      "duckdb pinned only as 'duckdb' in [project.optional-dependencies]; .venv duckdb 2.0.0 installed Nov 8, stable across the 11-22..11-29 re-stamps"
+    ],
+    "conclusion": "no committed-tree environment reproduces the shipped 8505 fingerprint; the manifest has carried 8505 across five re-stamps (d68e3b7a/11-20 -> d3eee51f/11-21 -> 8505/11-22..11-29), so the fast path has been dead at shipped HEAD throughout"
+  }
+}

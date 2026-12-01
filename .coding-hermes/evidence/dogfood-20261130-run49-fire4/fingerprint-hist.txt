@@ -1,0 +1,7 @@
+fingerprint of committed DERIVATION_MODULES over history (re-derived from git, this fire):
+8da9c5e3 (manifest re-stamp 11-29) -> 1be07df86794
+fe84457c (manifest re-stamp 11-25) -> 1be07df86794
+HEAD 98d02344 -> 1be07df86794
+87eb41a1 (tested commit) -> 1be07df86794
+2cffe22c (manifest re-stamp 11-17) -> n/a: code predates the fingerprint mechanism
+shipped manifest fp at every re-stamp since 2cffe22c: 8505e3b90c90 (constant)

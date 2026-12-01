@@ -1,0 +1,18 @@
+SEED STDERR:
+seed cache: entry rejected — derived by different code (fingerprint 8505e3b90c90 != 1be07df86794)
+VALIDATE COLD (json head):
+{"valid": true, "checks": [{"name": "registry.exists", "ok": true, "detail": "/home/kara/.hermes/cache/scratch/task-router-dogfood-20261130-run49-f4/home/registry.json"}, {"name": "registry.parse", "ok": true, "detail": "valid JSON"}, {"name": "registry.version", "ok": true, "detail": "version=3"}, 
+VALIDATE WARM (json head):
+{"valid": true, "checks": [{"name": "registry.exists", "ok": true, "detail": "/home/kara/.hermes/cache/scratch/task-rout
+fp variants (clean/au1/au0/rl1/both/noduck/archive+repo):
+variant=clean fp=1be07df86794 env=RL:<unset>/AU:<unset>
+variant=au1 fp=484f7c34854c env=RL:<unset>/AU:1
+variant=au0 fp=cd0e5a95edc0 env=RL:<unset>/AU:0
+variant=rl1 fp=e70e6518ca91 env=RL:1/AU:<unset>
+variant=both fp=80c0dca4f004 env=RL:1/AU:1
+--- system python duckdb import:
+Traceback (most recent call last):
+--- fingerprint with duckdb import forced absent:
+variant=noduck fp=9060970f850a
+manifest fp:
+8505e3b90c90fc763a152271e819a813a24a1de30d6a4777159b02902a49e021

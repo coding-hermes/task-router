@@ -1397,3 +1397,75 @@ on-disk grep count 1 both verified; fires 1-2 keys also verified present).
 Evidence: `.coding-hermes/evidence/dogfood-20261130-run49-fire3/`
 (dispatch-census.json, ac-pin-decay.json).
 
+## 2026-11-30 run 49 delivery 4 — fire-4 CLI arm, dead seed-cache fast path found and filed
+
+Tick `task-router-dogfood-2026-11-30-22-01-19` (fourth delivery; dispatched ~22:01Z,
+processed ~23:42-23:59 UTC). Same gateway session family as fires 1-3. Census
+re-derived this fire: 5 dispatches of this tick label total — fires 1-3 (17:01,
+17:46, 18:27 turn_context) each covered by their entries, plus an UNDOCumented
+crashed delivery at 18:40:50 (agent.log:115138: `UnscopedSecretError` /
+MATRIX_HOME_ROOM, a gateway multiplexing bug in scheduler_delivery.py:487 — the
+dispatch never produced a log entry and left no product trace; fire 3's census
+implicitly skipped it, flagged here). This fire's own turn_context is past the
+agent.log tail at census time.
+
+**Product delta since the tested commit `87eb41a1` is STILL zero** (checked at
+HEAD `98d02344`; `git diff --name-only` across the range touches only
+`.coding-hermes/`, `docs/dogfood/`, `skills/task-router-usage/`), so the run-49
+use leg is NOT re-driven and no PERF row is minted. The install leg stays
+covered by fire 2's terminal battery (collected 23:22Z; `ci-act` remains the
+same UNVERIFIED clause, harness/hardware-side, not re-run — this is again not an
+install-bearing fire).
+
+**This fire's one new arm: the documented read CLI verbs** `router validate`,
+`router estimate`, `router status` (fires 1-3 drove seed/spawn and API routes;
+the standalone CLI verbs were untouched this tick). Fresh `git archive` of HEAD
+into a unique scratch root; seed as prerequisite; all four verbs rc=0.
+`validate --json` → valid=true, 14/14 checks; `estimate P1_CODING` 1.12s;
+`status` 0.94s; all comfortably in the 0.24-1.39s band — nothing slow enough
+that a user would notice, so no PERF row (see the skill's rule: a win nobody
+can feel is not a finding).
+
+**Real finding, filed: the shipped seed-cache fast path is dead.**
+`router.seedrc=0` in 96.14s (loadavg ~61; prior same-surface cold seeds ran
+12.8/37.6/55.6s at lower load — host-load dominated, no new floor) but stderr
+rejects the shipped cache on EVERY run: `seed cache: entry rejected — derived
+by different code (fingerprint 8505e3b90c90 != 1be07df86794)`. Attribution,
+all re-derived from git this fire: the committed code (HEAD, 87eb41a1, the
+manifest's own re-stamp commits 8da9c5e3/fe84457c, repo tree and archive alike)
+derives `1be07df86794...`; the shipped manifest carries `8505e3b90c90...`
+constant across five re-stamps (11-20 → 11-29); no committed-tree environment
+reproduces 8505 (env variants AU=1/AU=0/RL=1/both and the duckdb-absent variant
+all miss; duckdb 2.0.0 stable in .venv since Nov 8). Mechanism class:
+commit-provenance — the manifest minter derives its fingerprint from an
+environment that is not the committed tree. **Row `TR-1000976681059312` (P1)
+filed** via the minter (`board_next_id.py TR`); acceptance criteria pinned to
+the committed evidence. The owner's uncommitted 11-30 manifest re-stamp would
+NOT fix it (still 8505 there too).
+
+**Recurrence re-proven, no duplicate row:** `TR-1000976681059-1` (estimate
+summary hides the unknown-billing hop from the chain total) is pending and
+unowned; freshly re-proven at HEAD (`payg 2 · subscription 19` against "22
+priced hops" with hop 2 unknown) and recorded as a `task_evidence` event on
+that row instead of a sibling.
+
+Board state this fire: standing `boardctl validate` FAIL continues (465/629,
+all errors on events.jsonl lines ≤1202 — old foreman-minted descending
+ordinals); zero errors reference this fire's rows/events (lines 1208-1210).
+Working tree unchanged except this fire's records (the six owner data files
+stay untouched and unstaged).
+
+Unverified/unnamed arms: none new. Memory key for this delivery:
+`/dogfood/ticks/task-router/task-router-dogfood-2026-11-30-22-01-19-fire4`
+Evidence: `.coding-hermes/evidence/dogfood-20261130-run49-fire4/`
+(summary.json, census.json, fingerprint-hist.txt, fp_variants.txt,
+seed/validate/estimate/status outputs and timings).
+
+**Push: refused by the pre-push CI gate, left that way on purpose.** Commit
+`fc485255` (records-only: board tasks/events, dogfood-log, fire-4 evidence)
+attempts a normal ff push and the gate refuses on the pre-existing red
+completed run `46260811412` at the origin tip `8da9c5e3` — the same red the
+run 49 strand has been refused over since fire 1. No `ALLOW_RED_PUSH`
+override: this push carries dogfood records, not the red-fix. The fire-4
+records strand stays LOCAL with the rest of run 49 until that run is
+re-runnable or the gate opens; disclosed at the amended tip as well.

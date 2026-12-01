@@ -1,0 +1,13 @@
+{
+  "tick": "task-router-dogfood-2026-11-30-22-01-19",
+  "census_source": "~/.hermes/logs/agent.log agent.turn_context lines ONLY (detector files excluded)",
+  "deliveries": [
+    {"n": 1, "agent_log_line": 41062, "at_local": "2026-11-30 17:01:23,876", "model": "cline-pass/kimi-k3", "covered_by": "fire 1 entry (committed abe9cc06/7d9b37e2 era)"},
+    {"n": 2, "agent_log_line": 76496, "at_local": "2026-11-30 17:46:58,160", "model": "kimi-k3", "covered_by": "fire 2 entry"},
+    {"n": 3, "agent_log_line": 104533, "at_local": "2026-11-30 18:27:27,935", "model": "~moonshotai/kimi-latest", "covered_by": "fire 3 entry (cites this timestamp)"},
+    {"n": 4, "agent_log_line": 115138, "at_local": "2026-11-30 18:40:50,648", "model": "cline-pass/kimi-k3", "covered_by": "UNTITLED CRASHED DELIVERY: UnscopedSecretError (MATRIX_HOME_ROOM, gateway multiplexing bug, scheduler_delivery.py:487->:463) at delivery resolution; it never produced a log entry — flagged here per the undocumented-delivery rule; fire 3's 'third delivery' census implicitly skipped it"},
+    {"n": 5, "agent_log_line": "not found in agent.log at census time (log tail ends 18:44); this fire's own delivery, processed 2026-11-30 ~23:42 UTC", "model": "see this fire's turn_context", "covered_by": "fire 4 entry (this one)"}
+  ],
+  "prior_undocumented": true,
+  "note": "the 18:40:50 dispatch left no product trace and no entry of its own; its only evidence is the traceback block following agent.log:115138"
+}
