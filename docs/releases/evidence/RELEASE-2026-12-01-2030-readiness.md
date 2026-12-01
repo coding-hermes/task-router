@@ -113,3 +113,19 @@ ci=6, perf=10, non_conventional=62 (subjects printed in full by the parser).
 - Health: :9391 loaded_source_sha == live 5d598490, stale=true (flag-only, loaded_commit 182224f1); :9092 connection refused.
 - df /: 1.8T total, 1.4T used, 313G free, 83%.
 - Corrected prior pass binding: candidate_sha in this file supersedes 359a8cda (2026-11-26) for any product-path diff.
+
+## Correction (2026-12-01, committed same tick): shared-checkout divergence found at push time
+
+The initial carrier of this artifact was committed (1086210c) on the shared
+checkout's LOCAL main, whose parent is e1862d66e38d — a commit origin/main does
+not carry. Local main and origin/main DIVERGE (merge-base 479a29de; left-right
+5/7). The carrier was re-landed onto the authority tip by cherry-pick and
+pushed as bda191e0 (parent 7ffffc2d, fast-forward, board-merge-driver merged
+622 rows clean). The divergence and the reconcile direction are filed as
+RELEASE-2026-12-01-001 (P1). The measured candidate (7ffffc2d), the census
+range, the CI receipts and every gate reading above are unchanged: the 7
+local-only commits on the diverged side are self-declared bookkeeping
+(records(dogfood) fire-13/14/15, pm cycles 11/12) with empty product deltas.
+The first copy of this artifact exists only in the local diverged lineage
+(1086210c on /home/kara/task-router); the copy of record is the one at
+origin/main bda191e0.
