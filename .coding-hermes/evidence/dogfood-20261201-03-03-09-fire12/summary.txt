@@ -17,11 +17,12 @@ State at close (receipt tip):
                events 1225 rows
                (fire 11 read 186 pending; 645844ce moved five QA rows
                pending->blocked, which is exactly the delta)
-  owner files  ELEVEN data paths modified and UNSTAGED (owner/daily-sweep
-               rulings; this fire never staged, reverted or committed them)
-  gitreins     .gitreins/tasks.yaml is in an in-flight UU conflict (mtime 06:40,
-               sibling gitreins judge processes live, no merge/rebase marker).
-               Left untouched; no product path is affected.
+  owner files  At this fire's writes: ELEVEN data paths were modified and
+               UNSTAGED, and this fire never staged, reverted or committed them.
+               At the receipt tip they are no longer dirty: sibling 7ea10444
+               committed the data/lifecycle and data/tables sweep, and the
+               working tree is CLEAN. The in-flight .gitreins/tasks.yaml UU
+               conflict was also resolved by sibling work before the receipt.
   install leg  EXECUTED this fire on an alternate bunker, because the lane prompt
                requires it and the harness default (bunker-mvp) is unreachable.
                bunker-las-03, clean clone at 76c21064, TARGET-BINDING bound,
