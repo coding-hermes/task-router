@@ -1636,6 +1636,16 @@ end; its un-bootstrapped refusal is the rough edge, now `PERF-4`. Zero product
 code, visibility, permission or credential changes. Left in the repo:
 `docs/dogfood/2026-12-01-run49-fire6-{integration,diagnostics}.md`, the evidence
 dir `dogfood-20261201-run49-fire6/`, `PERF-4`, and a `router decide` section in
-`skills/task-router-usage/SKILL.md`. Push status is not asserted in this entry;
-the landing is verified separately and recorded as a correction if it follows.
-Memory key: `/dogfood/ticks/task-router/task-router-dogfood-2026-11-30-22-01-19-fire6`.
+`skills/task-router-usage/SKILL.md`. Memory key:
+`/dogfood/ticks/task-router/task-router-dogfood-2026-11-30-22-01-19-fire6`.
+
+**Push: the records commit LANDED.** `git push origin main` at `7bfd4e88`
+printed `CI GATE: SKIP — CI state unknowable` (gh not authenticated),
+`board_commit_boundary_gate: OK`, `inv4 … PASS`, and
+`e89e2174..7bfd4e88 main -> main`. Verified after the push:
+`git ls-remote origin refs/heads/main` = `7bfd4e88`, local HEAD = `origin/main` =
+`7bfd4e88`, `rev-list --left-right --count` = `0 0`, and
+`git show origin/main:.coding-hermes/board/tasks.jsonl | grep -c '"id":"PERF-4"'`
+= 1. The remote integration report begins with the fire-6 heading. This
+correction entry is the only follow-up commit. The gate degradation is noted,
+not used: no `ALLOW_RED_PUSH` was set and nothing was overridden.

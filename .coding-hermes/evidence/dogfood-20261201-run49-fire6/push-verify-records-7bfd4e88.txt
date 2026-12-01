@@ -1,0 +1,24 @@
+Fire 6 records push verification (before the correction commit)
+
+$ git ls-remote origin refs/heads/main
+7bfd4e880af0ee6abee50dab9bca53db9c4d1f6d	refs/heads/main
+
+$ git rev-parse HEAD origin/main
+7bfd4e880af0ee6abee50dab9bca53db9c4d1f6d
+7bfd4e880af0ee6abee50dab9bca53db9c4d1f6d
+
+$ git rev-list --left-right --count HEAD...origin/main
+0	0
+
+$ git show origin/main:.coding-hermes/board/tasks.jsonl | grep -c '"id":"PERF-4"'
+1
+
+$ git show origin/main:docs/dogfood/2026-12-01-run49-fire6-integration.md | head -1
+# Dogfood run 49 fire 6 — 2026-12-01 — ACP-ROUTER-001 execution decision
+
+Pre-push output:
+CI GATE: SKIP — CI state unknowable (gh not authenticated). Proceeding.
+board_commit_boundary_gate: OK (0 completion flips, all evidence-bound; 0 off-vocabulary priority emissions)
+inv4 (TR-362): PASS (0 routable perf-less lanes added/changed)
+To github.com:coding-hermes/task-router.git
+   e89e2174..7bfd4e88  main -> main
