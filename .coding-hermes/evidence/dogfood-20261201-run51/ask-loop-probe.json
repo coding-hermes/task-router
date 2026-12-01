@@ -1,0 +1,62 @@
+{
+ "repo": "/home/kara/.hermes/cache/scratch/taskrouter-run51",
+ "scratch_root": "/mnt/ssd/tmp/router-ask-real-use-6wsjm3h1",
+ "cases": [
+  {
+   "case": "candidate-cache",
+   "ok": true,
+   "cold_cached": false,
+   "warm_cached": true,
+   "generator_calls": 1,
+   "entries": 1
+  },
+  {
+   "case": "decision-invalidation",
+   "ok": true,
+   "old_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "new_hash": "40eba25af959d78e6ebe81a311e5eb535fdbe2cac57762407f70433bc4fc0fd1",
+   "hash_moved": true,
+   "cached": false,
+   "generator_calls": 2,
+   "entries": 1
+  },
+  {
+   "case": "recall-cache",
+   "ok": true,
+   "first_cached": false,
+   "second_cached": true,
+   "provider_calls": 1,
+   "first_round_trips": 1,
+   "second_round_trips": 0
+  },
+  {
+   "case": "broken-config",
+   "ok": true,
+   "problems": [
+    "ask config /mnt/ssd/tmp/router-ask-real-use-6wsjm3h1/bad-config.json unreadable: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)"
+   ],
+   "generator": "jev"
+  },
+  {
+   "case": "unknown-generator",
+   "ok": true,
+   "raised": "unknown ask generator 'typo'; known generators: jev, heuristic (set ROUTER_ASK_GENERATOR or ROUTER_ASK_CONFIG)"
+  },
+  {
+   "case": "config-recall-ttl",
+   "ok": false,
+   "configured_ttl_s": 1.0,
+   "effective_default_ttl_s": 900.0,
+   "age_s": 30,
+   "served_after_configured_expiry": true,
+   "expectation": "expired after 1s if the documented config key is honored"
+  },
+  {
+   "case": "explicit-recall-ttl",
+   "ok": true,
+   "ttl_s": 1.0,
+   "age_s": 30,
+   "served_after_expiry": false
+  }
+ ]
+}

@@ -1,0 +1,74 @@
+{
+  "tick": "task-router-dogfood-2026-12-01-06-54-43",
+  "run": 51,
+  "target": "task-router",
+  "commit": "716087372d3d253b8bdc66b37d4152a7e52f472b",
+  "head_equals_origin_main": true,
+  "surface": "AUG-SURGERY-1 ask loop: heuristic generator, candidate cache, recall cache, configuration",
+  "verdict": "PROMISING-BUT-ROUGH",
+  "setup": {
+    "mode": "detached worktree",
+    "path": "/home/kara/.hermes/cache/scratch/taskrouter-run51",
+    "python": "3.14.5",
+    "install": "uv pip install -e .",
+    "version": "task-router==0.3.0",
+    "build_s": 7.76,
+    "install_s": 0.002
+  },
+  "probe": {
+    "cases_total": 7,
+    "cases_ok": 6,
+    "failed_case": "config-recall-ttl",
+    "configured_ttl_s": 1.0,
+    "effective_default_ttl_s": 900.0,
+    "age_s": 30,
+    "served_after_configured_expiry": true,
+    "explicit_ttl_control": "expired at 30s with ttl_s=1"
+  },
+  "tests": {
+    "command": "pytest -q tests/test_ask_candidate_cache.py tests/test_ask_generator_pluggable.py tests/test_ask_recall_cache.py",
+    "result": "16 passed",
+    "wall_s": 3.15,
+    "gap": "no test joins load_config recall_ttl_s to recall() cache construction"
+  },
+  "performance": {
+    "cold_cli_router_jev_ms": {"mean": 367.0, "min": 329.0, "max": 411.1, "runs": 10},
+    "cold_import_classify_ms": 37.8,
+    "candidate_cache_hit_process_ms": {"mean": 32.7, "min": 29.3, "runs": 10},
+    "user_noticeable": false,
+    "perf_row_filed": false
+  },
+  "install_leg": {
+    "status": "fresh-install OK; later test/chaos cells pending",
+    "inherited": true,
+    "target_binding": "OK",
+    "head": "716087372d3d253b8bdc66b37d4152a7e52f472b",
+    "agent": "eee04b54",
+    "server": "bunker-mvp",
+    "fresh_install": "duckdb-2.0.1 pyyaml-6.0.4 task-router-0.3.0",
+    "artifact": "/home/bunker-eee04b54/tools/venv/bin/router",
+    "evidence": ".coding-hermes/evidence/dogfood-20261201-run51/install-bunker.jsonl"
+  },
+  "findings": [
+    {
+      "id": "TASKROUTER-DOGFOOD-1",
+      "type": "bug",
+      "priority": "P2",
+      "title": "Ask-loop recall_ttl_s config is read but never applied: 1-second TTL still serves entries for 900 seconds"
+    }
+  ],
+  "board": {
+    "rows_before": 615,
+    "rows_after": 616,
+    "unique_ids_after": 616,
+    "pending_after": 186,
+    "validate_baseline": "FAIL (465 errors, 630 warnings) descending event ids, pre-existing"
+  },
+  "artifacts": [
+    "docs/dogfood/2026-12-01-run51-integration.md",
+    "docs/dogfood/2026-12-01-run51-diagnostics.md",
+    "skills/task-router-usage/SKILL.md",
+    ".coding-hermes/dogfood-log.md",
+    ".coding-hermes/evidence/dogfood-20261201-run51/"
+  ]
+}

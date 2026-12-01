@@ -607,6 +607,18 @@ process still hits disk. A recall cache pays one embedding round-trip per
 was `cached:false`, the second `cached:true`, and the post-write ask `cached:false`; recall
 round-trips were `[1, 0]` for one query/version and `1` for a new corpus version.
 
+**Known bug (run 51, verified live 2026-12-01):** `recall_ttl_s` in `ROUTER_ASK_CONFIG` is
+parsed but **not applied by `recall()`**. A configured 1-second TTL still served a
+30-second-old entry; the effective TTL was the 900-second default
+(`scripts/router_ask.py:586` constructs `RecallCache(ttl_s=None)` without calling
+`load_config`). Until `TASKROUTER-DOGFOOD-1` lands, construct the cache explicitly when a
+short TTL matters:
+
+```python
+cache = router_ask.RecallCache(root=ask_root, ttl_s=60)  # explicit value IS honored
+router_ask.recall(text, provider, corpus_version=v, cache=cache)
+```
+
 Pitfalls:
 - `router_ask.py --text` prints the config object AND the score object to stdout — it is not a
   single JSON document. Use `router_jev.py` for machine output, or `jq -s '.[-1]'`.

@@ -1,0 +1,62 @@
+{
+ "config": {
+  "generator": "jev",
+  "recall_ttl_s": 900,
+  "config_path": null,
+  "problems": []
+ },
+ "generator": "jev",
+ "state_dir": "/home/kara/.hermes/model-router"
+}
+{
+ "scorer": "heuristic",
+ "model": "ask-heuristic-v1",
+ "matrix": {
+  "agent_tick": 0,
+  "code_gen": -1,
+  "creative": 0,
+  "debug": -1,
+  "delegation": 0,
+  "e2e_vision": 0,
+  "guard": 0,
+  "long_doc": 0,
+  "long_horizon": 0,
+  "math": 0,
+  "mechanical": 0,
+  "mock": 0,
+  "multilingual": 0,
+  "reasoning": 0,
+  "refactor": -2,
+  "review": 0,
+  "schema": 0,
+  "security": 0,
+  "spec_docs": 0,
+  "terminal": 0,
+  "test": 0,
+  "tool_use": 0,
+  "ui_frontend": 0,
+  "vision": 0
+ },
+ "complexity_sig": "db6a44b048a043c0676bfd60c28fb6fba07fc60c",
+ "confidence": null,
+ "score": 0.6666666666666666,
+ "band": "mid",
+ "band_title": "moderate: some reasoning, a few files",
+ "band_note": "mid-tier coding lanes; isolated debugging",
+ "prompt_version": null,
+ "cost": null,
+ "categories_known": 24,
+ "legend": null,
+ "key_name": null,
+ "problems": [],
+ "raw": {
+  "tokens": 18,
+  "category_pressure": {
+   "code_gen": 0.5,
+   "debug": 2.0,
+   "test": 1.0
+  },
+  "generator": "heuristic",
+  "configured_generator": "jev"
+ }
+}

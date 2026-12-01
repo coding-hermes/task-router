@@ -2118,3 +2118,49 @@ validate/spawn/ask captures, two-process consumer outputs, `board-validate.log`,
 permission or credential changes. The five owner data files
 (`data/lifecycle.jsonl`, `data/tables/{model_perf,model_tier,models,providers}.jsonl`)
 remain modified and UNSTAGED; the seed-cache manifest is committed by `42679c00`.
+## 2026-12-01 — Run 51: the ask loop's configured TTL is parsed but not applied
+
+Tick `task-router-dogfood-2026-12-01-06-54-43`, first delivery of this label. Tested
+commit **`716087372d3d253b8bdc66b37d4152a7e52f472b`** (HEAD == `origin/main`). The
+surface is the AUG-SURGERY-1 ask loop used as a consumer: install it clean, select
+the offline heuristic generator, drive the candidate and recall caches, then honour
+the documented configuration.
+
+**Promise tested:** a developer can install the current commit, run the ask loop
+without a key or network, and trust `recall_ttl_s` to bound how long an embedding
+result is served.
+**Verdict: PROMISING-BUT-ROUGH, surface-scoped.** A detached worktree at HEAD plus
+`uv venv` + `uv pip install -e .` built `task-router==0.3.0` in 7.76 s and installed
+it in 2 ms. `router_jev.py --text` returned one JSON classification in **367.0 ms
+mean / 329.0 ms min** over 10 hyperfine runs; import + classify in one cold
+interpreter took **37.8 ms**; a candidate-cache hit including process start took
+**32.7 ms mean / 29.3 ms min**. Nothing is user-noticeable, so no PERF row and no
+profile were warranted. The ask modules passed **16 tests in 3.15 s**.
+
+**One real defect, one row.** `docs/configuration.md:117` says the recall cache TTL
+is controlled by `recall_ttl_s` (default 900 s), and `load_config` parses it at
+`scripts/router_ask.py:135-143`. But `recall()` at `scripts/router_ask.py:586`
+constructs `RecallCache(ttl_s=None)` (default 900 at line 534) and never consults
+the config. The probe configured **1 second**, wrote at fake `t=1000`, read at
+`t=1030`, and **still received the row**; an explicit `RecallCache(ttl_s=1)` expired
+the same row. The existing tests pass an explicit TTL, so the gap is invisible to
+all 16. Filed as **`TASKROUTER-DOGFOOD-1`** (bug, P2), with the probe and code
+lines in its acceptance. Board census after filing: **616 rows / 616 unique ids /
+186 pending**; `boardctl validate` remains the pre-existing `FAIL (465 errors, 630
+warnings)` from descending event ids, with no error naming this row or event.
+
+**Install leg is not silent.** The current-commit battery had already been launched
+by the preceding fire at 07:08:22Z (`target-binding OK` at `71608737`, agent
+`eee04b54` @ bunker-mvp, ttl 4h). This fire collected its JSONL rather than
+relaunching: `fresh-install OK` (`duckdb-2.0.1`, `pyyaml-6.0.4`,
+`task-router-0.3.0`; artifact `/home/bunker-eee04b54/tools/venv/bin/router`), `lint
+N/A`. The later test/chaos cells were pending at collection and are **not claimed
+green**. No SKIPPED-install row is needed because the install cell ran.
+
+**Left in the repo:** `docs/dogfood/2026-12-01-run51-integration.md`,
+`docs/dogfood/2026-12-01-run51-diagnostics.md`, the known-bug warning in
+`skills/task-router-usage/SKILL.md`, and
+`.coding-hermes/evidence/dogfood-20261201-run51/` (`summary.json`, probe rig and
+JSON, hyperfine captures, cold-import timing, ask test output, `install-bunker.jsonl`).
+No product code, existing board-row status, visibility, permission or credential
+changes. The owner data files remain modified and UNSTAGED.

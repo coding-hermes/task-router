@@ -1220,3 +1220,4 @@
 {"event_type": "task_created", "actor": "foreman", "timestamp": "2026-12-01T03:56:54Z", "id": 1794115000000000165, "task_id": "QA-TASKROUTER-28", "tick_number": null, "detail": "{\"id\":\"QA-TASKROUTER-28\",\"status\":\"pending\"}"}
 {"event_type": "task_created", "actor": "foreman", "timestamp": "2026-12-01T04:37:46Z", "id": 1794115000000000166, "task_id": "TR-1000976681059315", "tick_number": null, "detail": "{\"id\":\"TR-1000976681059315\",\"status\":\"pending\"}"}
 {"event_type": "task_created", "actor": "foreman", "timestamp": "2026-12-01T05:12:28Z", "id": 1794115000000000167, "task_id": "QA-TASKROUTER-29", "tick_number": null, "detail": "{\"id\":\"QA-TASKROUTER-29\",\"status\":\"pending\"}"}
+{"event_type": "task_created", "actor": "foreman", "timestamp": "2026-12-01T07:35:50Z", "id": 1794115000000000168, "task_id": "TASKROUTER-DOGFOOD-1", "tick_number": null, "detail": "{\"id\":\"TASKROUTER-DOGFOOD-1\",\"status\":\"pending\"}"}
