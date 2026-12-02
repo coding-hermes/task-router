@@ -1229,3 +1229,4 @@
 {"event_type": "task_created", "actor": "foreman", "timestamp": "2026-12-01T17:30:38Z", "id": 1000296550015111, "task_id": "QA-TASKROUTER-30", "tick_number": null, "detail": "{\"id\":\"QA-TASKROUTER-30\",\"status\":\"pending\"}"}
 {"event_type": "task_created", "actor": "foreman", "timestamp": "2026-12-01T17:30:38Z", "id": 1000318097170670, "task_id": "TR-068-R2", "tick_number": null, "detail": "{\"id\":\"TR-068-R2\",\"status\":\"pending\"}"}
 {"event_type": "task_created", "actor": "foreman", "timestamp": "2026-12-01T21:03:43Z", "id": 1000729113536461, "task_id": "QA-TASKROUTER-31", "tick_number": null, "detail": "{\"id\":\"QA-TASKROUTER-31\",\"status\":\"pending\"}"}
+{"event_type": "task_created", "actor": "foreman", "timestamp": "2026-12-02T12:21:42Z", "id": 1794115000000000174, "task_id": "TR-CI-001", "tick_number": null, "detail": "{\"id\":\"TR-CI-001\",\"status\":\"pending\"}"}
