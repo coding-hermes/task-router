@@ -761,6 +761,22 @@ POST_DEDUPE_ADDITIONS = {
     (("xkiro-2", "meta/muse-spark-1.3-contributor")): "2026-12-01 arrivals — models.dev sync 2026-12-01 catalog arrivals (9 sync lanes incl. step-5/hy4-flash/-latest trio/kimi-pro-latest + 6 clinepass sync lanes); arrival-day gated same tick (TR-362-disable / alias / stamp)",
     (("xkiro-2", "meta/muse-spark-open")): "2026-12-01 arrivals — models.dev sync 2026-12-01 catalog arrivals (9 sync lanes incl. step-5/hy4-flash/-latest trio/kimi-pro-latest + 6 clinepass sync lanes); arrival-day gated same tick (TR-362-disable / alias / stamp)",
     (("xkiro-2", "tencent/hy4")): "2026-12-01 arrivals — models.dev sync 2026-12-01 catalog arrivals (9 sync lanes incl. step-5/hy4-flash/-latest trio/kimi-pro-latest + 6 clinepass sync lanes); arrival-day gated same tick (TR-362-disable / alias / stamp)",
+    # 2026-12-02 tick (model-router-refresh cron): 9 arrivals — 6 models.dev sync
+    # (glm-5.4 generation x2, ergo-1.0 x2, toolcall:free, beam-contributor) +
+    # 3 clinepass API sync (ergo-1.0/toolcall:free/glm-5.4). All arrival-day
+    # gated same tick (lesson arrival-day-tier-or-disable): manual fills priced
+    # zai-glm glm-5.4 (5.3 multiplier parity per launch reports) + morph-ergo
+    # (input-sticker manual-fill law); the rest TR-362-disabled (new-gen
+    # glm-5.4, no measured base for ergo/beam/toolcall).
+    (("clinepass", "ergo-1.0")): "2026-12-02 arrivals — clinepass API sync arrival, plan-sweep disabled on arrival (PAYG outside flat plan)",
+    (("clinepass", "toolcall:free")): "2026-12-02 arrivals — clinepass API sync arrival (:free discount row), TR-362-disabled (meta-router task endpoint, no measured base; discount kept for audit)",
+    (("clinepass", "glm-5.4")): "2026-12-02 arrivals — clinepass API sync arrival, plan-sweep disabled on arrival (PAYG outside flat plan)",
+    (("morph", "morph-ergo")): "2026-12-02 arrivals — models.dev sync catalog arrival, manual sticker fill 1.0 (input-sticker law; per-token morph lane), TR-362-disabled (no measured base for ergo-1.0)",
+    (("opencode-go", "beam-contributor")): "2026-12-02 arrivals — models.dev sync catalog arrival, empty-sticker blended-est 0.0 kept for audit, TR-362-disabled (contributor variant, no measured base, alias uncorroborable without a sticker)",
+    (("openrouter", "amazon/ergo-1.0")): "2026-12-02 arrivals — models.dev sync catalog arrival, sticker-priced 1.0, TR-362-disabled (no measured base for ergo-1.0)",
+    (("openrouter", "scaledown/toolcall:free")): "2026-12-02 arrivals — models.dev sync catalog arrival (:free 0/0 sticker), TR-362-disabled (task endpoint, no measured base)",
+    (("openrouter", "z-ai/glm-5.4")): "2026-12-02 arrivals — models.dev sync catalog arrival, sticker 1.4/4.4 == official launch pricing, TR-362-disabled (NEW generation; cross-gen alias forbidden 2026-11-23 law)",
+    (("zai-glm", "glm-5.4")): "2026-12-02 arrivals — models.dev sync catalog arrival, manual points formula 0.207 (glm-5.3 multiplier 6.9 x $0.03; launch at 5.3 prices, on every Coding Plan tier per z.ai/subscribe), TR-362-disabled (new generation unmeasured)",
 }
 
 

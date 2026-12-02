@@ -136,6 +136,7 @@
 {"id": "ch-eta", "sensitivity": "open", "board_type": "jsonl", "profile": "P7_MOCK"}
 {"id": "ch-gamma", "sensitivity": "open", "board_type": "jsonl", "profile": "P7_MOCK"}
 {"id": "ch-zeta", "sensitivity": "open", "board_type": "jsonl", "profile": "P7_MOCK"}
+{"id": "chd-foreman", "sensitivity": "open", "board_type": "jsonl", "profile": "P0_FORE"}
 {"id": "chimera-v2", "sensitivity": "open", "board_type": "jsonl", "profile": "P0_FORE"}
 {"id": "chimera-v2-docs", "sensitivity": "open", "board_type": "jsonl", "profile": "P3_DOCS"}
 {"id": "chimera-v2-docs-qa", "sensitivity": "open", "board_type": "jsonl", "profile": "P9_REVIEW"}
