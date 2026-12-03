@@ -1,11 +1,11 @@
 {
-  "authored_at": "2026-12-03T01:29:21Z",
-  "authored_by": "cos 2026-12-02 (chd-foreman seeded in 7a302477 without a probe row; scaffold via outcome_probes.py ensure \u2014 statement TODO for the chd owner)",
+  "authored_at": "2026-12-03T05:23:48Z",
+  "authored_by": "kanban-model-routing-cron 2026-12-03 (replaces the TODO placeholder left by the cos scaffold 43613b68; statement derived from the lane id chd-foreman, its P0_FORE profile and its board role on /home/kara/chd-service \u2014 no project-specific measurement claimed)",
   "probes": [
     {
       "id": "chd-P1",
-      "kind": "outcome",
-      "statement": "TODO(author): state the outcome this project's next dispatch must show"
+      "kind": "invariant",
+      "statement": "chd: every row the lane dispatches carries acceptance criteria whose proof is executable and paired with a negative control, and every row it closes is bound to a recorded evidence run; a decision-packet row stops at its filed ask id instead of being answered by an agent."
     }
   ],
   "project": "chd"
