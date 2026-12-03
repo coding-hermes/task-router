@@ -273,12 +273,26 @@ class ConfigResolutionTest(unittest.TestCase):
 
     @unittest.skipUnless(os.path.exists(LIVE_CONFIG), "no live config")
     def test_live_config_names_the_current_default(self):
-        """AC2 live half: the real config resolves to zai-glm/glm-5.3-flash
-        (was deepseek/deepseek-v4-flash when the card was filed)."""
+        """AC2 live half, data-driven: the guard must resolve whatever the LIVE
+        config declares, never a frozen pair.
+
+        This used to pin zai-glm/glm-5.3-flash (the default when the card was
+        filed). The owner flips the gateway default without touching this
+        repo, so a frozen literal reds the suite on a config change that is
+        nobody's defect, while proving nothing about the resolver. Assert
+        agreement with the config's OWN model block instead: it still fails if
+        the resolver invents, drops or rewrites a provider/model."""
+        cfg = self.mod.parse_config_min(LIVE_CONFIG)
         r = self.mod.resolve_default(LIVE_CONFIG)
         self.assertIsNone(r["config_error"])
-        self.assertEqual(r["provider"], "zai-glm")
-        self.assertEqual(r["model"], "glm-5.3-flash")
+        self.assertEqual(r["source"], "config")
+        self.assertTrue(r["provider"], "live config has no model.provider")
+        self.assertTrue(r["model"], "live config has no model.default")
+        self.assertEqual(
+            (r["provider"], r["model"]), (cfg["provider"], cfg["model"]),
+            f"resolver disagrees with the live config's own model block "
+            f"(resolved {r['provider']}/{r['model']}, "
+            f"config says {cfg['provider']}/{cfg['model']})")
 
 
 class HermeticEvidenceTest(unittest.TestCase):
