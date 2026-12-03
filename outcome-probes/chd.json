@@ -1,0 +1,12 @@
+{
+  "authored_at": "2026-12-03T01:29:21Z",
+  "authored_by": "cos 2026-12-02 (chd-foreman seeded in 7a302477 without a probe row; scaffold via outcome_probes.py ensure \u2014 statement TODO for the chd owner)",
+  "probes": [
+    {
+      "id": "chd-P1",
+      "kind": "outcome",
+      "statement": "TODO(author): state the outcome this project's next dispatch must show"
+    }
+  ],
+  "project": "chd"
+}
