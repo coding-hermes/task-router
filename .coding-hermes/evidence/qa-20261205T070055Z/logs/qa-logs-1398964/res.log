@@ -1,0 +1,91 @@
+PARENT_CAP=unlimited
+SUBSHELL_CAP=3145728
+CAP_EFFECTIVE=3145728 CAP_REQUESTED=3145728
+........ssssssssssssssssssssssssssssss.................................. [  2%]
+........................................................................ [  4%]
+........................................................................ [  6%]
+......................F
+=================================== FAILURES ===================================
+____________________________ test_retag_and_resolve ____________________________
+
+tmp_path = PosixPath('/tmp/pytest-of-bunker-16f87155/pytest-3/test_retag_and_resolve0')
+
+    def test_retag_and_resolve(tmp_path):
+        """Create a new version of P0_FORE, tag it, and resolve via the tag."""
+        env = _hermetic_env(tmp_path)
+        data_dir = tmp_path / "data"
+        prof_path = data_dir / "task_profiles.jsonl"
+        profiles = [json.loads(l) for l in open(prof_path) if l.strip()]
+        # insert new version, move tag
+        new_version = None
+        for p in profiles:
+            if p["id"] == "P0_FORE":
+                p["tag"] = None  # old version no longer tagged
+                new_version = {
+                    "id": "P0_FORE_v2",
+                    "title": "P0_FORE version 2",
+                    "created_at": "2026-09-01T00:00:00",
+                    "max_consecutive_per_provider": p.get("max_consecutive_per_provider"),
+                    "max_total_per_provider": p.get("max_total_per_provider"),
+                    "version": 2,
+                    "tag": "P0_FORE",
+                }
+        profiles.append(new_version)
+        _write_jsonl(prof_path, profiles)
+    
+        # copy requirements for the new version id
+        req_path = data_dir / "task_profile_requirements.jsonl"
+        reqs = [json.loads(l) for l in open(req_path) if l.strip()]
+        extra = []
+        for r in reqs:
+            if r["task_id"] == "P0_FORE":
+                extra.append({"task_id": "P0_FORE_v2", "category": r["category"], "level": r["level"]})
+        reqs.extend(extra)
+        _write_jsonl(req_path, reqs)
+    
+        # projects.jsonl references the tag "P0_FORE" for my-project by default;
+        # make sure the project row uses the tag too.
+        proj_path = data_dir / "projects.jsonl"
+        projects = [json.loads(l) for l in open(proj_path) if l.strip()]
+        for proj in projects:
+            if proj["id"] == "my-project":
+                proj["profile"] = "P0_FORE"  # tag reference
+        _write_jsonl(proj_path, projects)
+    
+>       _run(os.path.join(SCRIPTS, "router_seed.py"), env_extra=env).check_returncode()
+
+tests/test_capabilities.py:146: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = CompletedProcess(args=['/home/bunker-16f87155/tools/venv/bin/python3', '/home/bunker-16f87155/qa-task-router/scripts/r...t (SET memory_limit=\'...GB\')\n\nSee also https://duckdb.org/docs/current/guides/performance/how_to_tune_workloads\n')
+
+    def check_returncode(self):
+        """Raise CalledProcessError if the exit code is non-zero."""
+        if self.returncode:
+>           raise CalledProcessError(self.returncode, self.args, self.stdout,
+                                     self.stderr)
+E           subprocess.CalledProcessError: Command '['/home/bunker-16f87155/tools/venv/bin/python3', '/home/bunker-16f87155/qa-task-router/scripts/router_seed.py']' returned non-zero exit status 1.
+
+/usr/lib/python3.12/subprocess.py:502: CalledProcessError
+=============================== warnings summary ===============================
+tests/test_seed_refusal_atomicity.py:136
+  /home/bunker-16f87155/qa-task-router/tests/test_seed_refusal_atomicity.py:136: PytestUnknownMarkWarning: Unknown pytest.mark.timeout - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.timeout(1200)
+
+tests/test_seed_refusal_atomicity.py:176
+  /home/bunker-16f87155/qa-task-router/tests/test_seed_refusal_atomicity.py:176: PytestUnknownMarkWarning: Unknown pytest.mark.timeout - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.timeout(1200)
+
+tests/test_seed_refusal_atomicity.py:243
+  /home/bunker-16f87155/qa-task-router/tests/test_seed_refusal_atomicity.py:243: PytestUnknownMarkWarning: Unknown pytest.mark.timeout - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.timeout(1200)
+
+tests/test_symlink_path_resolution.py:471
+  /home/bunker-16f87155/qa-task-router/tests/test_symlink_path_resolution.py:471: PytestUnknownMarkWarning: Unknown pytest.mark.timeout - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.timeout(1200)  # INT-CI-20261015-01: the router_seed.py case execs the
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_capabilities.py::test_retag_and_resolve - subprocess.Called...
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+1 failed, 208 passed, 30 skipped, 4 warnings in 41.05s
