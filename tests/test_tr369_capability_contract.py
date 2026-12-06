@@ -147,18 +147,25 @@ def test_requirement_narrows_chain_and_unknown_rejected():
     import router_spawn as spawn
     tables = {name: _rows(f"{name}.jsonl")
               for name in ("category_levels", "level_defs", "models", "model_tier")}
-    reqs, err = spawn._validate_adhoc(["image_generation=1"], tables)
-    assert err is None and reqs == [("image_generation", 1)]
-    _, err = spawn._validate_adhoc(["image_generation=3"], tables)
+    reqs, err = spawn._validate_adhoc(["video=1"], tables)
+    assert err is None and reqs == [("video", 1)]
+    _, err = spawn._validate_adhoc(["video=3"], tables)
     assert err and err.get("code") == "INVALID_REQUIREMENT"
     _, err = spawn._validate_adhoc(["totally_unknown_capability=1"], tables)
     assert err and err.get("code") == "INVALID_REQUIREMENT"
-    # narrowing from DATA: strict subset, every survivor evidentially True
+    # narrowing from DATA: strict subset, every survivor evidentially True.
+    # 2026-12-06: the exemplar family moved image_generation -> video — the
+    # 12-02/12-05 owner consolidations retired the last live lanes advertising
+    # image_generation (0 true / 141 false on live lanes), while video keeps
+    # mixed evidence (53 true / 105 false). The mechanism under test (a family
+    # with evidence narrows the chain; an unevidenced family empties it) is
+    # unchanged; image_generation=1 must again narrow once an image-output
+    # lane lands.
     base = spawn._build_chain(tables, [])
-    narrow = spawn._build_chain(tables, [("image_generation", 1)])
+    narrow = spawn._build_chain(tables, [("video", 1)])
     assert 0 < len(narrow) < len(base), (
-        f"image_generation=1 did not narrow: {len(base)} -> {len(narrow)}")
-    assert all(m[5].get(cv.family_column("image_generation")) is True
+        f"video=1 did not narrow: {len(base)} -> {len(narrow)}")
+    assert all(m[5].get(cv.family_column("video")) is True
                for m in narrow)
     # unresearched is NOT support: a family with no evidenced lanes empties
     # the chain rather than guessing

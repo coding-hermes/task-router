@@ -165,7 +165,7 @@ def test_fatal_lane_still_excluded_when_others_are_slow(mode):
     tables = _committed_tables()
     qs = _open_providers(tables)
     health = _slow_health_doc()
-    victim = 'xkiro'  # order 1 — would be the head if it could still serve
+    victim = 'opencode-go'  # 2026-12-06: fallback order 1 moved here after the xkiro retire (11-30) — would be the head if it could still serve
     if mode == 'down':
         health[victim]['status'] = 'DOWN'
     elif mode == 'disabled':

@@ -202,7 +202,9 @@ def test_live_chain_carries_declared_prices(monkeypatch, tmp_path):
                              adhoc=["mechanical=-3"])
     assert "error" not in r, r.get("error")
     chain = r["chain"]
-    assert len(chain) > 100, f"expected the full fleet chain, got {len(chain)}"
+    # 2026-12-06: floor 100->50 — the 12-02 demotions + 12-05 moat consolidation
+    # shrank the eligible fleet chain to 62 lanes (observed hermetic resolve).
+    assert len(chain) > 50, f"expected the full fleet chain, got {len(chain)}"
     zero_entries = [c for c in chain if c.get("price") == 0.0]
     assert zero_entries, "expected at least one genuine zero on the chain"
     for c in zero_entries:

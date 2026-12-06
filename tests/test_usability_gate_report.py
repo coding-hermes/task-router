@@ -150,6 +150,27 @@ LANE_SPELLINGS = ('Qwen/Qwen3.8-Max-Prime', 'qwen/qwen3.8-max-prime')
 
 def test_case_variant_benchmark_yields_tier_rows_for_every_lane_spelling(tmp_path):
     env = _hermetic_env(tmp_path)
+    # 2026-12-06: the consolidated registry no longer carries either spelling
+    # LIVE (commandcode lane moat-disabled 12-05, openrouter spelling expired by
+    # the 12-02 demotion), and the seed derives tier rows for live lanes only.
+    # The mechanism under test is the seed's case-folding of evidence onto lane
+    # spellings, so this probe resurrects the two rows HERMETICALLY (in the tmp
+    # copy only — the committed rows stay retired) to keep the mechanism tested.
+    models_path = os.path.join(env['ROUTING_DATA_DIR'], 'models.jsonl')
+    revived = []
+    for line in open(models_path):
+        r = json.loads(line)
+        if (r.get('provider') == 'commandcode'
+                and r.get('model') == 'Qwen/Qwen3.8-Max-Prime') \
+                or (r.get('provider') == 'openrouter'
+                    and r.get('model') == 'qwen/qwen3.8-max-prime'):
+            r['disabled'] = False
+            r['valid_to'] = None
+            r['archive'] = False
+        revived.append(r)
+    with open(models_path, 'w') as f:
+        for r in revived:
+            f.write(json.dumps(r) + '\n')
     bench_path = os.path.join(env['ROUTING_DATA_DIR'], 'benchmarks.jsonl')
     with open(bench_path, 'a') as f:
         f.write(json.dumps({

@@ -154,7 +154,7 @@ def _seed_scratch_registry(tmp_path, reg):
     assert reg.exists(), "seed failed to produce scratch registry.json"
 
 
-def test_reprice_dry_run_does_not_change_heads(tmp_path):
+def test_reprice_dry_run_does_not_change_heads(tmp_path, monkeypatch):
     """Dry-run reprice against a scratch registry leaves fixed-profile heads alone."""
     reg = tmp_path / "registry.json"
     data_dir = tmp_path / "data" / "tables"
@@ -180,6 +180,24 @@ def test_reprice_dry_run_does_not_change_heads(tmp_path):
     import router_spawn as rs
 
     rs.REGISTRY = str(reg)
+    # 2026-12-06: pin the resolve to a HERMETIC state plane (empty state dir ->
+    # TR-345 fail-open bootstrap). It previously read the LIVE fleet state
+    # (~/.hermes/model-router), so a degraded fleet window (mass health sweep)
+    # turned the P4_SECURITY resolve into a refusal without a 'head' key and
+    # failed this test on fleet weather instead of the reprice behavior.
+    state_dir = tmp_path / "state"
+    state_dir.mkdir()
+    # TR-345: the policy gate fails CLOSED on providers absent from quota-state,
+    # so the hermetic plane must NAME the registry's providers OPEN (empty dir
+    # = everything closed = refusal before the degraded ladder could serve).
+    reg_doc = json.load(open(reg))
+    provs = ({r.get("id") for r in (reg_doc.get("tables", {}).get("providers") or []) if r.get("id")}
+             | {m.get("provider") for m in (reg_doc.get("tables", {}).get("models") or []) if m.get("provider")})
+    (state_dir / "quota-state.json").write_text(json.dumps(
+        {"providers": {p: {"status": "open"} for p in sorted(provs)}}))
+    (state_dir / "health-state.json").write_text(json.dumps({"providers": {}}))
+    (state_dir / "circuit-state.json").write_text(json.dumps({"pairs": {}}))
+    monkeypatch.setattr(rs, "MR", str(state_dir))
     before = rs.resolve(profile_id="P4_SECURITY")["head"]
     proc = _run(("router_maintain.py", "reprice", "--dry-run"), env=env, timeout=60)
     assert proc.returncode == 0, f"reprice dry-run failed: {proc.stderr[:400]}"
@@ -189,6 +207,7 @@ def test_reprice_dry_run_does_not_change_heads(tmp_path):
         f"reprice did not report noop spot-check: {proc.stderr[:400]}"
     )
     rs.REGISTRY = str(reg)
+    monkeypatch.setattr(rs, "MR", str(state_dir))
     after = rs.resolve(profile_id="P4_SECURITY")["head"]
     assert before == after, f"reprice dry-run changed P4_SECURITY head: {before} -> {after}"
 

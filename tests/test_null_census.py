@@ -226,12 +226,19 @@ def test_gate_fails_then_flips_green_on_stamp(tmp_path):
             f.write(json.dumps(r) + "\n")
     doc = json.loads(_run(tables, "--json").stdout)
     unexp = {(u["provider"], u["model"], u["field"]) for u in doc["unexplained_rows"]}
+    # 2026-12-06: assert only the fields that are ACTUALLY null on the picked
+    # lane. The public-price stamp fill (daily carriers/models.dev) can leave
+    # public_* filled while normalized_price stays NULL on bucket-plan lanes
+    # (ollama-cloud arrivals) — a filled field is legitimately absent from the
+    # unexplained census; the mutation contract covers the null ones.
     for field in (
         "normalized_price",
         "public_price",
         "public_in_per_m",
         "public_out_per_m",
     ):
+        if not _still_null(key[0], key[1], field):
+            continue
         assert (key[0], key[1], field) in unexp, field
     gate = _run(tables, "--fail-on-unexplained")
     assert gate.returncode == 1

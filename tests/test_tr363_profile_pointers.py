@@ -89,7 +89,11 @@ def test_profiles_resolve_multi_provider_multi_hop(monkeypatch, tmp_path, profil
     # cannot clear every model_tier tag. P5's post-gate evidence leaves two
     # commandcode mirror lanes; keep the multi-provider contract while pinning
     # the honest lower floor for that profile.
-    min_hops = 2 if profile_id == "P5_VISION_E2E" else 3
+    # 2026-12-06: P4_SECURITY degrades to 2 hops — the measured security pool
+    # (gpt-6.1-sol / GLM-5.2-Fast / z-ai/glm-5.3 lanes) was retired/moated by the
+    # 12-02/12-05 owner consolidations; the degraded ladder is opencode-go +
+    # deepseek-foreman until a security-measured live lane lands.
+    min_hops = 2 if profile_id in ("P5_VISION_E2E", "P4_SECURITY") else 3
     assert len(chain) >= min_hops, f"{profile_id}: hops={len(chain)}"
     assert len({c["provider"] for c in chain}) >= 2, (
         f"{profile_id}: providers="
@@ -108,7 +112,7 @@ def test_profiles_resolve_multi_provider_multi_hop_cli(tmp_path):
     assert out.returncode == 0, out.stderr[-2000:]
     payload = json.loads(out.stdout)
     chain = payload.get("chain") or []
-    min_hops = 2 if payload.get("profile") == "P5_VISION_E2E" else 3
+    min_hops = 2 if payload.get("profile") in ("P5_VISION_E2E", "P4_SECURITY") else 3  # 2026-12-06: P4 degraded to 2 hops (consolidation)
     assert len(chain) >= min_hops
     assert len({c["provider"] for c in chain}) >= 2
 

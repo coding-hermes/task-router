@@ -76,11 +76,21 @@ def _jsonl(name):
     return out
 
 
-def _live(row, today='2026-11-04'):
+def _live(row, today=None):
+    """Routable lane on the canonical TR-197 surface (data_null_census.is_live):
+    not archived, not disabled, no valid_to. Any valid_to = retired-by-date.
+
+    2026-12-06 fix: this check used to honor valid_to only when it fell before a
+    FROZEN constant ('2026-11-04'), so every lane expired after that date kept
+    counting as a live defect for a month (stale-snapshot class — the same law
+    as CRON-STATUS-LIES: a stale snapshot parameter decides the verdict).
+    Aligned with the canonical surface the null census and the commit gate use;
+    the `today` parameter is kept for signature compatibility and is unused.
+    """
+    del today  # canonical surface is date-independent; kept for callers
     if row.get('disabled') or row.get('archive') or row.get('archived'):
         return False
-    vt = row.get('valid_to')
-    if vt and str(vt)[:10] < today:
+    if row.get('valid_to'):
         return False
     return True
 

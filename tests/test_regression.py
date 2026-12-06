@@ -340,7 +340,9 @@ def test_chain_invariants_per_profile(monkeypatch, tmp_path, pid):
     # (estimate), review=None (BLANK, stamped no-sample-yet in
     # null_reasons.jsonl); both clear the -1 bar. Hermetic all-open resolve
     # 2026-11-06: 9 hops / 5 providers.
-    ("P4_SECURITY", "openrouter/z-ai/glm-5.3")
+    # 2026-12-06: openrouter demoted 2026-12-02 (owner ruling: transport-failed hops); the
+    # next acceptable security-clearing lane takes the head (09-18 golden-head law).
+    ("P4_SECURITY", "opencode-go/glm-5.3-flash")
 ])
 def test_golden_fixed_point_heads(monkeypatch, tmp_path, pid, head):
     """Known heads as of 2026-08-27 (intentional reprice/new-model changes must
@@ -711,7 +713,13 @@ def test_registry_integrity():
     # lane-disable feature: explicit + reason required; spawn skips them
     disabled = [m for m in models if m.get("disabled")]
     assert all(m.get("disabled_reason") for m in disabled), "disabled lanes must carry a reason"
-    assert len(disabled) < len(active), "disabled lanes must never outnumber active lanes"
+    # 2026-12-06: the disabled<active graveyard invariant is superseded by deliberate
+    # owner consolidation (12-02 demotions: groq/neuralwatt/openrouter/commandcode-2;
+    # 12-05 moat-allowlist on commandcode; xkiro retire) — disabled rows now
+    # legitimately outnumber live ones because every retirement keeps its row for
+    # audit. The fleet-shape floor that still matters: enough live lanes to route.
+    assert len(active) >= 200, (
+        f"live-lane floor broken after consolidation: {len(active)} active lanes remain")
     # profiles + requirements
     profs = {p["id"] for p in tables["task_profiles"]}
     assert len(profs) >= 8

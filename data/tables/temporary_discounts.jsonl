@@ -35,3 +35,5 @@
 {"provider": "clinepass", "model": "particle-1:free", "discount_type": "free", "value": 1.0, "valid_from": "2026-11-13", "valid_to": null, "source": "clinepass-api :free lane", "note": "temporary free lane — verify end date"}
 {"provider": "clinepass", "model": "ling-3.2-flash:free", "discount_type": "free", "value": 1.0, "valid_from": "2026-11-14", "valid_to": null, "source": "clinepass-api :free lane", "note": "temporary free lane — verify end date"}
 {"provider": "clinepass", "model": "toolcall:free", "discount_type": "free", "value": 1.0, "valid_from": "2026-12-02", "valid_to": null, "source": "clinepass-api :free lane", "note": "temporary free lane — verify end date"}
+{"provider": "clinepass", "model": "flint-v1.1:free", "discount_type": "free", "value": 1.0, "valid_from": "2026-12-03", "valid_to": null, "source": "clinepass-api :free lane", "note": "temporary free lane — verify end date"}
+{"provider": "clinepass", "model": "flint-latest:free", "discount_type": "free", "value": 1.0, "valid_from": "2026-12-03", "valid_to": null, "source": "clinepass-api :free lane", "note": "temporary free lane — verify end date"}

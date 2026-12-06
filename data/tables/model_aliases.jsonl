@@ -295,3 +295,10 @@
 {"model": "~google/gemini-carbon-latest", "inherits": "google/gemini-4-carbon", "note": "OR rolling latest-alias of gemini-4-carbon: sticker 2.0 == base 2.0 exact (2026-12-01 arrival-day tiering)"}
 {"model": "~google/gemini-hydrogen-latest", "inherits": "gemini-4-hydrogen", "note": "OR rolling latest-alias of gemini-4-hydrogen: sticker 1.5 == base 1.5 exact (2026-12-01 arrival-day tiering)"}
 {"model": "~google/gemini-neon-latest", "inherits": "google/gemini-4-neon", "note": "OR rolling latest-alias of gemini-4-neon: sticker 3.0 == base 3.0 exact (2026-12-01 arrival-day tiering)"}
+{"model": "deepseek/deepseek-v4.1-flash-1017:tee", "inherits": "deepseek-v4.1-flash-1017", "note": "openrouter TEE (confidential-compute) rail of the same weights; sticker 0.3 == base 0.3 — arrivals-gating 2026-12-06"}
+{"model": "z-ai/glm-5.3-flash:tee", "inherits": "glm-5.3-flash", "note": "TEE rail of the same weights; sticker 0.08 == glm-5.3-flash:tee twin — arrivals-gating 2026-12-06"}
+{"model": "~z-ai/glm-flash-latest:tee", "inherits": "glm-5.3-flash", "note": "TEE of the glm-flash-latest floating alias; sticker 0.08 == glm-5.3-flash:tee — arrivals-gating 2026-12-06"}
+{"model": "~deepseek/deepseek-flash-latest:tee", "inherits": "deepseek-flash", "note": "TEE of the deepseek-flash-latest floating alias; sticker 0.3 — arrivals-gating 2026-12-06"}
+{"model": "gemini-4-argon-contributor", "inherits": "gemini-4-argon", "note": "contributor (data-sharing) rail of the same weights; sticker 4.64 == gemini-4-argon 4.64 — arrivals-gating 2026-12-06; key corrected 2026-12-06: opencode-go lanes carry BARE model names (google/ namespace is the catalog id form, never the registry lane name)"}
+{"model": "accounts/fireworks/routers/glm-5p3-flash-us", "inherits": "glm-5.3-flash", "note": "US-region serving variant; 0.225 = 1.5x US factor corroborated by glm-5p3-us 2.1 vs glm-5p3 1.4 — arrivals-gating 2026-12-06"}
+{"model": "accounts/fireworks/routers/kimi-k3-spot", "inherits": "kimi-k3", "note": "spot serving variant of the same weights; 2.1 = 0.7x of kimi-k3 3.0 spot factor — arrivals-gating 2026-12-06"}

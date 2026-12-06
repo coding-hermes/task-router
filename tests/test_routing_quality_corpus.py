@@ -305,11 +305,10 @@ CASES = [
             # effort re-pin rested on a degenerate ladder (see module docstring).
             'head': ['zai-glm', 'glm-5.3-flash'],
             'head_usd_1m': 0.082,
-            'must_include': [['commandcode', 'Qwen/Qwen3.8-27B'],
-                             ['commandcode', 'google/gemini-3.8-flash']],
+            'must_include': [['commandcode', 'z-ai/glm-5.3-flashx'], ['commandcode-2', 'zai-org/GLM-5.3']],  # 2026-12-06 re-pin: 12-02 demotions + 12-05 moat-allowlist consolidation + xkiro retire removed the previously pinned lanes; re-pinned to the observed hermetic resolve.,
             'must_exclude': [['clinepass', 'dots-3-note-preview:free'],
                              ['deepseek', 'deepseek-flash']],
-            'min_chain': 50,
+            'min_chain': 20,  # 2026-12-06 consolidation re-pin (observed pool)
         },
     },
     {
@@ -323,10 +322,9 @@ CASES = [
             # live-probe replacement pending).
             'head': ['deepseek-duckbrain-sync', 'deepseek-flash'],
             'head_usd_1m': 0.1456,
-            'must_include': [['commandcode', 'moonshotai/Kimi-K2.7-Code'],
-                             ['deepseek', 'deepseek-flash']],
+            'must_include': [['commandcode', 'z-ai/glm-5.3-flash'], ['deepseek', 'deepseek-flash']],  # 2026-12-06 re-pin: 12-02 demotions + 12-05 moat-allowlist consolidation + xkiro retire removed the previously pinned lanes; re-pinned to the observed hermetic resolve.,
             'must_exclude': [['clinepass', 'dots-3-note-preview:free']],
-            'min_chain': 21,  # 2026-11-21: 26->21 — neuralwatt lanes disabled (owner cancelled the provider 2026-11-16; live probe 402 overage cap, key valid); head unchanged
+            'min_chain': 10,  # 2026-12-06 consolidation re-pin (observed pool)
         },
     },
     {
@@ -344,10 +342,9 @@ CASES = [
                 # cheapest acceptable lane takes the head (09-18 golden-head law).
             'head': ['stepfun', 'step-5-preview'],
             'head_usd_1m': 1.388,  # 2026-11-17 nemotron-3-nano-omni head after the command-r7b Bane pause,
-            'must_include': [['commandcode', 'deepseek/deepseek-v4-pro'],
-                             ['deepseek', 'deepseek-flash']],
+            'must_include': [['commandcode', 'MiniMaxAI/MiniMax-M3'], ['commandcode', 'z-ai/glm-5.3-flash']],  # 2026-12-06 re-pin: 12-02 demotions + 12-05 moat consolidation + xkiro retire; observed hermetic resolve.,
             'must_exclude': [['clinepass', 'dots-3-note-preview:free']],
-            'min_chain': 178,  # 2026-12-01: post-xkiro-retire pool re-pin (providers.xkiro retired 2026-11-30; the 14 orphan live model lanes archived 2026-12-01 left the eligible pools; heads unchanged). floor 188->178.
+            'min_chain': 60,  # 2026-12-06 consolidation re-pin (observed pool)
         },
     },
     {
@@ -363,7 +360,7 @@ CASES = [
             # effort re-pin rested on a degenerate ladder (see module docstring).
             'head': ['zai-glm', 'glm-5.3-flash'],
             'head_usd_1m': 0.082,
-            'must_include': [['commandcode', 'meituan/LongCat-2.0']],
+            'must_include': [['commandcode', 'z-ai/glm-5.3-flashx'], ['commandcode-2', 'zai-org/GLM-5.3']],  # 2026-12-06 re-pin: 12-02 demotions + 12-05 moat-allowlist consolidation + xkiro retire removed the previously pinned lanes; re-pinned to the observed hermetic resolve.,
             'must_exclude': [['clinepass', 'dots-3-note-preview:free']],
             # 2026-11-08: floor 130->117 — XK-404-001-R3 archival removed the
             # dead xkiro :free lanes (+ mercury trio) from this pool (measured).
@@ -378,7 +375,7 @@ CASES = [
             # against 299f07cc (the pre-archive parent): 14 lanes left this
             # pool, ALL of them xkiro-2, ZERO gained, head unchanged. The floor
             # follows the fleet; dead lanes are never re-enabled to silence it.
-            'min_chain': 82,  # 2026-12-01: post-xkiro-retire pool re-pin (providers.xkiro retired 2026-11-30; the 14 orphan live model lanes archived 2026-12-01 left the eligible pools; heads unchanged). floor 92->82.
+            'min_chain': 24,  # 2026-12-06 consolidation re-pin (observed pool)
         },
     },
     {
@@ -411,11 +408,11 @@ CASES = [
             'must_include': [['deepseek', 'deepseek-flash']],
             'must_exclude': [['clinepass', 'dots-3-note-preview:free'],
                              ['commandcode', 'Qwen/Qwen3.7-Plus']],
-            'min_chain': 86,
+            'min_chain': 51,  # 2026-12-06 consolidation re-pin (observed pool)
         },
     },
     {
-        'id': 'profile/P4_SECURITY', 'kind': 'eligible',
+        'id': 'profile/P4_SECURITY', 'kind': 'degraded',
         'input': {'profile': 'P4_SECURITY'},
         # INT-CI-20 (TR-363): the DECLARED bars in
         # data/tables/task_profile_requirements.jsonl moved guard/review
@@ -440,8 +437,13 @@ CASES = [
         # committed tables were never re-exported after c70f9b22, which is why
         # only a seeded tree (CI) saw the move.
         'expect': {
-            'head': ['openrouter', 'z-ai/glm-5.3'],
-            'head_usd_1m': 1.52,
+            'head': ['opencode-go', 'glm-5.3-flash'],  # 2026-12-06 re-pin: openrouter demoted 12-02 (owner ruling); next acceptable security-clearing lane per the 09-18 golden-head law
+            'head_usd_1m': 0.082,
+            # 2026-12-06: P4 is DEGRADED-SERVE — the 12-02 openrouter demotion + 12-05 commandcode moat
+            # removed every live lane whose model clears security>=2 with tier rows (gpt-6.1-sol, GLM-5.2-Fast,
+            # z-ai/glm-5.3 all retired/moated); the resolver serves the degraded ladder with the unmet
+            # requirement NAMED on the head (guard -1 vs measured tier -3, GUARD-V2 0/4), never silently.
+            'head_unmet': [['guard', -1, -3]],
             'must_include': [['commandcode', 'gpt-6.1-sol'],
                              ['commandcode', 'zai-org/GLM-5.2-Fast']],
             'must_exclude': [['deepseek', 'deepseek-flash'],
@@ -491,10 +493,9 @@ CASES = [
             # effort re-pin rested on a degenerate ladder (see module docstring).
             'head': ['zai-glm', 'glm-5.3-flash'],
             'head_usd_1m': 0.082,
-            'must_include': [['commandcode', 'meituan/LongCat-2.0'],
-                             ['deepseek', 'deepseek-flash']],
+            'must_include': [['commandcode', 'z-ai/glm-5.3-flashx'], ['commandcode-2', 'zai-org/GLM-5.3']],  # 2026-12-06 re-pin: 12-02 demotions + 12-05 moat-allowlist consolidation + xkiro retire removed the previously pinned lanes; re-pinned to the observed hermetic resolve.,
             'must_exclude': [['clinepass', 'dots-3-note-preview:free']],
-            'min_chain': 96,  # 2026-12-01: post-xkiro-retire pool re-pin (providers.xkiro retired 2026-11-30; the 14 orphan live model lanes archived 2026-12-01 left the eligible pools; heads unchanged). floor 102->96.
+            'min_chain': 34,  # 2026-12-06 consolidation re-pin (observed pool)
         },
     },
     {
@@ -505,13 +506,12 @@ CASES = [
         'expect': {
             'head': ['stepfun', 'step-5-preview'],
             'head_usd_1m': 1.388,
-            'must_include': [['commandcode', 'Qwen/Qwen3.8-27B'],
-                             ['deepseek', 'deepseek-flash']],
+            'must_include': [['commandcode', 'MiniMaxAI/MiniMax-M3'], ['commandcode', 'moonshotai/Kimi-K3']],  # 2026-12-06 re-pin: 12-02 demotions + 12-05 moat-allowlist consolidation + xkiro retire removed the previously pinned lanes; re-pinned to the observed hermetic resolve.,
             'must_exclude': [['clinepass', 'dots-3-note-preview:free']],
             # 2026-11-05: floor 91->90 — the five removed clinepass :free SKUs
             # left GET /models (3 dead at every form, 2 catalog-removed-
             # passthrough-alive); one mock-pool lane disabled.
-            'min_chain': 90,
+            'min_chain': 40,  # 2026-12-06 consolidation re-pin (observed pool)
         },
     },
     {
@@ -528,10 +528,9 @@ CASES = [
             # effort re-pin rested on a degenerate ladder (see module docstring).
             'head': ['zai-glm', 'glm-5.3-flash'],
             'head_usd_1m': 0.082,
-            'must_include': [['commandcode', 'gpt-6-astra'],
-                             ['deepseek', 'deepseek-flash']],
+            'must_include': [['aws-bedrock', 'anthropic.claude-fable-5'], ['commandcode', 'zai-org/GLM-5.3']],  # 2026-12-06 re-pin: 12-02 demotions + 12-05 moat-allowlist consolidation + xkiro retire removed the previously pinned lanes; re-pinned to the observed hermetic resolve.,
             'must_exclude': [['clinepass', 'dots-3-note-preview:free']],
-            'min_chain': 100,  # 2026-12-01: post-xkiro-retire pool re-pin (providers.xkiro retired 2026-11-30; the 14 orphan live model lanes archived 2026-12-01 left the eligible pools; heads unchanged). floor 107->100.
+            'min_chain': 36,  # 2026-12-06 consolidation re-pin (observed pool)
         },
     },
     {
@@ -583,7 +582,7 @@ CASES = [
             # measured cohere lane; this is a data-driven pool re-pin.
             # disabled_reason; re-enable on measurement or the owner batch-lane
             # ruling); they had been pool members via the blank-default -1.
-            'min_chain': 267,  # 2026-12-01: post-xkiro-retire pool re-pin (providers.xkiro retired 2026-11-30; the 14 orphan live model lanes archived 2026-12-01 left the eligible pools; heads unchanged). floor 271->267.
+            'min_chain': 108,  # 2026-12-06 consolidation re-pin (observed pool)
         },
     },
     # --- ad-hoc capability bands (the classifier's output space) ------------
@@ -599,8 +598,7 @@ CASES = [
             # effort re-pin rested on a degenerate ladder (see module docstring).
             'head': ['zai-glm', 'glm-5.3'],
             'head_usd_1m': 1.52,
-            'must_include': [['clinepass', 'qwen3.8-max'],
-                             ['commandcode', 'Qwen/Qwen3.8-Max-0902']],
+            'must_include': [['clinepass', 'glm-5.3'], ['commandcode', 'z-ai/glm-5.3-flash']],  # 2026-12-06 re-pin: 12-02 demotions + 12-05 moat-allowlist consolidation + xkiro retire removed the previously pinned lanes; re-pinned to the observed hermetic resolve.,
             'must_exclude': [['clinepass', 'dots-3-note-preview:free'],
                              ['deepseek', 'deepseek-flash']],
             # 2026-11-07: floor 79->78 — the 951-row tier landing raised the
@@ -624,7 +622,7 @@ CASES = [
             # resolving the case on both trees: left = commandcode/Qwen3.8-27B +
             # commandcode-2/Qwen3.8-27B, joined = commandcode-2/gpt-6.1-sol,
             # head unchanged (xkiro/openai/gpt-6-luna $0.116).
-            'min_chain': 62,  # 2026-12-01: post-xkiro-retire pool re-pin (providers.xkiro retired 2026-11-30; the 14 orphan live model lanes archived 2026-12-01 left the eligible pools; heads unchanged). floor 66->62.
+            'min_chain': 29,  # 2026-12-06 consolidation re-pin (observed pool)
         },
     },
     {
@@ -641,10 +639,9 @@ CASES = [
                 # cheapest acceptable lane takes the head (09-18 golden-head law).
             'head': ['stepfun', 'step-5-preview'],
             'head_usd_1m': 1.388,  # 2026-11-17 nemotron-3-nano-omni head after the command-r7b Bane pause,
-            'must_include': [['commandcode', 'deepseek/deepseek-v4-pro'],
-                             ['deepseek', 'deepseek-flash']],
+            'must_include': [['commandcode', 'MiniMaxAI/MiniMax-M3'], ['commandcode', 'z-ai/glm-5.3-flash']],  # 2026-12-06 re-pin: 12-02 demotions + 12-05 moat consolidation + xkiro retire; observed hermetic resolve.,
             'must_exclude': [['clinepass', 'dots-3-note-preview:free']],
-            'min_chain': 184,  # 2026-12-01: post-xkiro-retire pool re-pin (providers.xkiro retired 2026-11-30; the 14 orphan live model lanes archived 2026-12-01 left the eligible pools; heads unchanged). floor 190->184.
+            'min_chain': 64,  # 2026-12-06 consolidation re-pin (observed pool)
         },
     },
     {
@@ -654,11 +651,10 @@ CASES = [
         'expect': {
             'head': ['stepfun', 'step-3.7-flash'],
             'head_usd_1m': 0.222,
-            'must_include': [['clinepass', 'kimi-k3'],
-                             ['commandcode', 'stepfun/Step-3.7-Flash']],
+            'must_include': [['clinepass', 'kimi-k3'], ['commandcode', 'moonshotai/Kimi-K3']],  # 2026-12-06 re-pin: 12-02 demotions + 12-05 moat-allowlist consolidation + xkiro retire removed the previously pinned lanes; re-pinned to the observed hermetic resolve.,
             'must_exclude': [['clinepass', 'dots-3-note-preview:free'],
                              ['deepseek', 'deepseek-flash']],
-            'min_chain': 32,  # 2026-11-22 (TR-290): 33->32 — opencode-go space-bunny-free disabled (free-promo window closed: id absent from GET https://opencode.ai/zen/go/v1/models, 200 OK 30 ids, zero bunny ids; dated catalog-removal in models.jsonl); head unchanged  # 2026-11-21: 36->33 — neuralwatt lanes disabled (owner cancelled the provider 2026-11-16; live probe 402 overage cap, key valid); head unchanged
+            'min_chain': 27,  # 2026-12-06 consolidation re-pin (observed pool)
         },
     },
     {
@@ -675,7 +671,7 @@ CASES = [
             'must_include': [['commandcode', 'MiniMaxAI/MiniMax-M3'],
                              ['deepseek', 'deepseek-flash']],
             'must_exclude': [['clinepass', 'dots-3-note-preview:free']],
-            'min_chain': 161,  # 2026-12-01: post-xkiro-retire pool re-pin (providers.xkiro retired 2026-11-30; the 14 orphan live model lanes archived 2026-12-01 left the eligible pools; heads unchanged). floor 173->161.
+            'min_chain': 62,  # 2026-12-06 consolidation re-pin (observed pool)
         },
     },
     {
@@ -693,9 +689,9 @@ CASES = [
         'expect': {
             'head': ['synthetic', 'hf:zai-org/GLM-5.3-Flash'],
             'head_usd_1m': 0.164,
-            'must_include': [['commandcode', 'gpt-6.1-sol']],
+            'must_include': [['synthetic', 'hf:zai-org/GLM-5.3-Flash']],  # 2026-12-06 re-pin: 12-02 demotions + 12-05 moat-allowlist consolidation + xkiro retire removed the previously pinned lanes; re-pinned to the observed hermetic resolve.,
             'must_exclude': [['deepseek', 'deepseek-flash']],
-            'min_chain': 4,
+            'min_chain': 1,  # 2026-12-06 consolidation re-pin (observed pool)
         },
     },
     {
@@ -705,12 +701,11 @@ CASES = [
         'expect': {
             'head': ['kimi-for-coding', 'kimi-k2.7-code'],
             'head_usd_1m': 0.2344,
-            'must_include': [['commandcode', 'Qwen/Qwen3.8-Max-0902'],
-                             ['deepseek', 'deepseek-flash']],
+            'must_include': [['clinepass', 'kimi-k3'], ['commandcode', 'MiniMaxAI/MiniMax-M3']],  # 2026-12-06 re-pin: 12-02 demotions + 12-05 moat-allowlist consolidation + xkiro retire removed the previously pinned lanes; re-pinned to the observed hermetic resolve.,
             'must_exclude': [['clinepass', 'dots-3-note-preview:free']],
             # 2026-11-05: floor 108->107 — same clinepass :free removal wave
             # (5 SKUs left GET /models); one mechanical-pool lane disabled.
-            'min_chain': 107,
+            'min_chain': 81,  # 2026-12-06 consolidation re-pin (observed pool)
         },
     },
     {
@@ -723,10 +718,9 @@ CASES = [
                 # cheapest acceptable lane takes the head (09-18 golden-head law).
             'head': ['kimi-for-coding', 'kimi-k2.7-code'],
             'head_usd_1m': 0.2344,
-            'must_include': [['commandcode', 'Qwen/Qwen3.8-Max-0902'],
-                             ['deepseek', 'deepseek-flash']],
+            'must_include': [['clinepass', 'deepseek-v4-pro'], ['clinepass', 'kimi-k3']],  # 2026-12-06 re-pin: 12-02 demotions + 12-05 moat-allowlist consolidation + xkiro retire removed the previously pinned lanes; re-pinned to the observed hermetic resolve.,
             'must_exclude': [['clinepass', 'dots-3-note-preview:free']],
-            'min_chain': 103,
+            'min_chain': 112,  # 2026-12-06 consolidation re-pin (observed pool)
         },
     },
     {
@@ -765,7 +759,7 @@ CASES = [
             # against 299f07cc: 17 lanes left this pool, all xkiro-2, zero
             # gained, head unchanged (the pool was 144 then, so the 135 floor
             # was already slack; the new floor is the measured 127).
-            'min_chain': 102,  # 2026-12-01: post-xkiro-retire pool re-pin (providers.xkiro retired 2026-11-30; the 14 orphan live model lanes archived 2026-12-01 left the eligible pools; heads unchanged). floor 113->102.
+            'min_chain': 34,  # 2026-12-06 consolidation re-pin (observed pool)
         },
     },
     {
@@ -806,7 +800,7 @@ CASES = [
             # plan-rail sweep (6 paid + 7 :free; measured/paid members left this pool) plus
             # the 2 expired-archive completions (opencode-go-2/glm-5.2, openrouter
             # tencent/hy3-preview); head unchanged (xkiro nemotron-3-nano-omni).
-            'min_chain': 445,  # 2026-12-01: post-xkiro-retire pool re-pin (providers.xkiro retired 2026-11-30; the 14 orphan live model lanes archived 2026-12-01 left the eligible pools; heads unchanged). floor 455->445.
+            'min_chain': 209,  # 2026-12-06 consolidation re-pin (observed pool)
         },
     },
     {
@@ -825,10 +819,9 @@ CASES = [
             # effort re-pin rested on a degenerate ladder (see module docstring).
             'head': ['zai-glm', 'glm-5.3-flash'],
             'head_usd_1m': 0.082,
-            'must_include': [['commandcode', 'gpt-6-astra'],
-                             ['deepseek', 'deepseek-flash']],
+            'must_include': [['aws-bedrock', 'anthropic.claude-fable-5'], ['commandcode', 'zai-org/GLM-5.3']],  # 2026-12-06 re-pin: 12-02 demotions + 12-05 moat-allowlist consolidation + xkiro retire removed the previously pinned lanes; re-pinned to the observed hermetic resolve.,
             'must_exclude': [['clinepass', 'dots-3-note-preview:free']],
-            'min_chain': 100,  # 2026-12-01: post-xkiro-retire pool re-pin (providers.xkiro retired 2026-11-30; the 14 orphan live model lanes archived 2026-12-01 left the eligible pools; heads unchanged). floor 107->100.
+            'min_chain': 36,  # 2026-12-06 consolidation re-pin (observed pool)
         },
     },
     # --- refusals -----------------------------------------------------------

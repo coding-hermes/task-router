@@ -1,12 +1,11 @@
 {
- "defects": 152,
- "usable": 427,
- "live_lane_rows": 654,
- "usable_share_pct": 65.3,
+ "defects": 0,
+ "usable": 182,
+ "live_lane_rows": 223,
+ "usable_share_pct": 81.6,
  "reasons": {
-  "tiers_below_blank_default": 62,
-  "never_measured": 152,
-  "unpriced": 13
+  "tiers_below_blank_default": 33,
+  "unpriced": 8
  },
  "note": "Usability ratchet: `defects` (live+priced+never-measured lanes) may only decrease. Regenerate with scripts/router_usability_gate.py --ratchet."
 }
