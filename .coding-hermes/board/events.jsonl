@@ -1250,3 +1250,4 @@
 {"event_type": "task_created", "actor": "foreman", "timestamp": "2026-12-06T14:16:50Z", "id": 1794115000000000192, "task_id": "TR-1000976681059317", "tick_number": null, "detail": "{\"id\":\"TR-1000976681059317\",\"status\":\"pending\"}"}
 {"event_type": "task_created", "actor": "foreman", "timestamp": "2026-12-06T15:34:32Z", "id": 1000315420964304, "task_id": "QA-TASK-ROUTER-FOREMAN-3", "tick_number": null, "detail": "{\"id\":\"QA-TASK-ROUTER-FOREMAN-3\",\"status\":\"pending\"}"}
 {"event_type": "audit", "actor": "foreman", "timestamp": "2026-12-06T15:35:19Z", "id": 1794115000000000193, "task_id": "QA-TASK-ROUTER-FOREMAN-3", "tick_number": null, "detail": "{\"run_id\":\"qa-20261206T152918Z\"}"}
+{"event_type": "task_created", "actor": "foreman", "timestamp": "2026-12-06T21:06:56Z", "id": 1000080998071184, "task_id": "TR-417", "tick_number": null, "detail": "{\"id\":\"TR-417\",\"status\":\"pending\"}"}
