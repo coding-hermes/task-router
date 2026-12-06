@@ -1,0 +1,253 @@
+QA-6 hygiene: removed stale agent-workspace venv (/home/bunker-94124e71/qa-task-router/.venv) before act replay
+time="2026-12-06T18:24:16Z" level=info msg="Using docker host 'unix:///run/bunker/94124e71/docker.sock', and daemon socket 'unix:///run/bunker/94124e71/docker.sock'"
+[ci/test] ⭐ Run Set up job
+[ci/test] 🚀  Start image=catthehacker/ubuntu:act-latest
+[ci/test]   🐳  docker pull image=catthehacker/ubuntu:act-latest platform= username= forcePull=true
+[ci/test]   🐳  docker create image=catthehacker/ubuntu:act-latest platform= entrypoint=["tail" "-f" "/dev/null"] cmd=[] network="host"
+[ci/test]   🐳  docker run image=catthehacker/ubuntu:act-latest platform= entrypoint=["tail" "-f" "/dev/null"] cmd=[] network="host"
+[ci/test]   🐳  docker exec cmd=[node --no-warnings -e console.log(process.execPath)] user= workdir=
+[ci/test]   ✅  Success - Set up job
+[ci/test]   ☁  git clone 'https://github.com/actions/setup-python' # ref=v5
+[ci/test] ⭐ Run Main actions/checkout@v4
+[ci/test]   🐳  docker cp src=/home/bunker-94124e71/qa-task-router/. dst=/home/bunker-94124e71/qa-task-router
+[ci/test]   ✅  Success - Main actions/checkout@v4 [1.603931002s]
+[ci/test] ⭐ Run Main Router state plane at the default path (ci-mirror)
+[ci/test]   🐳  docker exec cmd=[bash -e /var/run/act/workflow/1] user= workdir=
+[ci/test]   | router state seeded at /root/.hermes/model-router : 30 providers (ci-mirror: grok-build/crof gated)
+[ci/test]   ✅  Success - Main Router state plane at the default path (ci-mirror) [170.182943ms]
+[ci/test] ⭐ Run Main actions/setup-python@v5
+[ci/test]   🐳  docker cp src=/home/bunker-94124e71/.cache/act/actions-setup-python@v5/ dst=/var/run/act/actions/actions-setup-python@v5/
+[ci/test]   🐳  docker exec cmd=[/opt/acttoolcache/node/24.23.0/x64/bin/node /var/run/act/actions/actions-setup-python@v5/dist/setup/index.js] user= workdir=
+[ci/test]   ❓  ::group::Installed versions
+[ci/test]   | Version 3.11 was not found in the local cache
+[ci/test]   | (node:39) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+[ci/test]   | (Use `node --trace-deprecation ...` to show where the warning was created)
+[ci/test]   | Version 3.11 is available for downloading
+[ci/test]   | Download from "https://github.com/actions/python-versions/releases/download/3.11.18-40260280589/python-3.11.18-linux-26.04-x64.tar.gz"
+[ci/test]   | Extract downloaded archive
+[ci/test]   | [command]/usr/bin/tar xz --warning=no-unknown-keyword --overwrite -C /tmp/57f65422-841e-45e7-9107-f356b3e5dfac -f /tmp/ea223c8a-8ef9-4201-a4f8-277641581c7e
+[ci/test]   | Execute installation script
+[ci/test]   | Check if Python hostedtoolcache folder exist...
+[ci/test]   | Creating Python hostedtoolcache folder...
+[ci/test]   | Create Python 3.11.18 folder
+[ci/test]   | Copy Python binaries to hostedtoolcache folder
+[ci/test]   | Create additional symlinks (Required for the UsePythonVersion Azure Pipelines task and the setup-python GitHub Action)
+[ci/test]   | Upgrading pip...
+[ci/test]   | Collecting pip
+[ci/test]   | Downloading pip-26.3-py3-none-any.whl.metadata (4.6 kB)
+[ci/test]   | Downloading pip-26.3-py3-none-any.whl (2.0 MB)
+[ci/test]   | ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.0/2.0 MB 44.0 MB/s eta 0:00:00
+[ci/test]   | Installing collected packages: pip
+[ci/test]   | Attempting uninstall: pip
+[ci/test]   | Found existing installation: pip 24.0
+[ci/test]   | Uninstalling pip-24.0:
+[ci/test]   | Successfully uninstalled pip-24.0
+[ci/test]   | Successfully installed pip-26.3
+[ci/test]   | Create complete file
+[ci/test]   | Successfully set up CPython (3.11.18)
+[ci/test]   ❓  ::endgroup::
+[ci/test]   ❓ add-matcher /run/act/actions/actions-setup-python@v5/.github/python.json
+[ci/test]   ✅  Success - Main actions/setup-python@v5 [7.320311274s]
+[ci/test]   ⚙  ::set-env:: Python3_ROOT_DIR=/opt/hostedtoolcache/Python/3.11.18/x64
+[ci/test]   ⚙  ::set-env:: LD_LIBRARY_PATH=/opt/hostedtoolcache/Python/3.11.18/x64/lib
+[ci/test]   ⚙  ::set-env:: pythonLocation=/opt/hostedtoolcache/Python/3.11.18/x64
+[ci/test]   ⚙  ::set-env:: PKG_CONFIG_PATH=/opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+[ci/test]   ⚙  ::set-env:: Python_ROOT_DIR=/opt/hostedtoolcache/Python/3.11.18/x64
+[ci/test]   ⚙  ::set-env:: Python2_ROOT_DIR=/opt/hostedtoolcache/Python/3.11.18/x64
+[ci/test]   ⚙  ::set-output:: python-version=3.11.18
+[ci/test]   ⚙  ::set-output:: python-path=/opt/hostedtoolcache/Python/3.11.18/x64/bin/python
+[ci/test]   ⚙  ::add-path:: /opt/hostedtoolcache/Python/3.11.18/x64
+[ci/test]   ⚙  ::add-path:: /opt/hostedtoolcache/Python/3.11.18/x64/bin
+[ci/test] ⭐ Run Main Install test deps
+[ci/test]   🐳  docker exec cmd=[bash -e /var/run/act/workflow/3] user= workdir=
+[ci/test]   | WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+[ci/test]   ✅  Success - Main Install test deps [3.586547795s]
+[ci/test] ⭐ Run Main Seed registry (registry.json is gitignored — CI must generate it)
+[ci/test]   🐳  docker exec cmd=[bash -e /var/run/act/workflow/4] user= workdir=
+[ci/test]   | seed cache: entry rejected — derived by different code (fingerprint 8505e3b90c90 != fc269cf555e8)
+[ci/test]   | SEED CACHE MISS af597abaef18 — no reusable entry (34 input tables); deriving
+[ci/test]   |   TR-232: probe row NOT undamped (no attributable ratio): union-alpha agent_tick score=1.0 src=live-probe-2026-09-16 3-step CI plan, exact format (n=1-2 small-probe, NOT large
+[ci/test]   |   TR-232: probe row NOT undamped (no attributable ratio): union-alpha code_gen score=1.0 src=live-probe-2026-09-16 is_balanced stack algorithm correct (2 takes) (n=1-2 small
+[ci/test]   |   TR-232: probe row NOT undamped (no attributable ratio): union-alpha debug score=1.0 src=live-probe-2026-09-16 IndexError off-by-one explained correctly (n=1-2 small-pro
+[ci/test]   |   TR-232: probe row NOT undamped (no attributable ratio): union-alpha delegation score=1.0 src=live-probe-2026-09-16 3-line assignment format exact, sensible (n=1-2 small-prob
+[ci/test]   |   TR-232: probe row NOT undamped (no attributable ratio): union-alpha long_doc score=1.0 src=live-probe-2026-09-16 3-question comprehension over ~1.5k-char notes, 3/3 correc
+[ci/test]   |   TR-232: probe row NOT undamped (no attributable ratio): union-alpha long_horizon score=1.0 src=live-probe-2026-09-16 DONE/NEXT/BLOCKED resume note, exact format (n=1 small-pro
+[ci/test]   |   TR-232: probe row NOT undamped (no attributable ratio): union-alpha reasoning score=1.0 src=live-probe-2026-09-16 catch-up train word problem: 6:00 correct (n=1-2 small-pro
+[ci/test]   |   TR-232: probe row NOT undamped (no attributable ratio): union-alpha schema score=1.0 src=live-probe-2026-09-16 valid JSON Ada/36 (n=1-2 small-probe, NOT large-bench; cli
+[ci/test]   |   TR-232: probe row NOT undamped (no attributable ratio): union-alpha test score=1.0 src=live-probe-2026-09-16 pytest 4 asserts, 4 requested classes, correct (n=1-2 smal
+[ci/test]   |   TR-232: probe row NOT undamped (no attributable ratio): union-alpha tool_use score=1.0 src=live-probe-2026-09-16 ordered 3-tool plan, correct sequence+why (n=1 small-probe
+[ci/test]   | TR-232 undamped 0 probe rows (2801 already undamped) -> /home/bunker-94124e71/qa-task-router/data/tables/benchmarks.jsonl (backup /home/bunker-94124e71/qa-task-router/data/state/benchmarks.jsonl.bak-20261206-182519; unattributable left as-is: 10)
+[ci/test]   | loaded providers     30 rows
+[ci/test]   | capabilities derived (evidence=True, absence=False, unresearched=None): image_generation T11/F1222/N1136, embedding T0/F1222/N1147, computer_use T0/F0/N2369, audio T148/F1090/N1131, web_search T10/F0/N2359, video T343/F922/N1104
+[ci/test]   | loaded models       2369 rows
+[ci/test]   | loaded benchmarks   8735 rows
+[ci/test]   | loaded archetypes    10 rows
+[ci/test]   | loaded projects     1067 rows
+[ci/test]   | loaded task_profiles  11 rows
+[ci/test]   | loaded task_profile_requirements  73 rows
+[ci/test]   | loaded cost_effort  1035 rows
+[ci/test]   | applied 1185 lifecycle overlays from /home/bunker-94124e71/qa-task-router/data/lifecycle.jsonl
+[ci/test]   | probe keys derived from the battery spec: 22 keys, 22 new mappings
+[ci/test]   | provider mappings: 107 rule(s) loaded (TR-019)
+[ci/test]   |   GAP: lane provider 'deepseek-duckbrain-sync' not in providers.jsonl and no provider_mappings rule resolves it (visible gap, never silent)
+[ci/test]   | overlay: 2415 inserted, 447 neutral-updated, 76 DECLARATION replaced by measurement
+[ci/test]   | benchmark-category rows carried into model_perf (TR-181): 1114
+[ci/test]   | quality estimate rows updated (TR-002): 67
+[ci/test]   | category estimate rows inserted (TR-039): 195
+[ci/test]   | aliases: 297 variants, 2999 inherited perfs
+[ci/test]   |   alias: gpt-6.1-sol-pro -> openai/gpt-6.1-sol-pro (base has no perf rows, skipped)
+[ci/test]   |   alias: kimi-latest -> morph-kimik31 (base has no perf rows, skipped)
+[ci/test]   |   alias: ~google/gemini-carbon-latest -> google/gemini-4-carbon (base has no perf rows, skipped)
+[ci/test]   | tier ladder: 24 frozen absolute pair(s) from tier_ladder.jsonl, 60 from pool quantiles (fallback)
+[ci/test]   |   effort ladder: agent_tick@high population 1 families/1 distinct perfs < floor 10 -> default ladder reused (proxy scale)
+[ci/test]   |   effort ladder: agent_tick@low population 1 families/1 distinct perfs < floor 10 -> default ladder reused (proxy scale)
+[ci/test]   |   effort ladder: agent_tick@max population 1 families/1 distinct perfs < floor 10 -> default ladder reused (proxy scale)
+[ci/test]   |   effort ladder: agent_tick@medium population 1 families/1 distinct perfs < floor 10 -> default ladder reused (proxy scale)
+[ci/test]   |   effort ladder: agent_tick@off population 1 families/1 distinct perfs < floor 10 -> default ladder reused (proxy scale)
+[ci/test]   |   effort ladder: agent_tick@x-high population 1 families/1 distinct perfs < floor 10 -> default ladder reused (proxy scale)
+[ci/test]   |   effort ladder: code_gen@high population 1 families/1 distinct perfs < floor 10 -> default ladder reused (proxy scale)
+[ci/test]   |   effort ladder: code_gen@low population 1 families/1 distinct perfs < floor 10 -> default ladder reused (proxy scale)
+[ci/test]   |   effort ladder: code_gen@max population 1 families/1 distinct perfs < floor 10 -> default ladder reused (proxy scale)
+[ci/test]   |   effort ladder: code_gen@medium population 1 families/1 distinct perfs < floor 10 -> default ladder reused (proxy scale)
+[ci/test]   |   effort ladder: code_gen@off population 1 families/1 distinct perfs < floor 10 -> default ladder reused (proxy scale)
+[ci/test]   |   effort ladder: code_gen@x-high population 1 families/1 distinct perfs < floor 10 -> default ladder reused (proxy scale)
+[ci/test]   |   effort ladder: debug@high population 1 families/1 distinct perfs < floor 10 -> default ladder reused (proxy scale)
+[ci/test]   |   effort ladder: debug@low population 1 families/1 distinct perfs < floor 10 -> default ladder reused (proxy scale)
+[ci/test]   |   effort ladder: debug@max population 1 families/1 distinct perfs < floor 10 -> default ladder reused (proxy scale)
+[ci/test]   |   effort ladder: debug@medium population 1 families/1 distinct perfs < floor 10 -> default ladder reused (proxy scale)
+[ci/test]   |   effort ladder: debug@off population 1 families/1 distinct perfs < floor 10 -> default ladder reused (proxy scale)
+[ci/test]   |   effort ladder: debug@x-high population 1 families/1 distinct perfs < floor 10 -> default ladder reused (proxy scale)
+[ci/test]   |   effort ladder: delegation@high population 1 families/1 distinct perfs < floor 10 -> default ladder reused (proxy scale)
+[ci/test]   |   effort ladder: delegation@low population 1 families/1 distinct perfs < floor 10 -> default ladder reused (proxy scale)
+[ci/test]   |   effort ladder: delegation@max population 1 families/1 distinct perfs < floor 10 -> default ladder reused (proxy scale)
+[ci/test]   |   effort ladder: delegation@medium population 1 families/1 distinct perfs < floor 10 -> default ladder reused (proxy scale)
+[ci/test]   |   effort ladder: delegation@off population 1 families/1 distinct perfs < floor 10 -> default ladder reused (proxy scale)
+[ci/test]   |   effort ladder: delegation@x-high population 1 families/1 distinct perfs < floor 10 -> default ladder reused (proxy scale)
+[ci/test]   |   effort ladder: long_doc@high population 1 families/1 distinct perfs < floor 10 -> default ladder reused (proxy scale)
+[ci/test]   |   effort ladder: long_doc@low population 1 families/1 distinct perfs < floor 10 -> default ladder reused (proxy scale)
+[ci/test]   |   effort ladder: long_doc@max population 1 families/1 distinct perfs < floor 10 -> default ladder reused (proxy scale)
+[ci/test]   |   effort ladder: long_doc@medium population 1 families/1 distinct perfs < floor 10 -> default ladder reused (proxy scale)
+[ci/test]   |   effort ladder: long_doc@off population 1 families/1 distinct perfs < floor 10 -> default ladder reused (proxy scale)
+[ci/test]   |   effort ladder: long_doc@x-high population 1 families/1 distinct perfs < floor 10 -> default ladder reused (proxy scale)
+[ci/test]   |   effort ladder: long_horizon@high population 1 families/1 distinct perfs < floor 10 -> default ladder reused (proxy scale)
+[ci/test]   |   effort ladder: long_horizon@low population 1 families/1 distinct perfs < floor 10 -> default ladder reused (proxy scale)
+[ci/test]   |   effort ladder: long_horizon@max population 1 families/1 distinct perfs < floor 10 -> default ladder reused (proxy scale)
+[ci/test]   |   effort ladder: long_horizon@medium population 1 families/1 distinct perfs < floor 10 -> default ladder reused (proxy scale)
+[ci/test]   |   effort ladder: long_horizon@off population 1 families/1 distinct perfs < floor 10 -> default ladder reused (proxy scale)
+[ci/test]   |   effort ladder: long_horizon@x-high population 1 families/1 distinct perfs < floor 10 -> default ladder reused (proxy scale)
+[ci/test]   |   effort ladder: reasoning@high population 1 families/1 distinct perfs < floor 10 -> default ladder reused (proxy scale)
+[ci/test]   |   effort ladder: reasoning@low population 1 families/1 distinct perfs < floor 10 -> default ladder reused (proxy scale)
+[ci/test]   |   effort ladder: reasoning@max population 1 families/1 distinct perfs < floor 10 -> default ladder reused (proxy scale)
+[ci/test]   |   effort ladder: reasoning@medium population 1 families/1 distinct perfs < floor 10 -> default ladder reused (proxy scale)
+[ci/test]   |   effort ladder: reasoning@off population 1 families/1 distinct perfs < floor 10 -> default ladder reused (proxy scale)
+[ci/test]   |   effort ladder: reasoning@x-high population 1 families/1 distinct perfs < floor 10 -> default ladder reused (proxy scale)
+[ci/test]   |   effort ladder: schema@high population 1 families/1 distinct perfs < floor 10 -> default ladder reused (proxy scale)
+[ci/test]   |   effort ladder: schema@low population 1 families/1 distinct perfs < floor 10 -> default ladder reused (proxy scale)
+[ci/test]   |   effort ladder: schema@max population 1 families/1 distinct perfs < floor 10 -> default ladder reused (proxy scale)
+[ci/test]   |   effort ladder: schema@medium population 1 families/1 distinct perfs < floor 10 -> default ladder reused (proxy scale)
+[ci/test]   |   effort ladder: schema@off population 1 families/1 distinct perfs < floor 10 -> default ladder reused (proxy scale)
+[ci/test]   |   effort ladder: schema@x-high population 1 families/1 distinct perfs < floor 10 -> default ladder reused (proxy scale)
+[ci/test]   |   effort ladder: test@high population 1 families/1 distinct perfs < floor 10 -> default ladder reused (proxy scale)
+[ci/test]   |   effort ladder: test@low population 1 families/1 distinct perfs < floor 10 -> default ladder reused (proxy scale)
+[ci/test]   |   effort ladder: test@max population 1 families/1 distinct perfs < floor 10 -> default ladder reused (proxy scale)
+[ci/test]   |   effort ladder: test@medium population 1 families/1 distinct perfs < floor 10 -> default ladder reused (proxy scale)
+[ci/test]   |   effort ladder: test@off population 1 families/1 distinct perfs < floor 10 -> default ladder reused (proxy scale)
+[ci/test]   |   effort ladder: test@x-high population 1 families/1 distinct perfs < floor 10 -> default ladder reused (proxy scale)
+[ci/test]   |   effort ladder: tool_use@high population 1 families/1 distinct perfs < floor 10 -> default ladder reused (proxy scale)
+[ci/test]   |   effort ladder: tool_use@low population 1 families/1 distinct perfs < floor 10 -> default ladder reused (proxy scale)
+[ci/test]   |   effort ladder: tool_use@max population 1 families/1 distinct perfs < floor 10 -> default ladder reused (proxy scale)
+[ci/test]   |   effort ladder: tool_use@medium population 1 families/1 distinct perfs < floor 10 -> default ladder reused (proxy scale)
+[ci/test]   |   effort ladder: tool_use@off population 1 families/1 distinct perfs < floor 10 -> default ladder reused (proxy scale)
+[ci/test]   |   effort ladder: tool_use@x-high population 1 families/1 distinct perfs < floor 10 -> default ladder reused (proxy scale)
+[ci/test]   | unmeasured: math levels 0..5 WITHDRAWN from the emit domain (6 level row(s)) — no routable lane can hold math >= 0: the only lane that ever held a math tier (ollama-cloud/qwen3.5:397b, bench AIME26 1.0) was retired 2026-09-25 and is disabled + unpriced, leaving a ONE-VALUE live population — glm-5.2 at perf 0.992 (bench AIME 2026 99.2, 6 routable providers) — which sits 8e-05 BELOW the lowest frozen band (-5 at min_perf 0.99208). A one-value population cannot be re-derived by quantile, so the bands are not the defect to fix here; the missing measurement is. Levels -5..-1 stay published: every lane serves them by the blank default tier -1.
+[ci/test]   | unmeasured: 1 declared range(s) from unmeasured_categories.jsonl
+[ci/test]   | seeded task profiles from data rows (11 profiles, 73 reqs)
+[ci/test]   | model_perf rows: 7164
+[ci/test]   | category_levels rows: 918
+[ci/test]   | tier_cost_effort cells: 3082
+[ci/test]   | model_tier rows: 6913
+[ci/test]   | profiles: [('P0_FORE',), ('P1_CODING',), ('P1_WORKER',), ('P2_AGENTIC',), ('P3_DOCS',), ('P4_SECURITY',), ('P5_VISION_E2E',), ('P6_DEFAULT',), ('P7_MOCK',), ('P8_SYNC',), ('P9_REVIEW',)]
+[ci/test]   | categories: 24
+[ci/test]   |   ('agent_tick', 440)
+[ci/test]   |   ('code_gen', 570)
+[ci/test]   |   ('creative', 328)
+[ci/test]   |   ('debug', 380)
+[ci/test]   |   ('delegation', 369)
+[ci/test]   |   ('e2e_vision', 233)
+[ci/test]   |   ('guard', 262)
+[ci/test]   |   ('long_doc', 381)
+[ci/test]   |   ('long_horizon', 530)
+[ci/test]   |   ('math', 15)
+[ci/test]   |   ('mechanical', 295)
+[ci/test]   |   ('mock', 259)
+[ci/test]   |   ('multilingual', 268)
+[ci/test]   |   ('reasoning', 317)
+[ci/test]   |   ('refactor', 202)
+[ci/test]   |   ('review', 221)
+[ci/test]   |   ('schema', 370)
+[ci/test]   |   ('security', 41)
+[ci/test]   |   ('spec_docs', 293)
+[ci/test]   |   ('terminal', 145)
+[ci/test]   |   ('test', 457)
+[ci/test]   |   ('tool_use', 366)
+[ci/test]   |   ('ui_frontend', 329)
+[ci/test]   |   ('vision', 93)
+[ci/test]   | DECLARED UNMEASURED: math levels 0..5 — no routable lane can hold math >= 0: the only lane that ever held a math tier (ollama-cloud/qwen3.5:397b, bench AIME26 1.0) was retired 2026-09-25 and is disabled + unpriced, leaving a ONE-VALUE live population — glm-5.2 at perf 0.992 (bench AIME 2026 99.2, 6 routable providers) — which sits 8e-05 BELOW the lowest frozen band (-5 at min_perf 0.99208). A one-value population cannot be re-derived by quantile, so the bands are not the defect to fix here; the missing measurement is. Levels -5..-1 stay published: every lane serves them by the blank default tier -1.
+[ci/test]   | 
+[ci/test]   | SATISFIABILITY OK: all 918 rating(s) in the emit domain are servable by at least one routable lane
+[ci/test]   | ns mirror absent — skipped ns export (fresh clone is fine)
+[ci/test]   | wrote /home/bunker-94124e71/qa-task-router/registry.json (10691.3 KB)
+[ci/test]   | synced data/tables -> /home/bunker-94124e71/qa-task-router/data/tables
+[ci/test]   | seed cache: stored af597abaef18 (14 tables) -> /home/bunker-94124e71/qa-task-router/data/state/seed_cache
+[ci/test]   ✅  Success - Main Seed registry (registry.json is gitignored — CI must generate it) [39.85893406s]
+[ci/test] ⭐ Run Main Full test suite (pure JSON — no duckdb needed)
+[ci/test]   🐳  docker exec cmd=[bash -e /var/run/act/workflow/5] user= workdir=
+[ci/test]   | ........................................................................ [  2%]
+[ci/test]   | ........................................................................ [  4%]
+[ci/test]   | ........................................................................ [  6%]
+[ci/test]   | ........................................................................ [  8%]
+[ci/test]   | ........................................................................ [ 10%]
+[ci/test]   | ........................................................................ [ 12%]
+[ci/test]   | ........................................................................ [ 14%]
+[ci/test]   | ........................................................................ [ 17%]
+[ci/test]   | ........................................................................ [ 19%]
+[ci/test]   | ........................................................................ [ 21%]
+[ci/test]   | ........................................................................ [ 23%]
+[ci/test]   | ..ss.................................................................... [ 25%]
+[ci/test]   | ........................................................................ [ 27%]
+[ci/test]   | ........................................................................ [ 29%]
+[ci/test]   | ...............................................s........................ [ 32%]
+[ci/test]   | ........................................................................ [ 34%]
+[ci/test]   | .......s................................................................ [ 36%]
+[ci/test]   | ........................................................................ [ 38%]
+[ci/test]   | ...........................s.....................................s...... [ 40%]
+[ci/test]   | ........................................................................ [ 42%]
+[ci/test]   | ........................................................................ [ 44%]
+[ci/test]   | ........................................................................ [ 47%]
+[ci/test]   | ........................................................................ [ 49%]
+[ci/test]   | ........................................................................ [ 51%]
+[ci/test]   | ........................................................................ [ 53%]
+[ci/test]   | ........................................................................ [ 55%]
+[ci/test]   | ........................................................................ [ 57%]
+[ci/test]   | ........................................................................ [ 59%]
+[ci/test]   | ........................................................................ [ 61%]
+[ci/test]   | ...................................................................s.... [ 64%]
+[ci/test]   | ........................................................................ [ 66%]
+[ci/test]   | ........................................................................ [ 68%]
+[ci/test]   | ........................................................................ [ 70%]
+[ci/test]   | ........................................................................ [ 72%]
+[ci/test]   | ........................................................................ [ 74%]
+[ci/test]   | ........................................................................ [ 76%]
+[ci/test]   | ..F..................................................................... [ 79%]
+[ci/test]   | ......................................................s................. [ 81%]
+[ci/test]   | ...................................................................ss... [ 83%]
+[ci/test] Reevaluate condition  due to cancellation
+[ci/test]   ❌  Failure - Main Full test suite (pure JSON — no duckdb needed) [38m17.255689995s]
+[ci/test] context canceled
+Get "http://%2Frun%2Fbunker%2F94124e71%2Fdocker.sock/v1.52/containers/30a1d914b0d3032879aee764a8c7ae5bcf22a3b73a3cb77b06956498aaa21b66/archive?path=%2Fvar%2Frun%2Fact%2Fworkflow%2FSUMMARY.md": context canceled
+Get "http://%2Frun%2Fbunker%2F94124e71%2Fdocker.sock/v1.52/containers/30a1d914b0d3032879aee764a8c7ae5bcf22a3b73a3cb77b06956498aaa21b66/archive?path=%2Fvar%2Frun%2Fact%2Fworkflow%2Fpathcmd.txt": context canceled
+[ci/test] Result condition keepStepRunning=false
+[ci/test] ⭐ Run Complete job
+[ci/test]   ❌  Failure - Complete job
+[ci/test] 🏁  Job failed
+Error: context canceled

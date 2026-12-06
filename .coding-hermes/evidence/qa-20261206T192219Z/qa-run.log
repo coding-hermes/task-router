@@ -1,0 +1,8 @@
+comm: file 1 is not in sorted order
+comm: file 2 is not in sorted order
+comm: input is not in sorted order
+HARNESS-COMPOSE=ok
+HARNESS_NODE=ok
+QA-DEXDAT-CORE-15 teardown: removed compose leftovers before the docker legs:
+teardown: rm battery container 30a1d914b0d3
+CELLS-DONE
