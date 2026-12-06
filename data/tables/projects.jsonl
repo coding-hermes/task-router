@@ -1060,3 +1060,8 @@
 {"id": "wojons-mythos-sync", "sensitivity": "open", "board_type": "", "profile": "P8_SYNC"}
 {"id": "zz-gap12-probe", "sensitivity": "open", "board_type": "jsonl", "profile": "P7_MOCK"}
 {"id": "zz-schedgap-011-probe", "sensitivity": "open", "board_type": "jsonl", "profile": "P7_MOCK"}
+{"id": "chd-dogfood", "sensitivity": "open", "board_type": "jsonl", "profile": "P8_SYNC"}
+{"id": "chd-pm", "sensitivity": "open", "board_type": "jsonl", "profile": "P8_SYNC"}
+{"id": "chd-qa", "sensitivity": "open", "board_type": "jsonl", "profile": "P9_REVIEW"}
+{"id": "chd-releng", "sensitivity": "open", "board_type": "jsonl", "profile": "P2_AGENTIC"}
+{"id": "chd-sync", "sensitivity": "open", "board_type": "", "profile": "P8_SYNC"}
