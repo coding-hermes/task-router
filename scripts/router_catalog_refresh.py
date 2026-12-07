@@ -266,6 +266,15 @@ def _report(results: Any, t0: Any, apply: Any, archive_vanished: bool=False) -> 
         totals['added'] += len(r['added'])
         totals['changed'] += r['changed']
         totals['removed'] += len(r['removed'])
+        if r.get('archived_provider_skip'):
+            totals['presets_skipped_archived'] = (
+                totals.get('presets_skipped_archived', 0) + 1)
+            lines.append(
+                f"[{r['preset']}] SKIPPED — provider '{r['archived_provider_skip']}'"
+                f" is archived in providers.jsonl; the TR-167 sweep must not "
+                f"fetch catalogs or import lanes onto a retired carrier "
+                f"(registry-state skip added 2026-12-07)")
+            continue
         tag = {'ok': 'ok', 'held': 'HELD'}[r['status']]
         vlines = []
         if r.get('vanished_skipped'):
@@ -334,7 +343,9 @@ def _report(results: Any, t0: Any, apply: Any, archive_vanished: bool=False) -> 
         f'{totals["vanished"]} vanished lanes reported, '
         f'{totals["vanished_archived"]} archived'
         + (f', {totals["vanished_skipped"]} skipped (list-less catalog)'
-           if totals['vanished_skipped'] else ''))
+           if totals['vanished_skipped'] else '')
+        + (f', {totals["presets_skipped_archived"]} preset(s) skipped '
+           f'(archived provider)' if totals.get('presets_skipped_archived') else ''))
     summary = {'ran_at': t0.isoformat(), 'apply': apply, 'presets': results,
                'totals': totals}
     return '\n'.join(lines), summary
@@ -382,12 +393,35 @@ def main() -> int:
             r = json.loads(l)
             by_key[(r.get('provider'), r['model'])] = r
 
+    # TR-167 fix (2026-12-07): a preset on an ARCHIVED provider must not run at
+    # all — the sweep used to fetch its catalog and churn price rows onto a
+    # retired carrier (retired carriers kept "ok" runs for weeks after their
+    # retire) and file arrival-day lanes onto it. Registry state beats the
+    # preset list.
+    archived_providers = set()
+    _prov_path = os.path.join(_tables_dir(), 'providers.jsonl')
+    if os.path.exists(_prov_path):
+        for l in open(_prov_path):
+            if l.strip():
+                pr = json.loads(l)
+                if pr.get('archive'):
+                    archived_providers.add(pr.get('id'))
+
     results, fatal = [], False
     for path in presets:
         name = os.path.basename(path)[:-len('.json')]
         try:
             with open(path) as f:
                 preset = json.load(f)
+            if preset['id'] in archived_providers:
+                results.append({'preset': name, 'status': 'ok', 'models': 0,
+                                'added': [], 'changed': 0, 'unchanged': 0,
+                                'removed': [], 'changed_preview': [],
+                                'unpriced_new': [], 'probe_row': None,
+                                'vanished': [], 'vanished_skipped': [],
+                                'vanished_archived': [],
+                                'archived_provider_skip': preset['id']})
+                continue
             existing = {k: v for k, v in by_key.items()
                         if k[0] == preset['id']}
             results.append(refresh_preset(preset, existing, apply=args.apply,

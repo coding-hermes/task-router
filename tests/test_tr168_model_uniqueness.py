@@ -839,6 +839,13 @@ POST_DEDUPE_ADDITIONS = {
     (("openrouter", "scaledown/toolcall:free")): "2026-12-02 arrivals — models.dev sync catalog arrival (:free 0/0 sticker), TR-362-disabled (task endpoint, no measured base)",
     (("openrouter", "z-ai/glm-5.4")): "2026-12-02 arrivals — models.dev sync catalog arrival, sticker 1.4/4.4 == official launch pricing, TR-362-disabled (NEW generation; cross-gen alias forbidden 2026-11-23 law)",
     (("zai-glm", "glm-5.4")): "2026-12-02 arrivals — models.dev sync catalog arrival, manual points formula 0.207 (glm-5.3 multiplier 6.9 x $0.03; launch at 5.3 prices, on every Coding Plan tier per z.ai/subscribe), TR-362-disabled (new generation unmeasured)",
+    # 2026-12-07 wave (model-router-refresh cron): baidu ERNIE-5.5-flash preview
+    # arrived on two carriers the same morning. clinepass lane plan-sweep
+    # disabled on arrival (PAYG outside the flat plan); openrouter lane
+    # TR-362-disabled same tick (live+priced with no measured base on any
+    # carrier — no alias base exists).
+    (("openrouter", "baidu/ernie-5.5-flash-preview")): "2026-12-07 arrivals — models.dev sync catalog arrival, public-price fill 0.28, TR-362-disabled same tick (no measured base anywhere; re-enable on first measured row)",
+    (("clinepass", "ernie-5.5-flash-preview")): "2026-12-07 arrivals — clinepass API sync carrier arrival, PAYG outside clinepass flat plan (not in included_models), plan-sweep disabled",
 }
 
 

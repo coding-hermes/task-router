@@ -308,7 +308,7 @@ CASES = [
             'must_include': [['commandcode', 'z-ai/glm-5.3-flashx'], ['commandcode-2', 'zai-org/GLM-5.3']],  # 2026-12-06 re-pin: 12-02 demotions + 12-05 moat-allowlist consolidation + xkiro retire removed the previously pinned lanes; re-pinned to the observed hermetic resolve.,
             'must_exclude': [['clinepass', 'dots-3-note-preview:free'],
                              ['deepseek', 'deepseek-flash']],
-            'min_chain': 20,  # 2026-12-06 consolidation re-pin (observed pool)
+            'min_chain': 18,  # 2026-12-07 re-pin (observed pool): Bane 12-02 openrouter+groq demotion completed — retired dead-carrier lanes left the pool; heads unchanged
         },
     },
     {
@@ -324,7 +324,7 @@ CASES = [
             'head_usd_1m': 0.1456,
             'must_include': [['commandcode', 'z-ai/glm-5.3-flash'], ['deepseek', 'deepseek-flash']],  # 2026-12-06 re-pin: 12-02 demotions + 12-05 moat-allowlist consolidation + xkiro retire removed the previously pinned lanes; re-pinned to the observed hermetic resolve.,
             'must_exclude': [['clinepass', 'dots-3-note-preview:free']],
-            'min_chain': 10,  # 2026-12-06 consolidation re-pin (observed pool)
+            'min_chain': 9,  # 2026-12-07 re-pin (observed pool): Bane 12-02 openrouter+groq demotion completed — retired dead-carrier lanes left the pool; heads unchanged
         },
     },
     {
@@ -344,7 +344,7 @@ CASES = [
             'head_usd_1m': 1.388,  # 2026-11-17 nemotron-3-nano-omni head after the command-r7b Bane pause,
             'must_include': [['commandcode', 'MiniMaxAI/MiniMax-M3'], ['commandcode', 'z-ai/glm-5.3-flash']],  # 2026-12-06 re-pin: 12-02 demotions + 12-05 moat consolidation + xkiro retire; observed hermetic resolve.,
             'must_exclude': [['clinepass', 'dots-3-note-preview:free']],
-            'min_chain': 60,  # 2026-12-06 consolidation re-pin (observed pool)
+            'min_chain': 57,  # 2026-12-07 re-pin (observed pool): Bane 12-02 openrouter+groq demotion completed — retired dead-carrier lanes left the pool; heads unchanged
         },
     },
     {
@@ -375,7 +375,7 @@ CASES = [
             # against 299f07cc (the pre-archive parent): 14 lanes left this
             # pool, ALL of them xkiro-2, ZERO gained, head unchanged. The floor
             # follows the fleet; dead lanes are never re-enabled to silence it.
-            'min_chain': 24,  # 2026-12-06 consolidation re-pin (observed pool)
+            'min_chain': 22,  # 2026-12-07 re-pin (observed pool): Bane 12-02 openrouter+groq demotion completed — retired dead-carrier lanes left the pool; heads unchanged
         },
     },
     {
@@ -408,7 +408,7 @@ CASES = [
             'must_include': [['deepseek', 'deepseek-flash']],
             'must_exclude': [['clinepass', 'dots-3-note-preview:free'],
                              ['commandcode', 'Qwen/Qwen3.7-Plus']],
-            'min_chain': 51,  # 2026-12-06 consolidation re-pin (observed pool)
+            'min_chain': 47,  # 2026-12-07 re-pin (observed pool): Bane 12-02 openrouter+groq demotion completed — retired dead-carrier lanes left the pool; 12-07 data-quality archival (opencode-go-2 hy3/hy4-preview) took one more
         },
     },
     {
@@ -495,7 +495,7 @@ CASES = [
             'head_usd_1m': 0.082,
             'must_include': [['commandcode', 'z-ai/glm-5.3-flashx'], ['commandcode-2', 'zai-org/GLM-5.3']],  # 2026-12-06 re-pin: 12-02 demotions + 12-05 moat-allowlist consolidation + xkiro retire removed the previously pinned lanes; re-pinned to the observed hermetic resolve.,
             'must_exclude': [['clinepass', 'dots-3-note-preview:free']],
-            'min_chain': 34,  # 2026-12-06 consolidation re-pin (observed pool)
+            'min_chain': 31,  # 2026-12-07 re-pin (observed pool): Bane 12-02 openrouter+groq demotion completed — retired dead-carrier lanes left the pool; heads unchanged
         },
     },
     {
@@ -511,7 +511,7 @@ CASES = [
             # 2026-11-05: floor 91->90 — the five removed clinepass :free SKUs
             # left GET /models (3 dead at every form, 2 catalog-removed-
             # passthrough-alive); one mock-pool lane disabled.
-            'min_chain': 40,  # 2026-12-06 consolidation re-pin (observed pool)
+            'min_chain': 39,  # 2026-12-07 re-pin (observed pool): Bane 12-02 openrouter+groq demotion completed — retired dead-carrier lanes left the pool; heads unchanged
         },
     },
     {
@@ -530,7 +530,7 @@ CASES = [
             'head_usd_1m': 0.082,
             'must_include': [['aws-bedrock', 'anthropic.claude-fable-5'], ['commandcode', 'zai-org/GLM-5.3']],  # 2026-12-06 re-pin: 12-02 demotions + 12-05 moat-allowlist consolidation + xkiro retire removed the previously pinned lanes; re-pinned to the observed hermetic resolve.,
             'must_exclude': [['clinepass', 'dots-3-note-preview:free']],
-            'min_chain': 36,  # 2026-12-06 consolidation re-pin (observed pool)
+            'min_chain': 33,  # 2026-12-07 re-pin (observed pool): Bane 12-02 openrouter+groq demotion completed — retired dead-carrier lanes left the pool; heads unchanged
         },
     },
     {
@@ -582,7 +582,7 @@ CASES = [
             # measured cohere lane; this is a data-driven pool re-pin.
             # disabled_reason; re-enable on measurement or the owner batch-lane
             # ruling); they had been pool members via the blank-default -1.
-            'min_chain': 108,  # 2026-12-06 consolidation re-pin (observed pool)
+            'min_chain': 104,  # 2026-12-07 re-pin (observed pool): Bane 12-02 openrouter+groq demotion completed — retired dead-carrier lanes left the pool; heads unchanged
         },
     },
     # --- ad-hoc capability bands (the classifier's output space) ------------
@@ -641,7 +641,7 @@ CASES = [
             'head_usd_1m': 1.388,  # 2026-11-17 nemotron-3-nano-omni head after the command-r7b Bane pause,
             'must_include': [['commandcode', 'MiniMaxAI/MiniMax-M3'], ['commandcode', 'z-ai/glm-5.3-flash']],  # 2026-12-06 re-pin: 12-02 demotions + 12-05 moat consolidation + xkiro retire; observed hermetic resolve.,
             'must_exclude': [['clinepass', 'dots-3-note-preview:free']],
-            'min_chain': 64,  # 2026-12-06 consolidation re-pin (observed pool)
+            'min_chain': 61,  # 2026-12-07 re-pin (observed pool): Bane 12-02 openrouter+groq demotion completed — retired dead-carrier lanes left the pool; heads unchanged
         },
     },
     {
@@ -671,7 +671,7 @@ CASES = [
             'must_include': [['commandcode', 'MiniMaxAI/MiniMax-M3'],
                              ['deepseek', 'deepseek-flash']],
             'must_exclude': [['clinepass', 'dots-3-note-preview:free']],
-            'min_chain': 62,  # 2026-12-06 consolidation re-pin (observed pool)
+            'min_chain': 59,  # 2026-12-07 re-pin (observed pool): Bane 12-02 openrouter+groq demotion completed — retired dead-carrier lanes left the pool; heads unchanged
         },
     },
     {
@@ -705,7 +705,7 @@ CASES = [
             'must_exclude': [['clinepass', 'dots-3-note-preview:free']],
             # 2026-11-05: floor 108->107 — same clinepass :free removal wave
             # (5 SKUs left GET /models); one mechanical-pool lane disabled.
-            'min_chain': 81,  # 2026-12-06 consolidation re-pin (observed pool)
+            'min_chain': 79,  # 2026-12-07 re-pin (observed pool): Bane 12-02 openrouter+groq demotion completed — retired dead-carrier lanes left the pool; 12-07 data-quality archival took one more
         },
     },
     {
@@ -720,7 +720,7 @@ CASES = [
             'head_usd_1m': 0.2344,
             'must_include': [['clinepass', 'deepseek-v4-pro'], ['clinepass', 'kimi-k3']],  # 2026-12-06 re-pin: 12-02 demotions + 12-05 moat-allowlist consolidation + xkiro retire removed the previously pinned lanes; re-pinned to the observed hermetic resolve.,
             'must_exclude': [['clinepass', 'dots-3-note-preview:free']],
-            'min_chain': 112,  # 2026-12-06 consolidation re-pin (observed pool)
+            'min_chain': 107,  # 2026-12-07 re-pin (observed pool): Bane 12-02 openrouter+groq demotion completed — retired dead-carrier lanes left the pool; 12-07 data-quality archival took two more
         },
     },
     {
@@ -759,7 +759,7 @@ CASES = [
             # against 299f07cc: 17 lanes left this pool, all xkiro-2, zero
             # gained, head unchanged (the pool was 144 then, so the 135 floor
             # was already slack; the new floor is the measured 127).
-            'min_chain': 34,  # 2026-12-06 consolidation re-pin (observed pool)
+            'min_chain': 32,  # 2026-12-07 re-pin (observed pool): Bane 12-02 openrouter+groq demotion completed — retired dead-carrier lanes left the pool; heads unchanged
         },
     },
     {
@@ -800,7 +800,7 @@ CASES = [
             # plan-rail sweep (6 paid + 7 :free; measured/paid members left this pool) plus
             # the 2 expired-archive completions (opencode-go-2/glm-5.2, openrouter
             # tencent/hy3-preview); head unchanged (xkiro nemotron-3-nano-omni).
-            'min_chain': 209,  # 2026-12-06 consolidation re-pin (observed pool)
+            'min_chain': 203,  # 2026-12-07 re-pin (observed pool): Bane 12-02 openrouter+groq demotion completed — retired dead-carrier lanes left the pool; 12-07 data-quality archival took two more
         },
     },
     {
@@ -821,7 +821,7 @@ CASES = [
             'head_usd_1m': 0.082,
             'must_include': [['aws-bedrock', 'anthropic.claude-fable-5'], ['commandcode', 'zai-org/GLM-5.3']],  # 2026-12-06 re-pin: 12-02 demotions + 12-05 moat-allowlist consolidation + xkiro retire removed the previously pinned lanes; re-pinned to the observed hermetic resolve.,
             'must_exclude': [['clinepass', 'dots-3-note-preview:free']],
-            'min_chain': 36,  # 2026-12-06 consolidation re-pin (observed pool)
+            'min_chain': 33,  # 2026-12-07 re-pin (observed pool): Bane 12-02 openrouter+groq demotion completed — retired dead-carrier lanes left the pool; heads unchanged
         },
     },
     # --- refusals -----------------------------------------------------------

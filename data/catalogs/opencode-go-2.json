@@ -78,6 +78,31 @@
       "in": 1.0,
       "out": 2.7,
       "src": "models.dev 2026-10-26: stepfun vendor 1/2.7, opencode primary + ~8 hubs agree"
+    },
+    "glm-5.4": {
+      "in": 1.4,
+      "out": 4.4,
+      "agree": 15
+    },
+    "hy4-flash": {
+      "in": 0.07,
+      "out": 0.281,
+      "agree": 10
+    },
+    "longcat-2.5": {
+      "in": 0.3,
+      "out": 1.2,
+      "agree": 3
+    },
+    "minimax-m4": {
+      "in": 0.8,
+      "out": 3.1,
+      "agree": 6
+    },
+    "step-5": {
+      "in": 1.0,
+      "out": 2.7,
+      "agree": 8
     }
   },
   "sticker_prices_source": "models.dev 'opencode-go' provider (the primary account's mirror catalog), cache 2026-10-15 05:30 + live api.json same day; og-2 serves the same Go SKUs on a 2nd account. Free SKUs 0/0 on the same catalog. | 2026-10-26: 5 mirror fills + 2 free SKUs from models.dev (opencode primary catalog + vendor entries); mirror-seats-price-from-own-carrier rule respected: all fills are ids served by the og-2 carrier itself."
