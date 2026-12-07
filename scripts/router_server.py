@@ -5290,6 +5290,19 @@ def _proxy_chat_inner(path: Any, body: Any, headers: Any, max_hops: Any=None, up
         fwd = dict(body)
         fwd.pop('stream', None)  # TR-120: the mirror is buffered; strip the client's stream wish
         fwd['model'] = wire
+        # TR-417: a hop served by the Hermes GATEWAY must carry its provider in
+        # the BODY. The gateway binds a bare `model` to its own default
+        # provider — measured 2026-12-06: the P1_WORKER head (stepfun /
+        # step-5-preview) went out as model=step-5-preview, the gateway resolved
+        # it against provider=custom (api.z.ai) and answered HTTP 400 "Unknown
+        # Model" on call 1, so the lane never served and fell back. The gateway
+        # reads body `provider` (api_server._request_agent_overrides ->
+        # requested_provider) while the x-router-provider header is inert
+        # there. Only gateway-served hops get the field: a provider's own
+        # last-mile carrier speaks plain OpenAI chat and must not receive a
+        # router-only key.
+        if provider and _hop_call(provider) is _default_upstream:
+            fwd['provider'] = str(provider)
         # TR-264: the DECLARED budget is charged this layer's elapsed time and
         # the declared margin BEFORE the hop leaves; the hop call site re-derives
         # from the forwarded value (declared - elapsed - margin) and clamps by
