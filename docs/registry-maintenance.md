@@ -264,3 +264,38 @@ One unreachable carrier reports `[<preset>] ERROR: …` and exits 1 (TR-024);
 the pre-run script continues so the gap report and the agent's research
 context still generate. Probe rows are ensured idempotently and carry
 `key_env` only — never a key value.
+
+## 10. Weekly research lane: scan-with-diff gap filing (TR-409)
+
+The weekly research lane (board rows TR-217/218/219) owns model-catalog
+freshness. Its gap step is one command per scanned family:
+
+```bash
+cd task-router && ~/.hermes/venvs/board/bin/python3 scripts/router_lane_scan.py \
+  --family gpt-6.1-sol --output-json /tmp/lane-gaps.json
+```
+
+The destination flag is `--output-json` (`-` sends the JSON to stdout and the
+human report to stderr, so a filer can pipe it). The payload is the machine
+contract: `gap_count` plus `gaps[]` entries of `{provider, model, preset}`,
+where `provider` is the registry key the `models.jsonl` rows are keyed on and
+`model` is the catalog id with no registry row.
+
+Filer duties — this is why the step is a cadence item and not a report:
+
+1. Run the scan once per family the week cares about. The lane default is
+   `gpt-6.1-sol`; any second family needs its own `--family` invocation.
+2. File **one boardctl row per gap family** — never one row per model id. The
+   row names the family and carries that family's `gaps[]` slice as evidence.
+3. A model released after an import must never stay invisible for a full week:
+   when the scan reports 0 gaps, record that (with the payload's `scanned_at`
+   stamp) in the lane's evidence note instead of staying silent.
+
+The scan writes nothing into the registry and never files rows itself.
+`--models PATH` diffs against an alternate registry file, which is how the gap
+arm is red-proved — drop a row from a scratch copy and the entry appears —
+without mutating `data/tables`.
+
+Host-plane remainder: the lane's cron prompt lives in `~/.hermes/cron`, not in
+this repo. When that prompt is next edited it must cite this section and the
+command above; until then the filer executes this section by hand.
