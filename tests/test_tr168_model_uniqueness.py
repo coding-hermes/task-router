@@ -846,6 +846,25 @@ POST_DEDUPE_ADDITIONS = {
     # carrier — no alias base exists).
     (("openrouter", "baidu/ernie-5.5-flash-preview")): "2026-12-07 arrivals — models.dev sync catalog arrival, public-price fill 0.28, TR-362-disabled same tick (no measured base anywhere; re-enable on first measured row)",
     (("clinepass", "ernie-5.5-flash-preview")): "2026-12-07 arrivals — clinepass API sync carrier arrival, PAYG outside clinepass flat plan (not in included_models), plan-sweep disabled",
+    (("commandcode", "amazon/ergo-1.0")): "2026-12-08 arrivals — carrier refresh filing of the 12-07 preset stickers, arrival-day TR-362-disabled same tick (no measured base anywhere)",
+    (("commandcode", "minimax/minimax-m4")): "2026-12-08 arrivals — carrier refresh filing of the 12-07 preset stickers, arrival-day TR-362-disabled same tick (new gen, measured predecessor minimax-m3)",
+    (("commandcode", "stepfun/Step-5")): "2026-12-08 arrivals — carrier refresh filing of the 12-07 preset stickers, arrival-day TR-362-disabled same tick (new gen, measured predecessor step-3.7-flash)",
+    (("commandcode", "subquadratic/subq-savant-1.4")): "2026-12-08 arrivals — carrier refresh filing of the 12-07 preset stickers, arrival-day TR-362-disabled same tick (no measured base anywhere)",
+    (("commandcode", "thinkingmachines/inkling-2-mini")): "2026-12-08 arrivals — carrier refresh filing of the 12-07 preset stickers, arrival-day TR-362-disabled same tick (no measured base anywhere)",
+    (("commandcode", "thinkingmachines/inkling-2-small")): "2026-12-08 arrivals — carrier refresh filing of the 12-07 preset stickers, arrival-day TR-362-disabled same tick (no measured base anywhere)",
+    (("commandcode", "zai-org/GLM-5.4")): "2026-12-08 arrivals — carrier refresh filing of the 12-07 preset stickers, arrival-day TR-362-disabled same tick (new gen, measured predecessors glm-5.3/glm-5.2)",
+    (("opencode-go-2", "glm-5.4")): "2026-12-08 arrivals — carrier refresh filing, arrival-day TR-362-disabled same tick (new gen, measured predecessors glm-5.3/glm-5.2)",
+    (("opencode-go-2", "hy4-flash")): "2026-12-08 arrivals — carrier refresh filing, arrival-day TR-362-disabled same tick (measured-below-floor: TB4 19.2 / ProgramBench 16.0, 11-17 precedent)",
+    (("opencode-go-2", "longcat-2.5")): "2026-12-08 arrivals — carrier refresh filing, arrival-day TR-362-disabled same tick (new gen, twin of the 11-23 opencode-go disable b5d444ba)",
+    (("opencode-go-2", "minimax-m4")): "2026-12-08 arrivals — carrier refresh filing, arrival-day TR-362-disabled same tick (new gen, measured predecessor minimax-m3)",
+    (("opencode-go-2", "step-5")): "2026-12-08 arrivals — carrier refresh filing, arrival-day TR-362-disabled same tick (new gen, measured predecessor step-3.7-flash)",
+    (("openrouter", "google/gemini-3.1-flash-lite-image:batch")): "2026-12-08 arrivals — models.dev sticker fill, image-output lane TR-362-disabled same tick (no chat-chain use, embedding-class precedent)",
+    (("openrouter", "google/gemini-nano-banana-2.1:batch")): "2026-12-08 arrivals — models.dev sticker fill, image-generation lane TR-362-disabled same tick (no chat-chain use, embedding-class precedent)",
+    (("openrouter", "google/gemma-4-26b-a4b-it:tee")): "2026-12-08 arrivals — models.dev sync :tee TEE-rail arrival TR-362-disabled same tick (base gemma-4-26b-a4b-it unmeasured; alias+re-enable on measurement)",
+    (("openrouter", "qwen/qwen4-35b-a3b:tee")): "2026-12-08 arrivals — models.dev sync :tee TEE-rail arrival TR-362-disabled same tick (new gen, no measured base; alias+re-enable on measurement)",
+    (("openrouter", "thinkingmachines/inkling-2-mini:tee")): "2026-12-08 arrivals — models.dev sync :tee TEE-rail arrival TR-362-disabled same tick (base inkling-2-mini unmeasured; alias+re-enable on measurement)",
+    (("openrouter", "z-ai/glm-5.1:tee")): "2026-12-08 arrivals — models.dev sync :tee TEE-rail arrival TR-362-disabled same tick (legacy glm-5.1 unmeasured; alias+re-enable on measurement)",
+    (("openrouter", "z-ai/glm-5.2:tee")): "2026-12-08 arrivals — models.dev sync :tee TEE-rail arrival, ALIAS -> glm-5.2 (sticker-corroborated 0.55 vs 0.6496 base, same weights) per the 12-06 TEE-rail precedent; measured base carries the tiers",
 }
 
 

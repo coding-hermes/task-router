@@ -175,7 +175,7 @@
   ]
  },
  "derivation_fingerprint": "8505e3b90c90fc763a152271e819a813a24a1de30d6a4777159b02902a49e021",
- "derived_at": "2026-12-07T11:34:42+00:00",
+ "derived_at": "2026-12-08T11:37:00+00:00",
  "input_files": [
   "archetypes.jsonl",
   "benchmarks.jsonl",
@@ -212,9 +212,9 @@
   "type_hint_baseline.jsonl",
   "unmeasured_categories.jsonl"
  ],
- "registry_generated_at": "2026-12-07T11:34:40+00:00",
- "registry_seed_source_hash": "e72b123b4f451671e49ca0c9c041d1cdcad153f22edfbeca50a94b3792c80262",
- "source_hash": "e72b123b4f451671e49ca0c9c041d1cdcad153f22edfbeca50a94b3792c80262",
+ "registry_generated_at": "2026-12-08T11:36:46+00:00",
+ "registry_seed_source_hash": "af58b5b50da820a28f15dba4e24c7a48f6958ccb6c9bbbc818468a96ec004e50",
+ "source_hash": "b65f19eebea9839f0b3f8b2a623ca16ff560b2be10f639f3e1478ab8d5805ec8",
  "tables": [
   "archetypes",
   "benchmarks",

@@ -582,7 +582,7 @@ CASES = [
             # measured cohere lane; this is a data-driven pool re-pin.
             # disabled_reason; re-enable on measurement or the owner batch-lane
             # ruling); they had been pool members via the blank-default -1.
-            'min_chain': 104,  # 2026-12-07 re-pin (observed pool): Bane 12-02 openrouter+groq demotion completed — retired dead-carrier lanes left the pool; heads unchanged
+            'min_chain': 103,  # 2026-12-08 re-pin (observed pool): the arrival-day TR-362 sweep disabled 20 live+priced+never-measured lanes (18 from the pricing-filed sticker arrivals + 5 :tee + 2 image :batch); opencode-go/hy4-flash was the one pool member (measured-below-floor bench rows make it eligible; blank-default review tier cleared the bar) — heads unchanged
         },
     },
     # --- ad-hoc capability bands (the classifier's output space) ------------
@@ -800,7 +800,7 @@ CASES = [
             # plan-rail sweep (6 paid + 7 :free; measured/paid members left this pool) plus
             # the 2 expired-archive completions (opencode-go-2/glm-5.2, openrouter
             # tencent/hy3-preview); head unchanged (xkiro nemotron-3-nano-omni).
-            'min_chain': 203,  # 2026-12-07 re-pin (observed pool): Bane 12-02 openrouter+groq demotion completed — retired dead-carrier lanes left the pool; 12-07 data-quality archival took two more
+            'min_chain': 202,  # 2026-12-08 re-pin (observed pool): arrival-day TR-362 sweep disabled the sticker-filed arrivals + :tee + image :batch lanes; opencode-go/hy4-flash (the sole pool member among them — measured-below-floor bench rows, blank-default -1 tiers) left the pool
         },
     },
     {

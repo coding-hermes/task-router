@@ -166,6 +166,7 @@
 {"id": "code-factory-ops", "sensitivity": "open", "board_type": "jsonl", "profile": "P8_SYNC"}
 {"id": "code-factory-perf", "sensitivity": "open", "board_type": "jsonl", "profile": "P2_AGENTIC"}
 {"id": "code-factory-pm", "sensitivity": "open", "board_type": "jsonl", "profile": "P8_SYNC"}
+{"id": "code-factory-qa", "sensitivity": "open", "board_type": "jsonl", "profile": "P9_REVIEW"}
 {"id": "code-factory-readme", "sensitivity": "open", "board_type": "jsonl", "profile": "P3_DOCS"}
 {"id": "code-factory-releng", "sensitivity": "open", "board_type": "jsonl", "profile": "P2_AGENTIC"}
 {"id": "code-factory-review", "sensitivity": "open", "board_type": "jsonl", "profile": "P9_REVIEW"}
