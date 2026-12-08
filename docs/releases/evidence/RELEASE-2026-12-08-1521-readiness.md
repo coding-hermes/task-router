@@ -150,3 +150,17 @@ No tag, no Release, no package artifact, no service mutation, no version edit.
 Ledger lineage: family shape is per-tick `pass-01` keys under `/releng/ticks/<tick>/`. Newest prior keys today:
 `.../task-router-releng-2026-12-08-10-24-49/pass-01` (board-only fire) and
 `.../task-router-releng-2026-12-08-15-03-39/pass-01` (sibling, stranded carrier — harvested here).
+
+## 10. Post-push re-read (same pass, after the carriers landed)
+
+- Run `48071991537` **attempt 2** completed **SUCCESS** at `2026-12-08T16:36:13Z` on `1331c4aa` — the whole battery
+  (full suite, gitreins guard parity, fresh-clone smoke, registry integrity, null-debt, chain diversity, TR-251
+  boundary + evidence replay, outcome probes, proxy harness) passed. Blocker #1 in §8 is therefore **CLEARED BY
+  RERUN**: exact-tip CI is green and the pre-push CI gate admits further pushes.
+- Carriers pushed: `1331c4aa..3971ab66` = three commits — harvested board row `1c062be5`, this artifact `ec262851`,
+  rolling-row carrier `3971ab66`. Pre-push receipts: `CI GATE: OK ... newest run is success (ci, run 48071991537)`,
+  `board_commit_boundary_gate: OK (0 completion flips)`, `inv4 (TR-362): PASS (0 routable perf-less lanes)`.
+- Carrier CI for `3971ab66` is INTERIM/PENDING at write time; the next fire owns reading it.
+- Blocker table §8 stands with item 1 marked CLEARED (evidence: attempt-2 success) and items 2-4 unchanged.
+- A follow-up docs-only commit (`§10` itself) is the second carrier of this pass, pushed from the same detached
+  worktree; it changes no product path.
