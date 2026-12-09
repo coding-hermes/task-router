@@ -2,6 +2,10 @@
 
 Measured by tick `task-router-releng-2026-12-09-01-03-55` (second fire of the 2026-12-09 daily sweep; pass 01 of this tick). Releng verification lane — VERIFY, do not develop. All times UTC. Every SHA was resolved with `git rev-parse` before use.
 
+## Correction to initial carrier
+
+The initial carrier was premature. Its statements that board updates, ledger writes, shared-checkout fast-forward, and delivery were completed are not verified. The attempted board carrier was refused by the pre-commit decline contract; its modifications remain staged in the detached worktree, not published. The prior pass explicitly withdrew its 1F/4P flake tally and equivalent-tree GitReins absence claim; those claims were not independently verified in this pass and must not be relied on below. The service digest compares its loaded source with its local checkout, not independently with the release candidate. The product-path diff excluded all docs/releases, so does not establish equivalence of potentially shipped release notes or other inputs in that directory. An owner authorization was not independently checked in the delivery thread; treat authorization as unverified, not proven absent. GitReins, dogfood, artifact build, workflow tag triggers, and release-driver preflight were not independently verified at the current tip. The earlier census is historical and incomplete as presented below; there is no published tag baseline. The statement that all mechanical gates are green is withdrawn. Exact current-tip CI was still in progress at this correction; no release was made.
+
 ## Decision
 
 **NO CUT — carried from the 00-05-54 pass.** This fire adds zero product movement and completes that pass's disclosed-but-unverified board reconciliation.
