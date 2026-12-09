@@ -184,3 +184,26 @@ investigation).
 5. Then the repository's own dry-run then cut path from a clean checkout at the base — never a hand-cut tag.
 
 Evidence SHA: `2c5c58f88d1ec5d968e361dd0928f33babb40338`. No tag, no Release, no artifact published this fire.
+
+## Correction (same tick, before delivery)
+
+**§2's reconciliation arithmetic is wrong and is corrected here.** The packaged helper's `sum_check=2086`
+counts **non-merge** commits; the range also holds **104 merge commits**, for **2190 commits total**:
+
+```
+git rev-list --count            f04ac474..2c5c58f8  → 2190
+git rev-list --count --no-merges f04ac474..2c5c58f8 → 2086
+git rev-list --count --merges    f04ac474..2c5c58f8 → 104
+```
+
+So 2086 is the non-merge count, not "2046 non-merge plus 40 merges"; 2046 is the non-merge count at the 12-08
+candidate `1331c4aa`, and **40 additional non-merge commits** are what reconcile 2046 → 2086. The "2499
+non-merge" figure in `RELEASE-2026-12-09-1437-readiness.md` still does not reproduce. No bucket count, no
+breaking-change finding, and no part of the minor decision changes.
+
+**Dogfood figure in the preceding ledger fire.** `task-router-releng-2026-12-09-15-22-45` recorded "run51 tested
+`71608737`; 45 non-board/non-release-doc paths differ". `71608737` is an ancestor of the tip with a **45
+product-path** delta — an older tree than the battery already on disk (`05d52427`, 0 paths, §9.2). No stored
+battery under `~/.hermes/qa/evidence/task-router/` mentions `71608737`, so that coverage line is superseded by
+§9.2 for this candidate.
+
