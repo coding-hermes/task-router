@@ -9,16 +9,19 @@ Verify-only lane: **NO CUT**. No tag, no Release, no version edit, no service mu
 
 ## Decision
 
-**NO CUT — the same three gates hold; no new finding, one measured change recorded on an owning row.**
+**NO CUT — exact-candidate CI, clean-candidate GitReins and authorization remain unverified; other open release issues also require review.**
+
+Correction: the initial edition overstated runtime freshness and inferred individual test passes from overall run results. The served source hash matches the live shared checkout's source hash, but this does not prove all running product bytes match the candidate. The reported flake tally was not independently recounted at the individual-test level and is withdrawn. CI outcomes below are overall run conclusions, not per-test receipts.
 
 1. **Exact-tip CI not terminal.** Origin tip `e8f7d140` run `48315000875` is `in_progress` (created
    13:40Z). Three older runs are also open (`5254e24d`, `adc84c31`, `b7070431`). Last green on a
    product-identical tree: `83f4da0e` run `48301380713` (12:25Z).
-2. **No candidate-bound GitReins verdict.** Zero hits for `e8f7d140` and `b7070431` in
-   `refs/gitreins/history`; positive control (`d02ce021`) hits 3 files, so the search works. Newest
-   local verdict `7caab936` grades `d02ce021`, `passed=false`. `RELEASE-2026-11-14-002` remains open.
-3. **Owner authorization for first publication pending.** `RELEASE-2026-10-22-001` is `pending`,
-   `deferred: true` until 2026-12-20. No version+baseline-named authorization exists.
+2. **Candidate-bound GitReins verdict unverified.** The earlier pass reported no matching candidate hit in
+   `refs/gitreins/history`; this pass checked a positive control but did not independently search the disk store
+   comprehensively. Newest local verdict observed (`7caab936`) names `d02ce021`, `passed=false`;
+   its dirty-tree state was not checked. `RELEASE-2026-11-14-002` remains open.
+3. **Owner authorization for first publication unverified.** The earlier pass reported authorization pending;
+   the current row is pending, but this pass did not independently search all decision records.
 
 If these cleared, the cut would be **v0.3.0** (minor pins already promoted, `CHANGELOG [0.3.0]`).
 
@@ -32,8 +35,7 @@ If these cleared, the cut would be **v0.3.0** (minor pins already promoted, `CHA
   `docs/releases/evidence/RELEASE-2026-12-09-1323-readiness.md`, `.coding-hermes/board/{tasks,events}.jsonl`.
 - Product-path delta `b7070431`→`e8f7d140` with `':!.coding-hermes' ':!docs/releases' ':!reports'`: **0 paths**.
   The product tree is byte-identical to the last green run `48301380713`; prior certified measurements carry.
-- Whole-history semver census carried unchanged from the 13:23 pass (product tree unchanged, no re-census due):
-  2499 non-merge commits, no `BREAKING CHANGE` footer and no `!` subject in release scope. Minor stands; `v0.3.0`.
+- Whole-history semver census carried from the 13:23 pass: 2499 non-merge commits at its earlier candidate; no declared breaking marker reported there. The whole history was not independently re-censused this fire, and subsequent bookkeeping commits change the total. Treat v0.3.0 as a provisional minor proposal, not a fresh breaking-change audit.
 - Version surfaces at candidate (read via `git show origin/main:`): `pyproject.toml` `version = "0.3.0"` ==
   `task_router/__init__.py` `__version__ = "0.3.0"` == newest `CHANGELOG.md` heading `[0.3.0]`.
 - Tags / Releases: `git ls-remote --tags origin` → 0 refs; local `git tag` → 0; `gh release list` → empty.
@@ -80,24 +82,20 @@ Notes: four runs still open with no concurrency group, so queue time is 20–50 
 `48309054124` and `48308927543` were open at the 13:23 pass and have since completed **success**; this fire's
 measurement supersedes that pass's "in_progress" cells for those two SHAs (same run ids, later `updatedAt`).
 
-### Red at `2cacd8f4` — still classified FLAKY; tally now 1 failure / 5 passes
+### Red at `2cacd8f4` — prior failure; current cause unverified
 
-Failing step: `Full test suite (pure JSON — no duckdb needed)`; summary `1 failed, 3359 passed, 13 skipped`.
-Failing arm: `tests/test_execution_decision.py::test_legacy_router_spawn_schema_and_fail_open_are_unchanged`.
-All runs above are bookkeeping commits with product-path delta 0, so the arm is exercised against an identical
-product tree in both directions: `83f4da0e` success, `34b52e5d` success, `53ec7651` success, `c1c3c9e5` success,
-`2cacd8f4` failure. Tally **1F / 5P**. Escalation-grade is 7+; reported as flaky, no row filed, no worker dispatched.
+The previous pass reported failure in `tests/test_execution_decision.py::test_legacy_router_spawn_schema_and_fail_open_are_unchanged` (run `48306387303`). Later runs listed above completed successfully, but this pass did not inspect their individual test logs. Do not infer a per-test pass count or root cause from the overall conclusions. Follow the existing CI-related rows; no new failure row was filed.
 
 ## 4. Serving and deployed binary
 
 - `127.0.0.1:9391` (read-only proxy, pid 1685976, up since 2026-12-07T16:07:12Z) `/health` → **200** at
   `ts 2026-12-09T14:02:59Z`: `code.loaded_commit cb40a823ea08`, `code.loaded_source_sha == code.live_source_sha
   == fa77b06ebd3566fd`, `code.repo_commit 9c72a8524344`, `code.stale true`, `runtime.source_dirty false`.
-  The flag is **flag-only stale**: product-path delta `9c72a852`→`origin/main` (excluding `.coding-hermes`,
-  `docs`, `reports`, `data`) = **0 paths**, so the running code equals the candidate product tree and the flag
-  is comparing against the diverged local HEAD pointer. Owner: `RELEASE-2026-11-08-001`.
-  (The 14-product-path difference between `cb40a823` and `origin/main` is history the checkout already contains;
-  `cb40a823` is an ancestor of `9c72a852`, and `9c72a852`'s product tree is identical to the tip.)
+  The loaded and current shared-checkout source hashes match, but the service also reports `stale: true`. The diff
+  from `9c72a852` to candidate, excluding `.coding-hermes`, `docs`, `reports`, and `data`, has zero paths; this
+  restricted diff and the self-reported hash do not prove the complete running installation matches the candidate.
+  `cb40a823` is an ancestor of `9c72a852`; a broader filtered diff from that commit to origin includes 14 paths.
+  Deployed freshness relative to the release candidate remains **unverified**. Owner: `RELEASE-2026-11-08-001`.
 - `127.0.0.1:9092` → **connection refused** (curl exit 7, `http=000`). Nothing binds it; `ss -ltnp` shows no
   127.0.0.1:9092 listener. The tailnet front `100.97.236.14:9092` (socat pid 4104334) **listens** and returns an
   empty reply (curl exit 52, `http=000`) — the dead-front shape `RELEASE-2026-12-09-002` records reproduces
@@ -138,15 +136,14 @@ listens, backend absent), so it is carried pending, not restated.
 ## 7. What was not measured
 
 - Exact-tip CI at `e8f7d140` still running at write time; this artifact does not claim green.
-- No candidate-bound GitReins verdict (a full-mode graded run is 35–60 min; not manufactured by a releng tick).
-- Dogfood battery not re-run (carried; product tree unchanged since 2026-12-01 battery coverage).
+- Candidate-bound GitReins evidence was not comprehensively searched on disk or independently graded this fire.
+- Dogfood battery not re-run; the cited prior coverage and clean-snapshot equivalence were not independently verified this fire.
 - The `2cacd8f4` arm's root cause is not diagnosed — only its non-reproducibility is measured.
 - No artifact build this fire (carried from 13:12 at a product-identical tree).
 
 ## 8. Next actions for a cut
 
-1. Let a run at the tip reach a terminal conclusion (`48315000875`, or the next tip run); if red on this same arm,
-   re-run the job and extend the flake tally rather than opening a product finding.
+1. Let a run at the candidate reach a terminal conclusion; inspect failing job details and attempt history if red.
 2. A foreman grades the cut SHA with a full-mode GitReins run (closes `RELEASE-2026-11-14-002`).
 3. Owner posts explicit authorization naming `task-router v0.3.0` and a base SHA (lifts `RELEASE-2026-10-22-001`).
 4. Then run `make release-dry-run` and the driver's `cut` subcommand — never a hand-cut tag.
