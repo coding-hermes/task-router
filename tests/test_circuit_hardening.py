@@ -534,3 +534,100 @@ def test_tr340_still_refused_via_new_gateway_paths(server, tmp_path):
     st = _state_or_empty(tmp_path)
     assert st.get("pairs", {}) == {}
     assert _breaker_providers(st) == set()
+
+
+# --- gateway CALLER-CREDENTIAL 401 (measured 2026-12-09) -------------------
+#
+# The proxy runs ROUTER_PROXY_AUTH=passthrough, so the key it presents to the
+# gateway is the caller's. A caller with a stale/missing key gets 401 and a body
+# naming the gateway's own check. The taxonomy mapped that to 401-403-auth ->
+# api_down, so six pair breakers and a minimax provider breaker opened on
+# healthy lanes. Same doctrine as TR-360, one axis over: the gateway refusing
+# THIS caller is not provider evidence.
+
+_GATEWAY_AUTH_BODY = {
+    "error": {
+        "message": "Invalid gateway API key (API_SERVER_KEY)",
+        "type": "gateway_auth_error",
+        "code": "gateway_auth_failed",
+    }
+}
+_PROVIDER_401_BODY = {
+    "error": {"message": "Invalid API key", "type": "invalid_request_error"}
+}
+
+
+def test_gateway_auth_marker_normalised_matching(server):
+    rs = server
+    assert rs._is_gateway_auth(_GATEWAY_AUTH_BODY["error"]["message"])
+    assert rs._is_gateway_auth(json.dumps(_GATEWAY_AUTH_BODY))
+    # case/whitespace normalisation: re-wrapped bodies still match
+    assert rs._is_gateway_auth("INVALID   gateway\nAPI\tKEY (API_SERVER_KEY)")
+    # a PROVIDER's own 401 is not the gateway's credential check
+    assert not rs._is_gateway_auth(_PROVIDER_401_BODY["error"]["message"])
+    assert not rs._is_gateway_auth("401 unauthorized")
+    assert not rs._is_gateway_auth('')
+    assert rs._is_gateway_auth(None) is False
+    # the two gateway predicates do not swallow each other
+    gw_conc = rs._GATEWAY_CONCURRENCY_MARKER
+    assert not rs._is_gateway_auth(gw_conc)
+    assert not rs._is_gateway_concurrency(
+        _GATEWAY_AUTH_BODY["error"]["message"])
+
+
+def test_gateway_auth_401_classifies_outside_the_taxonomy(server):
+    rs = server
+    code, detail = rs._classify_hop_failure(status=401,
+                                            body=dict(_GATEWAY_AUTH_BODY))
+    assert code == rs._HOP_GATEWAY_AUTH, (code, detail)
+    assert 'caller credential' in detail
+    # control: the SAME status with a provider body still taxonomises to auth
+    ctrl_code, _ = rs._classify_hop_failure(status=401,
+                                            body=dict(_PROVIDER_401_BODY))
+    assert ctrl_code == '401-403-auth', ctrl_code
+
+
+def test_gateway_auth_arm_opens_zero_pairs_and_zero_provider_breakers(
+        server, tmp_path):
+    rs = server
+    for prov, model in (("ga-prov-a", "model-a"), ("ga-prov-b", "model-b")):
+        rs._proxy_record(prov, model, False, {"matrix": {}},
+                         reason=_GATEWAY_AUTH_BODY["error"]["message"][:200],
+                         latency_s=0.3, route_outcome='failed',
+                         hops_attempted=1)
+        code, detail = rs._classify_hop_failure(
+            status=401, body=dict(_GATEWAY_AUTH_BODY))
+        rs._demote_on_taxonomy(prov, model, code, detail)
+    st = _state_or_empty(tmp_path)
+    assert st.get("pairs", {}) == {}, \
+        f"gateway-auth 401 must open NO pair, saw: {list(st.get('pairs', {}))}"
+    assert _breaker_providers(st) == set(), \
+        f"gateway-auth 401 must open NO provider breaker, saw: {_breaker_providers(st)}"
+
+
+def test_control_provider_401_still_opens_its_pair(server, tmp_path):
+    """Control: a real provider 401 still records — the exemption is scoped to
+    the gateway's own credential text, not to 401 as a status."""
+    rs = server
+    rs._proxy_record("pb-prov", "pb-model", False, {"matrix": {}},
+                     reason=_PROVIDER_401_BODY["error"]["message"][:200],
+                     latency_s=0.2, route_outcome='failed', hops_attempted=1)
+    st = _state(tmp_path)
+    pair = st["pairs"]["pb-prov/pb-model"]
+    assert pair["failures"] >= 1
+    assert pair["open_until"] > pair["last_failure"], "the pair must be OPEN"
+
+
+def test_control_demote_legacy_code_raw_gateway_auth_text_is_refused(
+        server, tmp_path):
+    """The refusal is marker-scoped: a legacy 401-403-auth code whose detail
+    carries the gateway text is refused, while the same code with a provider
+    detail still records (the live arm reached the demote path this way)."""
+    rs = server
+    rs._demote_on_taxonomy("ga-x-prov", "ga-x-model", "401-403-auth",
+                           "upstream HTTP 401: Invalid API key")
+    assert "ga-x-prov/ga-x-model" in _state(tmp_path)["pairs"]
+    rs._demote_on_taxonomy("ga-y-prov", "ga-y-model", "401-403-auth",
+                           "upstream HTTP 401: Invalid gateway API key "
+                           "(API_SERVER_KEY)")
+    assert "ga-y-prov/ga-y-model" not in _state_or_empty(tmp_path).get("pairs", {})

@@ -2223,6 +2223,15 @@ def _classify_hop_failure(exc: Any=None, status: Any=None, unservable: bool=Fals
     # and its detail demote nothing (see _HOP_GATEWAY_CONCURRENCY); the
     # circuit-side mirror lives at the _is_router_generated caller in
     # _proxy_record.
+    # TR-360's mirror on the credential axis (measured 2026-12-09): a 401 whose
+    # body names the GATEWAY's own caller-key check is the proxy's passthrough
+    # credential being refused — the caller's problem, not the provider's. It is
+    # classified out of the taxonomy here so neither the code nor its detail
+    # demotes anything (the circuit-side mirror is in _demote_on_taxonomy and
+    # _proxy_record).
+    if _is_gateway_auth(body_text):
+        return (_HOP_GATEWAY_AUTH,
+                f"upstream HTTP {code} (gateway caller credential rejected)")
     if _is_gateway_concurrency(body_text):
         return ("gateway-concurrency",
                 f"upstream HTTP {code} (gateway concurrency cap)")
@@ -4349,6 +4358,48 @@ _GATEWAY_CONCURRENCY_MARKER = 'too many concurrent runs'
 _HOP_GATEWAY_CONCURRENCY = 'gateway-concurrency'
 
 
+#: TR-417 follow-up (measured 2026-12-09): the gateway's CALLER-CREDENTIAL
+#: refusal. The classic proxy runs ROUTER_PROXY_AUTH=passthrough, so the key it
+#: presents upstream is the CALLER's. A caller with a missing/stale key gets
+#: HTTP 401 and a body naming the gateway's own credential check
+#: ('Invalid gateway API key (API_SERVER_KEY)', type gateway_auth_error, code
+#: gateway_auth_failed). That is the TR-360 shape one hop over: a statement
+#: about THIS caller, never about the (provider, model) pair the ladder was
+#: trying. Measured live: six pair breakers plus a minimax provider breaker
+#: opened on that reason while the same proxy served 200 for the scheduler's
+#: key and the probe reported those lanes OK.
+_GATEWAY_AUTH_MARKERS = (
+    'gateway_auth_error',
+    'gateway_auth_failed',
+    'invalid gateway api key',
+)
+
+#: The hop code _classify_hop_failure returns for a gateway caller-credential
+#: refusal. Like _HOP_GATEWAY_CONCURRENCY it is not in HOP_FAILURE_REASONS and
+#: not in the shared taxonomy's BLAST_RADIUS: it demotes neither a pair nor a
+#: provider.
+_HOP_GATEWAY_AUTH = 'gateway-auth'
+
+
+def _is_gateway_auth(reason: Any) -> bool:
+    """True when the failure TEXT is the gateway rejecting the CALLER key.
+
+    Mirrors _is_gateway_concurrency (TR-360) and keeps the same contract: the
+    marker is matched on normalised text (case + whitespace runs), a provider's
+    own 401 ('Invalid API key', 'unauthorized') never matches, and the
+    predicate never raises — a classification predicate must not be able to
+    fail a served request.
+    """
+    try:
+        if not reason:
+            return False
+        r = reason if isinstance(reason, str) else str(reason)
+        norm = ' '.join(r.lower().split())
+        return any(m in norm for m in _GATEWAY_AUTH_MARKERS)
+    except Exception:  # noqa: BLE001 -- a predicate must never raise
+        return False
+
+
 def _is_gateway_concurrency(reason: Any) -> bool:
     """True when the failure TEXT is the gateway's own concurrency cap (TR-360).
 
@@ -4473,6 +4524,11 @@ def _demote_on_taxonomy(provider: Any, model: Any, code: Any, detail: str='') ->
         # only the circuit is left alone (same contract as the TR-340 guard).
         if (_HOP_GATEWAY_CONCURRENCY == str(code or '').strip().lower()
                 or _is_gateway_concurrency(f'{code or ""} {detail or ""}')):
+            return
+        # Same contract on the credential axis (2026-12-09): the gateway refused
+        # the CALLER key, so no provider evidence exists. Demote nothing.
+        if (_HOP_GATEWAY_AUTH == str(code or '').strip().lower()
+                or _is_gateway_auth(f'{code or ""} {detail or ""}')):
             return
         # TR-346: the provider's OWN reset instant, parsed from the FULL detail
         # (the reason passed to the circuit is truncated to 200 chars, and the
@@ -4728,6 +4784,15 @@ def _proxy_record(provider: Any, model: Any, ok: Any, requirements: Any, reason:
             # TR-340 the ledger row above is still written; the circuit hears
             # nothing. A 429 with any OTHER body is NOT matched here and still
             # records exactly as before.
+            return
+        if _is_gateway_auth(reason):
+            # Same doctrine on the credential axis (measured 2026-12-09): the
+            # passthrough key was refused BY THE GATEWAY ('Invalid gateway API
+            # key (API_SERVER_KEY)'). Six pair breakers and a provider breaker
+            # opened on that reason while the same proxy served 200 for the
+            # scheduler's key — the caller's key was the fault, not the lanes.
+            # Ledger row kept, circuit untouched. A provider 401 with its own
+            # body ("Invalid API key") does NOT match and still records.
             return
         if _p.lower() in _NOT_A_LANE or _m.lower() in _NOT_A_LANE:
             # TR-182: a router-internal outcome is NOT a provider event. The no-hops row
