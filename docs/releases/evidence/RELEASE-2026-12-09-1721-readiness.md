@@ -215,17 +215,38 @@ tree/tag mismatch, P1) · `12-09-002` (9092 dead front) · `12-09-003` (full-sui
 **No new row filed.** Every measurement either duplicates an open owner or is carried by this artifact; the one
 movement (a second failure of the same arm, now on the candidate's own tree) belongs to `RELEASE-2026-12-09-003`.
 
-## 11. Carrier status — push held by the repository's own CI gate
+## 11. Carrier status — main push held by the repository's own CI gate
 
 The evidence commit for this artifact was created in the detached worktree at `776b5474`. Its push to `main` was
 **refused by the repository's pre-push gate** (`scripts/ci_gate_check.py`, TR-240), which inherits the branch-tip
-verdict for a commit CI has not judged: main's newest completed run at the tip is the red `48348870398`. The
-gate's documented escape (`ALLOW_RED_PUSH`) is reserved for a push that *is* the red fix; a docs/board carrier is
-not, so it was **not** used. Consequence: neither this artifact nor any board carrier from this fire is published;
-both exist only in the detached worktree. That is the honest state, and it is itself the cleanest possible
-statement of blocker #1 — the lane cannot even land its bookkeeping while the candidate is red.
+verdict for a commit CI has not judged. Verbatim:
 
-Read this section as the pass's mutation record: **0 published writes**.
+```
+CI GATE: 938390177 has no completed run (no runs found) — checking main tip 776b54741.
+CI GATE: RED — coding-hermes/task-router@776b54741 (branch tip) newest completed run concluded 'failure'.
+          run 48348870398: fix(router): gateway caller-key 401 is not provider health
+pre-push: refused (1 of 2 push(es) to main had red CI, unbound completions, or null-debt INV4 violations).
+```
+
+The TR-251 boundary gate (`OK, 0 completion flips`) and TR-362 INV4 (`PASS, 0 routable perf-less lanes`) both
+passed on the same push; only the CI-truth layer refused it. The gate's documented escape (`ALLOW_RED_PUSH`) is
+reserved for a push that *is* the red fix; a docs/board carrier is not, so it was **not** used.
+
+That refusal means **no board carrier from this fire is published**: the rolling note on `RELEASE-2026-10-22-001`
+and the audit event on `RELEASE-2026-12-09-003` described in §10 are **planned writes, not completed ones**. They
+exist only as this artifact's content and must be re-issued by the next fire that can push — preferably the fire
+immediately after main's CI returns to green, since the two writes are also the receipt that blocker #1 moved.
+
+Evidence preservation: this commit is published on the non-gated branch ref
+`refs/heads/releng/task-router-2026-12-09-1721` (feature refs push freely by the gate's own documented scope),
+verified by readback of the pushed ref. That is evidence preservation, **not** a carrier: it does not update
+`main`, so no sibling lane or foreman sees this row set until a carrier lands. The cleanest statement of
+blocker #1 is that this lane cannot even land its bookkeeping while the candidate is red.
+
+
+Read this section as the pass's mutation record: **0 writes to `main`** (artifact, board row and event all unpushed),
+plus one non-gated evidence branch ref as described above.
+
 
 ## 12. What was not measured
 
