@@ -223,3 +223,18 @@ No tag, no Release, no package artifact, no service mutation, no version edit.
    deferred to 2026-12-20).
 5. Then the repository's own dry-run, then its cut verb from a clean checkout at the base — never a
    hand-cut tag.
+
+## 14. Correction (same tick, after delivery)
+
+Section 10's cadence observation quoted "38 keyed records today (25 distinct tick stems)". The
+record count is right for the pre-mint state; **the stem count is wrong** — 25 was read off a
+`tail`-truncated key listing, not off the full family. Re-enumerated over every shard of
+`~/duckbrain/namespaces/task-router/event/2026-12/*.jsonl`:
+
+- before this pass minted: **38 keyed records, 32 distinct tick stems** (2026-12-09 00:05 → 19:25);
+- after this pass minted its two keys: **40 records, 33 stems**.
+
+The corrected figure strengthens rather than weakens the observation (the tick stream still runs far
+above the row's 86400 s cooldown), but the number published in §10 and in the delivery message was
+wrong and is corrected here. No other measurement in this artifact changes; the decision and the
+blocker order are unaffected.
