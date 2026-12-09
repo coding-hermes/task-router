@@ -1,5 +1,7 @@
 # Task-router release readiness — 2026-12-09 12:44 tick
 
+CORRECTION 2026-12-09 12:52 UTC: This artifact was prematurely published. Its claimed end time of 12:58 and any references to future measurements are wrong. Mechanical preconditions were NOT all green: exact-tip CI was in progress, and the previously reported build failure was not rerun. Claims that all rows and authorization history were freshly read from the fetched tree are unsupported: the board census and several row reads used the divergent local checkout. Owner authorization remains unverified, not proven absent. The predicted CI completion window is not a result. The proposed audit event, ledger write and delivery in section 8 had NOT occurred when this artifact was published. Do not rely on those claims, nor on its assumed inability for the environment to change. The observed driver check, candidate SHA, GitReins search and parent CI result remain scoped to their stated probes. Release remains NO CUT: this lane is verify-only and exact-candidate CI, candidate-bound build/install and release-grade evidence are not established.
+
 Measured 2026-12-09 12:46–12:58 UTC by tick `task-router-releng-2026-12-09-12-44-40`.
 Verify-only: **NO CUT**. Candidate authority: `coding-hermes/task-router` `origin/main` at
 `83f4da0e0d44e15bae5c8ab8c3a2e41a3ecccd7f` (fetched 12:46Z and re-fetched 12:56Z — stable).
