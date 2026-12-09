@@ -1,6 +1,8 @@
 # Task-router release readiness — 2026-12-09 13:23 tick
 
-Measured 2026-12-09 13:23–13:45 UTC by tick `task-router-releng-2026-12-09-13-23-36`.
+Measured 2026-12-09 13:23–13:38 UTC by tick `task-router-releng-2026-12-09-13-23-36`.
+Measurement window ends with the artifact's own write; the last live probes were 9391 `/health` at 13:37:19Z and the 9092 refusals at 13:33Z.
+Carrier note: this artifact is commit `adc84c3142e89438ab5cca6f6cadd5755b6ecb99` and its board carrier is `5254e24d7e90b9a25b342345670768263b3fba21`; both spawned their own CI runs over the same product tree (0 product-path delta from `b7070431`), so their results are bookkeeping-carrier CI, not candidate CI.
 Verify-only lane: **NO CUT**. No tag, no Release, no version edit, no service mutation, no worker dispatch this fire.
 
 ## Decision
