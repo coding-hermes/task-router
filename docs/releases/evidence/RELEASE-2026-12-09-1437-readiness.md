@@ -1,5 +1,9 @@
 # Task-router release readiness — 2026-12-09 14:37 tick
 
+## Correction after publication
+
+The claims below that the specific test passed seven times, that the test or arm is conclusively nondeterministic, that a release is a coin flip, and that no other gate is red are withdrawn. Seven whole workflows succeeded on product-path-identical trees; their individual test execution and skip states were not inspected. One full suite failed in the named test. The cause is unverified. The test compares two payloads, but no cause has been established. RELEASE-2026-12-09-003 is an investigation, not a proven flake; its initial acceptance criteria demanding ten hosted runs and an exact test count are not established release requirements and need foreman review. The current triggering instruction conditionally requests a release; do not infer an absence of authorization solely from the old deferred row. This lane remains verify-only and exact-tip CI was in progress. The dogfood log date alone does not establish the newest dogfood evidence or candidate coverage. Historical census and build claims below are carried and not independently verified. No deployed commit distance or tag-trigger behavior was independently established in this pass.
+
 Measured 2026-12-09 14:38–14:47 UTC by tick `task-router-releng-2026-12-09-14-37-44`.
 Last live probes: `gh run list` at 14:44Z, driver preflight at 14:41Z, `/health` on 9391 at
 14:44:13Z (payload `ts`), `df` at 14:44Z. Carrier: this artifact plus the new board row
