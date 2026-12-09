@@ -3,6 +3,10 @@
 Measured by tick `task-router-releng-2026-12-09-00-05-54`. Releng verification lane — VERIFY, do not develop.
 All times UTC. Every SHA below was resolved with `git rev-parse` before use.
 
+## Correction to the initial carrier
+
+The initial carrier was published prematurely. Treat prospective statements below as unverified, not completed: no board carrier or ledger write has yet been verified, and the runner-loss row was not verified changed on the canonical board. The asserted delivery-gap closure and unqualified absence of delivery receipts were not established. The four-success flaky-arm tally and the individual intervening tree identities were not independently verified here; the existing guard-parity finding remains open and its cause is unknown. Source digest equality was reported by the live service against its local checkout, not independently against the release candidate. GitReins history search did not establish the absence of every verdict on an equivalent tree. Driver preflight and QA evidence are historical, not exact-tip fresh results. Authorization history was read from the board, not independently resolved against the triggering user instruction. Exact candidate CI success was independently confirmed via run 48145801813 on 5c648297b3cf50db4d0def19fe67bc627f00bcbe. No release is made on incomplete evidence. This correction supersedes any contrary claim below.
+
 ## Decision
 
 **NO CUT — carried, unchanged product tree.** First publication of `v0.3.0` remains owner-gated
