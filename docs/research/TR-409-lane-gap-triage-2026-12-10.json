@@ -1,0 +1,488 @@
+{
+ "generated_at": "2026-12-10T13:09:22Z",
+ "card": "t_b8a04bbe",
+ "payload": "lane-scan-gaps-20261210T0900Z.json",
+ "gap_count_in": 48,
+ "gap_count_after_rescan": 40,
+ "failed_presets": [],
+ "imported": [
+  [
+   "opencode-go-2",
+   "muse-ember-1.1-free"
+  ],
+  [
+   "opencode-go-2",
+   "subq-savant-1.4-free"
+  ],
+  [
+   "openrouter",
+   "meta/muse-ember-1.1:free"
+  ],
+  [
+   "commandcode",
+   "meta/muse-ember-1.1:free"
+  ],
+  [
+   "commandcode",
+   "recursive/flint-v1.1:free"
+  ],
+  [
+   "commandcode",
+   "reflection/beam-contributor:free"
+  ],
+  [
+   "commandcode",
+   "stealth/crux-alpha:free"
+  ],
+  [
+   "commandcode",
+   "subquadratic/subq-savant-1.4:free"
+  ]
+ ],
+ "residue_gaps": 40,
+ "residue_gaps_without_triage_note": 0,
+ "verdict_counts": {
+  "seat-quota": 5,
+  "imported": 8,
+  "privacy-gate": 1,
+  "embedding": 3,
+  "tee_rail": 5,
+  "image": 1,
+  "meta-route": 1,
+  "carrier-down": 24
+ },
+ "results": [
+  {
+   "provider": "commandcode",
+   "model": "deepseek/deepseek-v4.1-flash-ultrafast",
+   "class": "text",
+   "probe_http": 429,
+   "probe_ms": 1968,
+   "verdict": "seat-quota",
+   "probe_detail": "{\"error\":{\"message\":\"You have insufficient credits to make this request. Please purchase more credits to continue using the service.\",\"type\":\"rate_limit_error\","
+  },
+  {
+   "provider": "commandcode",
+   "model": "meta/muse-ember-1.1",
+   "class": "text",
+   "probe_http": 429,
+   "probe_ms": 1864,
+   "verdict": "seat-quota",
+   "probe_detail": "{\"error\":{\"message\":\"You have insufficient credits to make this request. Please purchase more credits to continue using the service.\",\"type\":\"rate_limit_error\","
+  },
+  {
+   "provider": "commandcode",
+   "model": "meta/muse-ember-1.1:free",
+   "class": "free_mirror",
+   "probe_http": 200,
+   "probe_ms": 3477,
+   "verdict": "imported",
+   "probe_detail": "{\"id\":\"gen_01M9G0K8FREFFNPAJ35NKFWS3W\",\"object\":\"chat.completion\",\"created\":1796907575,\"model\":\"meta/muse-ember-1.1:free\",\"choices\":[{\"index\":0,\"message\":{\"role"
+  },
+  {
+   "provider": "commandcode",
+   "model": "recursive/flint-v1.1:free",
+   "class": "free_mirror",
+   "probe_http": 200,
+   "probe_ms": 3605,
+   "verdict": "imported",
+   "probe_detail": "{\"id\":\"gen_01M9G0K8N3JMMQP8580QRH2TFT\",\"object\":\"chat.completion\",\"created\":1796907575,\"model\":\"recursive/flint-v1.1:free\",\"choices\":[{\"index\":0,\"message\":{\"rol"
+  },
+  {
+   "provider": "commandcode",
+   "model": "reflection/beam-contributor:free",
+   "class": "free_mirror",
+   "probe_http": 200,
+   "probe_ms": 2395,
+   "verdict": "imported",
+   "probe_detail": "{\"id\":\"gen_01M9G0K8GTYDN67XPD3MTG9WBV\",\"object\":\"chat.completion\",\"created\":1796907574,\"model\":\"reflection/beam-contributor:free\",\"choices\":[{\"index\":0,\"message"
+  },
+  {
+   "provider": "commandcode",
+   "model": "stealth/crux-alpha:free",
+   "class": "free_mirror",
+   "probe_http": 200,
+   "probe_ms": 3587,
+   "verdict": "imported",
+   "probe_detail": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"logprobs\":null,\"message\":{\"content\":\"pong\",\"reasoning_content\":\"Let's see, the user wants me to reply with just t"
+  },
+  {
+   "provider": "commandcode",
+   "model": "subquadratic/subq-savant-1.4:free",
+   "class": "free_mirror",
+   "probe_http": 200,
+   "probe_ms": 23486,
+   "verdict": "imported",
+   "probe_detail": "{\"id\":\"chatcmpl-mxhkdzjr_7hxzkb\",\"object\":\"chat.completion\",\"created\":1796907596,\"model\":\"subquadratic/subq-savant-1.4:free\",\"choices\":[{\"index\":0,\"message\":{\"r"
+  },
+  {
+   "provider": "opencode-go-2",
+   "model": "beam-contributor",
+   "class": "text",
+   "probe_http": 400,
+   "probe_ms": 949,
+   "verdict": "privacy-gate",
+   "probe_detail": "{\"error\":{\"type\":\"invalid_request_error\",\"message\":\"Every provider serving this model trains on request data. Turn on \\\"Allow paid endpoints that train on reque"
+  },
+  {
+   "provider": "opencode-go-2",
+   "model": "gemini-decision-1",
+   "class": "classifier",
+   "probe_http": 429,
+   "probe_ms": 624,
+   "verdict": "seat-quota",
+   "probe_detail": "{\"type\":\"error\",\"error\":{\"type\":\"GoUsageLimitError\",\"message\":\"OpenCode Go usage limit reached (monthly, resets in 4d 22h). To keep going now, an owner or admin"
+  },
+  {
+   "provider": "opencode-go-2",
+   "model": "gemini-embedding-2",
+   "class": "embedding",
+   "probe_http": 404,
+   "probe_ms": 509,
+   "verdict": "embedding",
+   "probe_detail": ""
+  },
+  {
+   "provider": "opencode-go-2",
+   "model": "gpt-6-luna-decision",
+   "class": "classifier",
+   "probe_http": 429,
+   "probe_ms": 647,
+   "verdict": "seat-quota",
+   "probe_detail": "{\"type\":\"error\",\"error\":{\"type\":\"GoUsageLimitError\",\"message\":\"OpenCode Go usage limit reached (monthly, resets in 4d 22h). To keep going now, an owner or admin"
+  },
+  {
+   "provider": "opencode-go-2",
+   "model": "jev-1.14",
+   "class": "classifier",
+   "probe_http": 429,
+   "probe_ms": 594,
+   "verdict": "seat-quota",
+   "probe_detail": "{\"type\":\"error\",\"error\":{\"type\":\"GoUsageLimitError\",\"message\":\"OpenCode Go usage limit reached (monthly, resets in 4d 22h). To keep going now, an owner or admin"
+  },
+  {
+   "provider": "opencode-go-2",
+   "model": "muse-ember-1.1-free",
+   "class": "free_mirror",
+   "probe_http": 200,
+   "probe_ms": 2804,
+   "verdict": "imported",
+   "probe_detail": "{\"id\":\"chatcmpl-2d35dbfc6b00490c81455066bb76d4a1\",\"object\":\"chat.completion\",\"created\":1796907575,\"model\":\"muse-ember-1.1-free\",\"choices\":[{\"index\":0,\"message\":"
+  },
+  {
+   "provider": "opencode-go-2",
+   "model": "qwen3-embedding-8b",
+   "class": "embedding",
+   "probe_http": 404,
+   "probe_ms": 530,
+   "verdict": "embedding",
+   "probe_detail": ""
+  },
+  {
+   "provider": "opencode-go-2",
+   "model": "subq-savant-1.4-free",
+   "class": "free_mirror",
+   "probe_http": 200,
+   "probe_ms": 1846,
+   "verdict": "imported",
+   "probe_detail": "{\"id\":\"chatcmpl-8d09a8608c9d483a907654fe3f060de7\",\"object\":\"chat.completion\",\"created\":1796907575,\"model\":\"subq-savant-1.4-free\",\"choices\":[{\"index\":0,\"message\""
+  },
+  {
+   "provider": "opencode-go-2",
+   "model": "text-embedding-3-small",
+   "class": "embedding",
+   "probe_http": 404,
+   "probe_ms": 631,
+   "verdict": "embedding",
+   "probe_detail": ""
+  },
+  {
+   "provider": "openrouter",
+   "model": "amazon/ergo-1.0:tee",
+   "class": "tee_rail",
+   "probe_http": 200,
+   "probe_ms": 2079,
+   "verdict": "tee_rail",
+   "probe_detail": "\n         \n{\"id\":\"gen-1796907576-EFp8xEbBBxTVyq1a331A\",\"object\":\"chat.completion\",\"created\":1796907576,\"model\":\"amazon/ergo-1.0:tee\",\"provider\":\"Chutes\",\"system"
+  },
+  {
+   "provider": "openrouter",
+   "model": "google/gemini-nano-banana-3",
+   "class": "image",
+   "probe_http": null,
+   "probe_ms": null,
+   "verdict": "image",
+   "probe_detail": ""
+  },
+  {
+   "provider": "openrouter",
+   "model": "google/gemma-4-31b-it:tee",
+   "class": "tee_rail",
+   "probe_http": 200,
+   "probe_ms": 2539,
+   "verdict": "tee_rail",
+   "probe_detail": "\n         \n{\"id\":\"gen-1796907576-dTLzqVt6rYAMD8GKC5nn\",\"object\":\"chat.completion\",\"created\":1796907576,\"model\":\"google/gemma-4-31b-it:tee\",\"provider\":\"Chutes\",\""
+  },
+  {
+   "provider": "openrouter",
+   "model": "meta/muse-ember-1.1:free",
+   "class": "free_mirror",
+   "probe_http": 200,
+   "probe_ms": 1258,
+   "verdict": "imported",
+   "probe_detail": "\n         \n{\"id\":\"gen-1796907576-bFBAIwGn8DEpHakN9wZ8\",\"object\":\"chat.completion\",\"created\":1796907576,\"model\":\"meta/muse-ember-1.1:free\",\"provider\":\"Meta\",\"sys"
+  },
+  {
+   "provider": "openrouter",
+   "model": "openrouter/auto-code",
+   "class": "meta_route",
+   "probe_http": null,
+   "probe_ms": null,
+   "verdict": "meta-route",
+   "probe_detail": ""
+  },
+  {
+   "provider": "openrouter",
+   "model": "qwen/qwen3.5-27b:tee",
+   "class": "tee_rail",
+   "probe_http": 200,
+   "probe_ms": 3283,
+   "verdict": "tee_rail",
+   "probe_detail": "\n         \n{\"id\":\"gen-1796907577-xZnyv2XjyyUrApNTozki\",\"object\":\"chat.completion\",\"created\":1796907577,\"model\":\"qwen/qwen3.5-27b:tee\",\"provider\":\"Chutes\",\"syste"
+  },
+  {
+   "provider": "openrouter",
+   "model": "qwen/qwen3.6-27b:tee",
+   "class": "tee_rail",
+   "probe_http": 200,
+   "probe_ms": 2559,
+   "verdict": "tee_rail",
+   "probe_detail": "\n         \n{\"id\":\"gen-1796907577-NDo0zghUhvp6AwG1AEvB\",\"object\":\"chat.completion\",\"created\":1796907577,\"model\":\"qwen/qwen3.6-27b:tee\",\"provider\":\"Chutes\",\"syste"
+  },
+  {
+   "provider": "openrouter",
+   "model": "qwen/qwen3.8-27b:tee",
+   "class": "tee_rail",
+   "probe_http": 200,
+   "probe_ms": 2382,
+   "verdict": "tee_rail",
+   "probe_detail": "\n         \n{\"id\":\"gen-1796907578-IFOBg2rY5M3VVlc91ooO\",\"object\":\"chat.completion\",\"created\":1796907578,\"model\":\"qwen/qwen3.8-27b:tee\",\"provider\":\"Chutes\",\"syste"
+  },
+  {
+   "provider": "xkiro",
+   "model": "qwen/qwen3-coder",
+   "class": "text",
+   "probe_http": 521,
+   "probe_ms": 872,
+   "verdict": "carrier-down",
+   "probe_detail": "error code: 521\n"
+  },
+  {
+   "provider": "xkiro",
+   "model": "qwen/qwen3-coder-flash",
+   "class": "text",
+   "probe_http": 521,
+   "probe_ms": 848,
+   "verdict": "carrier-down",
+   "probe_detail": "error code: 521\n"
+  },
+  {
+   "provider": "xkiro",
+   "model": "qwen/qwen3-vl-235b-a22b-instruct",
+   "class": "text",
+   "probe_http": 521,
+   "probe_ms": 777,
+   "verdict": "carrier-down",
+   "probe_detail": "error code: 521\n"
+  },
+  {
+   "provider": "xkiro",
+   "model": "qwen/qwen3-vl-8b-instruct",
+   "class": "text",
+   "probe_http": 521,
+   "probe_ms": 739,
+   "verdict": "carrier-down",
+   "probe_detail": "error code: 521\n"
+  },
+  {
+   "provider": "xkiro",
+   "model": "qwen/qwen3.5-122b-a10b",
+   "class": "text",
+   "probe_http": 521,
+   "probe_ms": 709,
+   "verdict": "carrier-down",
+   "probe_detail": "error code: 521\n"
+  },
+  {
+   "provider": "xkiro",
+   "model": "qwen/qwen3.5-27b",
+   "class": "text",
+   "probe_http": 521,
+   "probe_ms": 785,
+   "verdict": "carrier-down",
+   "probe_detail": "error code: 521\n"
+  },
+  {
+   "provider": "xkiro",
+   "model": "qwen/qwen3.5-397b-a17b",
+   "class": "text",
+   "probe_http": 521,
+   "probe_ms": 823,
+   "verdict": "carrier-down",
+   "probe_detail": "error code: 521\n"
+  },
+  {
+   "provider": "xkiro",
+   "model": "qwen/qwen3.6-27b",
+   "class": "text",
+   "probe_http": 521,
+   "probe_ms": 954,
+   "verdict": "carrier-down",
+   "probe_detail": "error code: 521\n"
+  },
+  {
+   "provider": "xkiro",
+   "model": "qwen/qwen3.6-flash",
+   "class": "text",
+   "probe_http": 521,
+   "probe_ms": 895,
+   "verdict": "carrier-down",
+   "probe_detail": "error code: 521\n"
+  },
+  {
+   "provider": "xkiro",
+   "model": "qwen/qwen3.8-2.4t-a95b",
+   "class": "text",
+   "probe_http": 521,
+   "probe_ms": 824,
+   "verdict": "carrier-down",
+   "probe_detail": "error code: 521\n"
+  },
+  {
+   "provider": "xkiro",
+   "model": "qwen/qwen3.8-max-prime",
+   "class": "text",
+   "probe_http": 521,
+   "probe_ms": 813,
+   "verdict": "carrier-down",
+   "probe_detail": "error code: 521\n"
+  },
+  {
+   "provider": "xkiro",
+   "model": "qwen/qwen4-max",
+   "class": "text",
+   "probe_http": 521,
+   "probe_ms": 850,
+   "verdict": "carrier-down",
+   "probe_detail": "error code: 521\n"
+  },
+  {
+   "provider": "xkiro-2",
+   "model": "qwen/qwen3-coder",
+   "class": "text",
+   "probe_http": 521,
+   "probe_ms": 759,
+   "verdict": "carrier-down",
+   "probe_detail": "error code: 521\n"
+  },
+  {
+   "provider": "xkiro-2",
+   "model": "qwen/qwen3-coder-flash",
+   "class": "text",
+   "probe_http": 521,
+   "probe_ms": 741,
+   "verdict": "carrier-down",
+   "probe_detail": "error code: 521\n"
+  },
+  {
+   "provider": "xkiro-2",
+   "model": "qwen/qwen3-vl-235b-a22b-instruct",
+   "class": "text",
+   "probe_http": 521,
+   "probe_ms": 787,
+   "verdict": "carrier-down",
+   "probe_detail": "error code: 521\n"
+  },
+  {
+   "provider": "xkiro-2",
+   "model": "qwen/qwen3-vl-8b-instruct",
+   "class": "text",
+   "probe_http": 521,
+   "probe_ms": 685,
+   "verdict": "carrier-down",
+   "probe_detail": "error code: 521\n"
+  },
+  {
+   "provider": "xkiro-2",
+   "model": "qwen/qwen3.5-122b-a10b",
+   "class": "text",
+   "probe_http": 521,
+   "probe_ms": 793,
+   "verdict": "carrier-down",
+   "probe_detail": "error code: 521\n"
+  },
+  {
+   "provider": "xkiro-2",
+   "model": "qwen/qwen3.5-27b",
+   "class": "text",
+   "probe_http": 521,
+   "probe_ms": 878,
+   "verdict": "carrier-down",
+   "probe_detail": "error code: 521\n"
+  },
+  {
+   "provider": "xkiro-2",
+   "model": "qwen/qwen3.5-397b-a17b",
+   "class": "text",
+   "probe_http": 521,
+   "probe_ms": 859,
+   "verdict": "carrier-down",
+   "probe_detail": "error code: 521\n"
+  },
+  {
+   "provider": "xkiro-2",
+   "model": "qwen/qwen3.6-27b",
+   "class": "text",
+   "probe_http": 521,
+   "probe_ms": 824,
+   "verdict": "carrier-down",
+   "probe_detail": "error code: 521\n"
+  },
+  {
+   "provider": "xkiro-2",
+   "model": "qwen/qwen3.6-flash",
+   "class": "text",
+   "probe_http": 521,
+   "probe_ms": 540,
+   "verdict": "carrier-down",
+   "probe_detail": "error code: 521\n"
+  },
+  {
+   "provider": "xkiro-2",
+   "model": "qwen/qwen3.8-2.4t-a95b",
+   "class": "text",
+   "probe_http": 521,
+   "probe_ms": 566,
+   "verdict": "carrier-down",
+   "probe_detail": "error code: 521\n"
+  },
+  {
+   "provider": "xkiro-2",
+   "model": "qwen/qwen3.8-max-prime",
+   "class": "text",
+   "probe_http": 521,
+   "probe_ms": 785,
+   "verdict": "carrier-down",
+   "probe_detail": "error code: 521\n"
+  },
+  {
+   "provider": "xkiro-2",
+   "model": "qwen/qwen4-max",
+   "class": "text",
+   "probe_http": 521,
+   "probe_ms": 785,
+   "verdict": "carrier-down",
+   "probe_detail": "error code: 521\n"
+  }
+ ]
+}
