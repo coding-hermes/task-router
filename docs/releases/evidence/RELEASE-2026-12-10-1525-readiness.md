@@ -181,7 +181,7 @@ Census on the fetched authority board (`origin/main:.coding-hermes/board/tasks.j
 
 ## 12. Open blockers, ordered by the driver's own gate order
 
-1. **Exact-SHA hosted CI — RED (new, and it now leads the list).** `48567091913` at `cd1916fa`, 3 deterministic data-contract failures, 9 downstream gates skipped. Filed as **`RELEASE-2026-12-10-003`**. Worker-closable: it is a data-store repair, not a code change (the three tests are contracts over `data/tables/models.jsonl` + `data/null_reasons.jsonl`).
+1. **Exact-SHA hosted CI — RED (new, and it now leads the list).** `48567091913` at `cd1916fa`, 3 deterministic data-contract failures, 9 downstream gates skipped. Filed as **`RELEASE-2026-12-10-003`**. Worker-closable: it is a data-store repair, not a code change (the three tests are contracts over `data/tables/models.jsonl` + `data/null_reasons.jsonl`). **It also now blocks landing its own dispatch** — the pre-push gate refused this pass's carrier for inheriting the red (§13), so the repair must arrive on a branch/PR rather than stacking onto red `main`.
 2. **Preflight / clean tree** — PASSES in the isolated worktree at this tip (§5); still refuses in the shared checkout on foreign runtime residue and divergence (`RELEASE-2026-11-26-001`, `RELEASE-2026-12-01-001`).
 3. **CHANGELOG section** — extractable, but `[0.3.0]` predates TR-409 → `RELEASE-2026-12-10-002`.
 4. **`gh` on PATH** — passes.
@@ -194,13 +194,35 @@ Gate-side reading: the cut is held by #1 (a worker can close it) together with #
 
 ## 13. Mutations in this pass
 
-1. This artifact, committed as the pass's evidence carrier at the authority tip.
-2. `RELEASE-2026-12-10-003` **created** — the red at `cd1916fa`, with acceptance criteria naming the three test ids and how success is proven.
-3. `RELEASE-2026-10-22-001` — evidence pointer rebound to this artifact (sha256 in `evidence_fingerprint`), candidate/CI fields refreshed, sweep note appended; **status, deferral and title untouched**.
+**Carrier landing was refused — read this before treating anything above as recorded on `main`.** The in-repo pre-push gate (`.githooks/pre-push` → `scripts/ci_gate_check.py`, TR-407) evaluates the *pushed* sha and, when that sha has no completed run of its own, inherits the branch tip's verdict (TR-240: an unjudged sha must never read as green on a red main). My carrier `f4e19a83` is docs/board only and unjudged, so it inherited the red at `cd1916fa` and the push to `refs/heads/main` was refused:
+
+```
+PASS (0 routable perf-less lanes added/changed)
+pre-push: refused (1 of 2 push(es) to main had red CI, unbound completions, or null-debt INV4 violations).
+pre-push: fix main's CI / bind evidence runs / stamp or disable the new perf-less lanes, or re-run with
+          ALLOW_RED_PUSH=1 (CI), ALLOW_UNBOUND_COMPLETION=1 (TR-251) or ALLOW_NULL_DEBT=1 (TR-362 INV4) to override loudly.
+error: failed to push some refs to 'github.com:coding-hermes/task-router.git'
+```
+
+**I did not override.** `ALLOW_RED_PUSH=1` is reserved for a push that *is* the red fix; this carrier is not, and the skill forbids sidestepping a blocking guard with another transport to reach the same blocked effect. Instead the carrier was preserved on its own branch, which the hook's scope explicitly leaves free ("Feature branches and throwaway worktrees push freely"):
+
+- Branch `releng/task-router-2026-12-10-1525` @ **`f4e19a83`**, pushed to `origin`. It contains this artifact, `RELEASE-2026-12-10-003`, and the rolling-row note.
+- **`RELEASE-2026-12-10-003` therefore exists on that branch only, not on `main`.** A foreman reading `origin/main`'s board will not see it until the red is fixed or the carrier is re-landed. This is disclosed, not worked around.
+
+That refusal is itself the pass's most important structural finding, recorded here and in the ledger:
+
+> **The red tip now blocks landing its own dispatch.** Every evidence carrier and every new `RELEASE-*` row is a local push to `main`, so while the exact tip is red, the lane cannot file the row that would dispatch the repair. Breaking it does not require an override: a fix branch merged through a GitHub PR never passes through this local hook, and the fix push itself is an authorized `ALLOW_RED_PUSH=1` case.
+
+Mutations attempted, by outcome:
+
+1. This artifact — carried on `releng/task-router-2026-12-10-1525` @ `f4e19a83`; **not on `main`** (refused, above).
+2. `RELEASE-2026-12-10-003` **created** on that branch — the red at `cd1916fa`, with acceptance criteria naming the three test ids and how success is proven. **Not on `main`.**
+3. `RELEASE-2026-10-22-001` — evidence pointer rebound to this artifact (sha256 in `evidence_fingerprint`), candidate/CI fields refreshed, sweep note appended; **status, deferral and title untouched**; on the branch, not on `main`.
 4. `RELEASE-2026-12-10-001` — one `audit` event: 32nd ledgered fire of 2026-12-10, ~14.7 h window, carrier-less gap disclosed.
-5. Ledger key `/releng/ticks/task-router-releng-2026-12-10-15-25-42/pass-01`, namespace `task-router`, domain `event`, minted after the carrier push. A refusal is disclosed as UNWRITTEN, never claimed.
+5. Ledger key `/releng/ticks/task-router-releng-2026-12-10-15-25-42/pass-01`, namespace `task-router`, domain `event`. A refusal is disclosed as UNWRITTEN, never claimed.
 
 No tag, no tag push, no GitHub Release, no version file edit, no CHANGELOG heading edit, no published build artifact, no `dist/` write into the repo, no service restart, no shared-checkout reset/ff/push, no worker dispatch.
+
 
 ## 14. Rules fired
 
