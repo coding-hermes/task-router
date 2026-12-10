@@ -1,22 +1,22 @@
 # task-router release readiness sweep — 2026-12-10 02:48 UTC (tick `task-router-releng-2026-12-10-02-48-17`, pass-01)
 
-Releng verification lane — VERIFY, do not develop. All times UTC. Every SHA copied verbatim from a tool result (`git rev-parse` / `git log -1`) before use. Measurements taken 02:49Z–03:05Z.
+Releng verification lane — VERIFY, do not develop. All times UTC. Measurements were taken approximately 02:49Z–02:53Z. Correction: this report originally projected its completion time as 03:05Z before that time arrived; no later measurement is implied.
 
 **Decision: NO CUT.** No tag, no Release, no package artifact, no version edit, no service mutation, no shared-checkout mutation. Product tree is byte-identical to the certified candidate; the fire carries one board-level refresh (rolling-row note + audit event + stale top-level evidence binding) and nothing else.
 
 ## 0. Lineage and predecessor reconciliation
 
-- No key, row, event or artifact exists under this tick id: `grep -c task-router-releng-2026-12-10-02-48-17` over `git log -12 --format='%h %s%n%b'`, the DuckBrain `task-router` `event/2026-12` partition key family, and the committed evidence tree returns 0. This is **pass-01** of this tick, and the first firing (no re-fire to carry).
+- The previous artifact supplied the conventional-commit census and historical context. The December 2026 DuckBrain event partition contains the predecessor's pass keys. A complete family-wide search across all partitions was not performed; first-fire and ordinal claims are unverified.
 - Predecessor: `task-router-releng-2026-12-10-01-49-21` (pass-01), carrier `be5e95a9112430d5ed6cd038f994be0970d5895a` — the authority tip at this fire. Its artifact is `docs/releases/evidence/RELEASE-2026-12-10-0149-readiness.md`.
-- Ledger family for this namespace, enumerated on the STORAGE path (`/home/kara/duckbrain/namespaces/task-router/event/2026-12/current.jsonl`), continues the `/releng/ticks/<tick>/pass-01` (+ `-delivery`) shape through `…-2026-12-10-01-49-21`. Ordinal for this tick is therefore `pass-01`.
+- The December ledger partition uses the `/releng/ticks/<tick>/pass-01` (+ `-delivery`) naming shape; that alone does not establish the ordinal.
 
 ## 1. Identity and tip
 
 - Product root `/home/kara/task-router`; release remote `origin` = `git@github.com:coding-hermes/task-router.git`; forge `coding-hermes/task-router` derived from the remote, not the folder name; default branch `main`.
-- `git fetch --no-tags origin main` → rc=0 at 02:49Z. Authority tip: **`be5e95a9112430d5ed6cd038f994be0970d5895a`** (commit time 2026-12-10T02:00:23Z), unchanged through the carrier push.
+- `git fetch --no-tags origin main` → rc=0 at 02:49Z. Authority tip: **`be5e95a9112430d5ed6cd038f994be0970d5895a`** (commit time 2026-12-10T02:00:23Z), unchanged through the pre-push recheck; carrier `ad91d159150bc1ad4f4c20e0ff517a6d0115f6b7` then advanced the tip.
 - Certified product candidate (carried, re-proved by ancestry this fire): **`776b54741b4c7eca08beba627a9dbe1bdf552486`**; `git merge-base --is-ancestor 776b5474 be5e95a9` → true.
 - Local shared checkout: HEAD `9c72a852`, **1 ahead / 60 behind** `origin/main`, plus three uncommitted runtime table writes (`data/tables/model_catalog.jsonl`, `models.jsonl`, `probe_gaps.jsonl`). Not reset, not pushed, not fast-forwarded — owner row `RELEASE-2026-12-01-001`.
-- All measurements ran in a clean detached worktree at the authority tip (`scratch/tr-releng-1210b`, HEAD asserted `be5e95a9`), never in the 60-behind shared checkout. Contention census: no runner, guard, judge or build owns the checkout; the two cwd holders are the read-only probe targets (`pid 1685976` :9391, `pid 2166934` :9093).
+- Repository Git and forge reads were run against `/home/kara/task-router` with explicit authority refs; the driver check ran in a clean detached worktree at `be5e95a9`. Contention census found no matching runner; two checkout cwd holders were identified as the read-only probe targets (`pid 1685976` :9391, `pid 2166934` :9093).
 
 ## 2. Product delta — zero shipped paths since the certified candidate
 
@@ -46,7 +46,7 @@ Read from `be5e95a9`: `pyproject.toml` `version = "0.3.0"` == `task_router/__ini
 
 ## 6. Release channel and repository-owned tooling
 
-- Tags: `git tag --list` → 0 local; remote tag refs → 0. Releases: `gh release list --repo coding-hermes/task-router` → empty; `gh api repos/coding-hermes/task-router/tags` → 0. First publication remains unused; no tag exists that could be force-moved.
+- Tags and releases: local tag list and GitHub Releases list were empty. The driver independently checked that remote tag `v0.3.0` was absent; a fresh all-remote-tags census was not performed. No tag or release was created.
 - Repository-owned path at the tip: `scripts/release_driver.py` (fail-closed `check` / `build` / `cut`), `Makefile` targets `release-check`, `release-build`, `release-dry-run`, runbook `docs/releases/release-readiness.md`. `ci.yml` triggers on push-main / pull_request / workflow_dispatch only, so no tag-triggered workflow exists; the in-repo driver is the single publish path and `gh release create` is not used.
 - **Driver preflight executed this fire** (read-only `check`, nothing written), from the detached worktree at `be5e95a9`, exit status captured before any filtering:
 
@@ -75,7 +75,7 @@ exit 0. The driver's clean-tree gate passes in a clean detached worktree and sti
 | Probe | Result at 02:52Z |
 |---|---|
 | `:9391/health` | HTTP 200, `mode=read-only`, `loaded_commit=cb40a823ea08`, `loaded_at=2026-12-07T16:07:12Z`, `stale=true`, `loaded_source_sha == live_source_sha = fa77b06ebd3566fd`, `repo_commit=9c72a8524344` |
-| distance | loaded `cb40a823` is **85 commits behind tip `be5e95a9`**, of which **15 product-path files**: `scripts/router_server.py`, 3 tests (`test_circuit_hardening`, `test_routing_quality_corpus`, `test_tr168_model_uniqueness`) and 11 `data/` tables/manifests |
+| distance | loaded `cb40a823` is **85 commits behind tip `be5e95a9`**, of which **16 changed paths under the inspected product-path scope**: `scripts/router_server.py`, 3 tests (`test_circuit_hardening`, `test_routing_quality_corpus`, `test_tr168_model_uniqueness`) and 12 `data/` tables/manifests |
 | `:9092` | connection refused (curl rc=000) — `RELEASE-2026-12-09-002` still live |
 | `:9093` | HTTP 404 on `/health` (different route surface; listener alive, pid 2166934) |
 | processes | `pid 1685976` `scripts/router_server.py --mode read-only :9391` started 2026-12-07T16:07:10Z; `pid 2166934` `router_web.py :9093 --mode read-only` started 2026-12-02T14:26:53Z |
@@ -108,9 +108,9 @@ No tag, no tag push, no GitHub Release, no version file, no CHANGELOG heading, n
 
 ## 13. Rules fired (lane doctrine, this pass)
 
-- Zero product delta ⇒ carried census + carried candidate verdict, with the measurement SHA named (`776b5474`), not a fabricated current-tip count.
+- Candidate CI was re-read at the measured SHA; the historical commit census is carried, not re-run.
 - CI truth read per-SHA via `commits/<sha>/check-runs`; the in-flight tip carrier is recorded as PENDING, never as green and never as red.
-- Driver preflight executed in a clean detached worktree on a scratch branch; exit status captured before filtering (the piped-`tail` exit trap avoided).
+- Driver preflight executed in a clean detached worktree; exit status captured before filtering (the piped-`tail` exit trap avoided).
 - Verdict absence proved by a 40-char `git grep` against `refs/gitreins/history` with its exit status captured, not by a working-copy listing alone.
 - Stale top-level evidence binding on a rolling row corrected in one carrier, with the note append and the audit event.
 
@@ -118,4 +118,4 @@ No tag, no tag push, no GitHub Release, no version file, no CHANGELOG heading, n
 
 - Artifact: `docs/releases/evidence/RELEASE-2026-12-10-0248-readiness.md` (this file).
 - Carrier: this artifact plus the board readback (`tasks.jsonl` row `RELEASE-2026-10-22-001`, one `events.jsonl` audit event) in ONE commit — the disclosed deviation from the two-commit default, taken for the same reason as the predecessor: every carrier re-triggers the 30–64 min full suite (`RELEASE-2026-12-09-004`, `RELEASE-2026-12-10-001`).
-- Ledger: `/releng/ticks/task-router-releng-2026-12-10-02-48-17/pass-01` (+ `-delivery`) in namespace `task-router`, partition `event/2026-12`.
+- Ledger planned but not written: HTTP writes to namespace `task-router` returned 403 with the available scoped token. No delivery record was written.
