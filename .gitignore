@@ -54,6 +54,10 @@ data/state/demotions.jsonl.lock
 data/state/store-sync.json
 data/state/store-sync.json.tmp
 data/state/.store-sync.lock
+# TR-409 weekly lane-scan output (make lane-scan) — a run artifact, one payload
+# per scan, never committed: it records that moment's catalog answers and would
+# dirty the tree on every weekly run. The runbook + script are the tracked part.
+data/state/lane_scan/
 
 # guard logs are rotational run output (TR-089/TR-105): the countable metric
 # lives in the per-run logs themselves; keep the tree clean, compress old logs.

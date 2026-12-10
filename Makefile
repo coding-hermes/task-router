@@ -106,6 +106,14 @@ scan:
 	@python3 scripts/router_usability_gate.py --ratchet
 	@python3 scripts/model_data_commit_gate.py --scan-tree
 
+.PHONY: lane-scan
+# Weekly research lane surface (TR-409): diff every carrier's live catalog
+# against the registry and write a structured gap record the filer acts on.
+# Reports only — never files rows, never imports, exit 0 even with gaps.
+lane-scan:
+	@mkdir -p data/state/lane_scan
+	@python3 scripts/router_lane_scan.py --output-json data/state/lane_scan/latest.json
+
 restart-router:
 	@test -d "$(CANONICAL_TREE)/.git" || { echo "FATAL: $(CANONICAL_TREE) is not a git checkout — set CANONICAL_TREE=<the tree systemd runs>"; exit 1; }
 	@test -f "$(CANONICAL_TREE)/scripts/sync_runtime.sh" || { echo "FATAL: $(CANONICAL_TREE)/scripts/sync_runtime.sh missing"; exit 1; }
