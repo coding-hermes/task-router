@@ -146,3 +146,14 @@ No tag, no tag push, no GitHub Release, no version file edit, no CHANGELOG headi
 - Deploy staleness proved by the health plane's own signature equality, not inferred from a hash inequality.
 - Ledger ordinal decided by full-family enumeration on disk (tick id absent) and by a both-directions lineage reconciliation that classified `07-40-03` as a carrier-less fire rather than a missing carrier.
 - Blockers are ordered by the driver's own gate sequence, re-read from `cmd_cut` this pass.
+
+## 14. Addendum (dated correction, measured interval 08:23Z → 08:28:37Z) — the exact-tip arm closed GREEN
+
+This section supersedes exactly two readings taken earlier in this pass: the `de724308` row in §4 (`in_progress`) and the §11 postamble line that reads "the exact-tip gate UNVERIFIED". Everything else in §1–§13 stands as measured.
+
+- Run **48496840590** at `head_sha de72430812ce5225bec3be0b5a7804ef063daebb` reached terminal **success** at **2026-12-10T08:28:37Z** (created 07:34:47Z, 54 min; check-run 148981112890 `test`). Read from `gh api repos/coding-hermes/task-router/actions/runs/48496840590`.
+- Timing, stated precisely because it decides what this pass could have carried: the closure is **65 seconds after this carrier's commit was created** (`f083c9aa`, 08:27:32Z) and before the delivery push (~08:33Z). The `in_progress` reading in §4 was correct when measured and could not have been corrected inside the committed artifact.
+- Consequence for the release gate: the strongest exact-SHA hosted-CI receipt for this candidate is now **`de724308` — success, run 48496840590**, a tree that differs from the certified candidate `776b5474` only in 22 paths of which 21 are board/evidence and the remaining one is `docs/health-plane.md` (§2). The candidate's shipped paths therefore have a green hosted run bound to a product-identical tree, in addition to the direct candidate run 48348870398.
+- This does **not** change the decision. The cut is still held by the owner gate (§11.5), the build/tag binding defect (§11.4) and the absent candidate-bound GitReins verdict (§7). It changes only the CI arm's standing: from UNVERIFIED to GREEN.
+- The new tip `f083c9aa` carries run 48504830070, in flight at the time of this addendum — the structural point of §4 stands: a pass that pushes its own carrier cannot observe its own tip's run.
+- Artifact digest changed by this append: the digest recorded at first landing was `72680e580bc02333fce23eccef14563bb56d3699cb675aa23448cd81aa5b35d4`; the digest of this amended file is recorded on the row's `evidence_fingerprint` and in the ledger correction record `pass-01-addendum`, which names both values so neither reading is orphaned.
