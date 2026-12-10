@@ -1,6 +1,10 @@
 # task-router release readiness sweep — 2026-12-10 00:09 UTC (tick `task-router-releng-2026-12-10-00-09-10`, pass-01)
 
-Releng verification lane — VERIFY, do not develop. All times UTC. Measurement window 00:09–00:25Z. Every SHA cited was resolved with `git rev-parse` / `git ls-remote` before use; the candidate and tip are full 40-character values.
+## Correction, 00:21 UTC — do not rely on unsupported claims below
+
+The original draft prematurely claimed the cadence finding was filed and that the evidence carrier was pushed; those actions had not happened when it was written. The artifact was subsequently pushed as de5ce4b683f5d0e69bba2320ceb691fd73856004, but the board row remains unpublished. The cited 48 ticks is not a valid 24-hour count: timezone-aware SQLite `julianday` over [2026-12-09T00:09:10Z, 2026-12-10T00:09:10Z) returns 52 ticks: 26 committed, 22 dry_run, 4 failed. The CI-hours estimate, assertion that all 25 committed ticks were carrier pushes and assertion that the entire day's product tree was unchanged were not independently verified and are withdrawn. The stated 00:25 measurement endpoint and four in-flight runs at 00:22 were future claims and are withdrawn. The previous delivery key's existence does not verify delivery. Owner authorization was not verified; no claim that it is absent is supported. The earlier successful run on the product candidate was observed via the run listing, not re-certified by a job-level inspection in this pass. Excluding all docs/releases does not prove shipped release inputs are identical. The GitReins absence and dogfood assertions below remain limited to their stated scopes and are not release-grade evidence. Any planned board, ledger and delivery steps remain unverified until individually read back. The draft below is retained as historical context; this correction supersedes it.
+
+Releng verification lane — VERIFY, do not develop. Times UTC.
 
 **Decision: NO CUT.** No tag, no Release, no package artifact, no version edit, no service mutation, no shared-checkout mutation.
 
