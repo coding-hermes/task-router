@@ -155,3 +155,36 @@ The initial text above contains errors. At candidate ea54882e the RELEASE-family
 - Deploy staleness proved by the health plane's own signature equality, not inferred from a hash inequality.
 - The owed write of a predecessor fire (`09-14-55`) was discharged here, not restated as a new obligation.
 - Blockers ordered by the driver's own gate sequence, re-read from `cmd_cut` this pass.
+
+## Addendum — 2026-12-10 10:14Z (tick `task-router-releng-2026-12-10-10-14-16`, pass-01)
+
+Supersedes exactly two readings in section 4: the `ea54882e` row's **in_progress / UNVERIFIED** cell, and the section 4 paragraph naming the exact-tip gate UNVERIFIED. It changes no other line and it changes no decision.
+
+**Decision unchanged: NO CUT.** No tag, no Release, no build publication, no version or CHANGELOG edit, no service mutation, no shared-checkout mutation, no worker dispatch (WAVE_BUDGET 2 unused; serial verify-only pass).
+
+1. **The exact-tip CI arm closed GREEN.** Run `48508308937` at `ea54882e49f3480cd4ca7695db7fa10605989380` — the TR-409 product candidate — reached terminal **success** at `2026-12-10T09:56:50Z` (created 08:49:33Z; 67 min). It is now the strongest settled exact-SHA hosted-CI receipt for the candidate, stronger than `de724308` (run `48496840590`), because it is the candidate SHA itself rather than a product-identical ancestor.
+2. **The tip moved by bookkeeping only.** Authority tip is now `93ebbaa032c496119529f2283a30c4ee6f352982` (`docs(releng): correct readiness evidence and rebind its digest`). `git diff --name-only ea54882e 93ebbaa0` → three paths, all bookkeeping: `.coding-hermes/board/events.jsonl`, `.coding-hermes/board/tasks.jsonl`, `docs/releases/evidence/RELEASE-2026-12-10-0939-readiness.md`.
+3. **Carry re-measured, not assumed.** `git diff --name-only 776b5474 93ebbaa0 -- task_router pyproject.toml README.md setup.cfg LICENSE` → **0 paths**. The packaged product is byte-identical to the tree `776b5474` certified; the repo-tooling delta is unchanged from section 2.
+4. **Preflight re-executed at this tip** in a clean detached worktree (`/home/kara/.hermes/cache/scratch/tr-releng-1014`; `git status --porcelain` 0 lines before and after), exit status captured before any filtering:
+
+```
+scripts/release_driver.py check --tag v0.3.0
+ok: version pins agree (pyproject=0.3.0 __init__=0.3.0 CHANGELOG newest=[0.3.0] tag=v0.3.0)
+ok: worktree clean (git status --porcelain empty)
+ok: local tag absent (v0.3.0)
+ok: remote tag absent (v0.3.0 on origin; read-only ls-remote)
+ok: base 93ebbaa032c4 is an ancestor of origin/main (93ebbaa032c4)
+CHECK PASSED: v0.3.0 is cuttable from /home/kara/.hermes/cache/scratch/tr-releng-1014 (nothing was written)
+```
+
+`EXIT=0`, and the check wrote nothing into the tree it certified. The **build leg is carried** from section 5 at `ea54882e`, not re-run: the build inputs are identical (section 3), and a rebuild re-times an artifact this lane already measured as not byte-reproducible across builds.
+5. **In flight, not predicted.** At 10:16Z two runs are open: `48519601263` at `93ebbaa0` (check-run `test` 149058555799, started 09:55:36Z) and `48519056022` at `79a2e81f` (created 09:52:24Z). Neither is green yet; neither is a red.
+6. **Fire ordinal.** Full-family enumeration on disk (`namespaces/task-router/event/2026-12/current.jsonl` and `0001.jsonl`): **19** distinct `task-router-releng-2026-12-10-*` tick ids before this fire, and none naming `10-14-16` → this is the **twentieth** fire of 2026-12-10 in this family, ~9.5 h against a brief that says run the sweep **daily**. Tally recorded on `RELEASE-2026-12-10-001`; no new row.
+7. **No sibling delivered this fire** (`git log origin/main -40 --format` grep `10-14` → rc=1, no output).
+8. **GitReins still absent, store proven live.** `git grep -c ea54882e… refs/gitreins/history` → rc=1, no output; `git rev-parse --verify refs/gitreins/history` → `54543061e08bf64ce6c8a53fd2e780fd0176c317`, rc=0. The section 7 positive control stands; the absence is real absence in this store.
+9. **Board census at the new tip**: 645 rows, last-copy-per-id — 396 complete, 207 pending, 11 done, 9 superseded, 9 blocked, 6 review, 3 todo, 3 failed, 1 closed. RELEASE family: 22 ids — 18 pending, 3 complete, 1 blocked. The 645th row is `RELEASE-2026-12-10-002`, filed by the 09-39 pass.
+10. **Serving plane unchanged** (10:16Z): `:9391/health` HTTP 200, `status=ok`, `mode=read-only`, `code.stale=true`, `loaded_source_sha == live_source_sha == fa77b06ebd3566fd`, `repo_commit=9c72a8524344`, `code.loaded_at` 2026-12-07T16:07:12Z; `:9092` connection refused (curl exit 7) — `RELEASE-2026-12-09-002`; `:9093` HTTP 200; registry `models=2398`; data cache `generation=28`, `reload_errors=12`, identical `last_reload_error`. `registry_state=stale` / `gate.valid=false` (freshness: `models.jsonl` 90126 s newer than `registry.json`) is the **pre-existing** finding owned by **TR-374** and **TR-230** — re-measured, not re-filed.
+11. **Blocker set unchanged**, still ordered by the driver's own gate sequence: the cut is held by the publish/owner gate (`RELEASE-2026-10-22-001`, deferred to 2026-12-20), the build/tag binding defect (`RELEASE-2026-12-09-001`), interpreter provisioning (`RELEASE-2026-12-09-005`), stale release notes (`RELEASE-2026-12-10-002`), and the absent candidate-bound GitReins verdict (`RELEASE-2026-11-14-002`). CI no longer holds any of them; it settles one.
+12. **Mutations in this carrier:** this section appended in place; `RELEASE-2026-10-22-001` receives one `audit` event and its `evidence_fingerprint` is rebound to the amended digest so pointer and file cannot drift; `RELEASE-2026-12-10-001` receives one `audit` event for the 20th-fire tally. Status, deferral and title of both rows are untouched. A ledger key recording this addendum is minted after the push; a refusal is disclosed as UNWRITTEN.
+
+Digest of this file before this section: `0517adcdeaa8eb02144549b55cbcff47dd79758cd2a8703db3dd1a55865f7af1`.
