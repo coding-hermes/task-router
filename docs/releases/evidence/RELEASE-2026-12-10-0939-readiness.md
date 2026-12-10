@@ -140,6 +140,10 @@ The gate-side reading: the driver preflight passes at this candidate, so the cut
 
 No tag, no tag push, no GitHub Release, no version file edit, no CHANGELOG heading edit, no published build artifact, no `dist/` write into the repo, no service restart, no shared-checkout reset/ff/push, no worker dispatch.
 
+## Correction — 2026-12-10, after initial publication
+
+The initial text above contains errors. At candidate ea54882e the RELEASE-family census was 21 rows: 17 pending, 3 complete, and 1 blocked. After filing RELEASE-2026-12-10-002 it is 22: 18 pending, 3 complete, and 1 blocked. The 09-14-55 prior fire did report a successful preflight and build; the assertion in section 2 that none of the three intervening fires ran either is incorrect. The deployed service health reports its loaded and shared-checkout source signatures as equal and reports stale=true; no independently measured authority-tip signature is supplied here, so the stronger claim that the authority tip produces a different signature is unverified. The sdist member is PKG-INFO, not PYPI-INFO. Artifact and board carriers were separate commits, not the single carrier planned in section 12. The board validator returned 470 errors and 631 warnings on both the candidate baseline and edited tree; these are inherited validation failures, not a passing validation. CI admission on push accepted an in-progress candidate run; it does not establish green CI. No claim of verified delivery or ledger persistence is made in the initial text above; those actions were planned.
+
 ## 13. Rules fired (lane doctrine)
 
 - Product-path diff decided the pass before any re-measurement: the **installable surface** delta is 0 paths while the **repo tooling** delta is 6, so the candidate binding was re-derived (§1, §2) rather than either carried blindly or declared a re-census of the whole history.
