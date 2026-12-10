@@ -12,9 +12,38 @@ answer to "what is the second one for", and the contract `/health` guarantees.
 | `127.0.0.1:9391` | `task-router-proxy.service` | **The classified proxy (TR-067 Path B).** Speaks `POST /v1/chat/completions` and `POST /v1/responses`: classifies the request (or takes the caller's declared profile), builds the chain, walks a bounded fallback ladder against the upstream gateway, and returns the upstream shape plus the additive `_router` envelope. | `ROUTER_PROXY_AUTH=passthrough` — the caller's own upstream credential gates the mirror paths |
 
 The `:9391` instance is **not** a second control plane and not a stray
-process: it is the fleet's routing entry point for chat traffic, and it also
-serves the same read-only API routes (`/status`, `/health`, `/openapi.json`),
-which is why `curl :9391/health` answers.
+process: it is the **intended** routing entry point for classified chat
+traffic, and it also serves the same read-only API routes (`/status`, `/health`,
+`/openapi.json`), which is why `curl :9391/health` answers.
+
+### As-built auth semantics (measured 2026-12-09)
+
+Read this before "fixing" a `401` seen on the proxy. Three facts decide who can
+be served, and none of them is an outage:
+
+1. **`ROUTER_PROXY_AUTH` is a mode flag, not a credential slot.**
+   `router_server.py` treats the proxy as passthrough only when the value is
+   exactly the literal `passthrough`. Any other value puts
+   `POST /v1/chat/completions` and `POST /v1/responses` back behind
+   `_authorize()`, and because the unit runs `--mode read-only`, that gate
+   answers **403 `read-only mode`** — it does not compare a key at all. So
+   "set `ROUTER_PROXY_AUTH` to the gateway key" is not a supported repair: it
+   moves the refusal from the gateway's `401` to the proxy's `403`.
+2. **Passthrough forwards the caller's credential and never injects one.**
+   Only the caller's `Authorization` / `X-API-Key` headers ride upstream, so a
+   caller that presents nothing — or presents a stale key — gets the gateway's
+   `401 gateway_auth_failed` **by design**, while a caller holding a valid
+   gateway credential is served normally. `scripts/xray_scan.py` sends its
+   ingress probe with no credential on purpose, so a `401` from that probe is
+   the pass condition, not a defect.
+3. **Served rows are the test, not failure rows.** In `data/state/outcomes.jsonl`
+   (`source_system='router-proxy'`) the 16 `route_outcome='served'` rows are the
+   evidence that the path works; the most recent is 2026-12-09T15:34:35Z
+   (hop 67, `morph/morph-dsv41flash-1017`). A window whose rows are all
+   `failed`/`401-403-auth` says the callers in that window held no valid
+   credential — it does not say the proxy is down. Count `served` before
+   grading the surface, and never grade the scanner's own unauthenticated
+   probe as fleet traffic.
 
 ### Why it looked undocumented
 
