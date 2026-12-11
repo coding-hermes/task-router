@@ -15,19 +15,31 @@ explained and reproduced to the row**.
 
 ## 0. Lineage, fire ordinal, and re-fire check
 
-- Predecessor **carrier**: tick `task-router-releng-2026-12-10-09-39-28`, artifact
-  `docs/releases/evidence/RELEASE-2026-12-10-0939-readiness.md`, carrier `41cf260e`, plus its own
+> **Correction, appended after measurement.** The first draft of this section named the 09-39
+> carrier as the predecessor and reported a ~29.3 h gap "inside the daily contract". That was wrong:
+> it was derived from artifact lineage alone, without enumerating the lane's ledger family first.
+> The family enumeration in §10 (run afterwards) shows **16 ledgered fires on 2026-12-11 before this
+> one**, the newest at 14:51Z — about eleven minutes before this tick was minted. The corrected
+> lineage is below; the cadence finding is therefore EXTENDED, not idle.
+
+- Immediate **predecessor**: tick `task-router-releng-2026-12-11-14-51-30` (record minted
+  2026-12-11T14:59:12Z), a NO-CUT carry at the same tip `9098fa7e` that minted no artifact and no
+  board carrier. It already recorded the red run, the 4-run streak, the three failing nodes, the
+  pre-push refusal and the stranded carriers — this pass re-measured those independently and does
+  not claim them as new.
+- Predecessor **carrier** (newest published artifact): tick `task-router-releng-2026-12-10-09-39-28`,
+  artifact `docs/releases/evidence/RELEASE-2026-12-10-0939-readiness.md`, carrier `41cf260e`, plus
   repair carriers `93ebbaa0`, `d7422f0f`, `c35d898d` and the rolling-row repair `71e7603f`.
 - Predecessor certified **product candidate**: `ea54882e49f3480cd4ca7695db7fa10605989380`.
-- Re-fire check: `git log origin/main -60` grepped for `2026-12-11-15-02`, `releng-2026-12-11` and
-  `15-02-07` → no match (rc=1). No sibling instance of this tick has delivered.
+- Re-fire check for THIS tick: `git log origin/main -60` grepped for `2026-12-11-15-02`,
+  `releng-2026-12-11` and `15-02-07` → no match (rc=1); and the §10 family enumeration shows no key
+  naming `2026-12-11-15-02-07`. No sibling instance of this tick has delivered.
 - Release-channel check: `gh release list --repo coding-hermes/task-router` → no Release objects
-  exist at all, so the channel cannot order fires; the artifact sequence is a lower bound only.
-- Ordinal: this is a **first fire** of this tick. The gap since the predecessor artifact is
-  **~29.3 h** (09:39Z 2026-12-10 → 15:06Z 2026-12-11) against a brief that specifies a daily sweep.
-  That gap is inside the daily contract, so `RELEASE-2026-12-10-001` (the ~48-fires/day finding)
-  is **not** extended this pass. Ledger key enumeration for the intervening window is recorded in
-  §10.
+  exist at all, so the channel cannot order fires.
+- Ordinal: **first fire of this tick; the seventeenth ledgered fire of 2026-12-11** in this family.
+- Cadence: the lane row carries `cooldown_s=86400` (a daily contract) yet 16 fires were ledgered on
+  2026-12-11 by 14:59Z and 21+ on 2026-12-10. `RELEASE-2026-12-10-001` owns this and the tally is
+  **extended**, not idle.
 
 ## 1. Identity and tip
 
@@ -213,6 +225,13 @@ Conclusions this supports, and what it does not:
   unstamped capability nulls.
 - **Not claimed:** which of the seed source or the tests' pinned arithmetic is "wrong". That is a
   design decision for the owning row, and this lane does not develop.
+- **Reconciled with the predecessor fire's framing.** `task-router-releng-2026-12-11-14-51-30`
+  attributed the red to data-table invariants: the tests pin the committed
+  `data/tables/*.jsonl` while the model-refresh cron keeps appending arrivals. That is the *why it
+  recurs* axis and this section does not contradict it. This section adds the *why local and hosted
+  disagree* axis: the suite does not read the committed table at all in CI — a pre-suite seed
+  rewrites it first. Both are needed: the cron appends arrivals, and the seed is what turns those
+  arrivals into the specific 8-row and 40-pair deficits the assertions report.
 
 ## 8. Board state (committed tree at the tip)
 
@@ -242,12 +261,19 @@ in-tree version surface (0.3.0) has no tag baseline — `RELEASE-2026-11-14-001`
 
 ## 10. Ledger enumeration (this fire's ordinal)
 
-The lane's ledger family is `task-router` / domain `event`, month partition 2026-12, plus the
-2026-11 partition for continuity. The enumeration was run under a prefix wide enough to cross date
-boundaries (`task-router-releng-2026-12-11` and `task-router-releng-2026-12-10`), reading both
-`current.jsonl` and the shard files, because a tick's key can land in a shard rather than in
-`current.jsonl`. Result: **no key names `2026-12-11-15-02-07`** → first fire of this tick. The
-ledger record for this pass is minted after the carriers land (§12) and its key is read back.
+The lane's ledger family is `task-router` / domain `event`, month partitions 2026-12 (and 2026-11
+for continuity). The enumeration reads **both** `current.jsonl` and the numbered shards, because a
+tick's key can land in a shard rather than in `current.jsonl`.
+
+- Result: **16 distinct `task-router-releng-2026-12-11-*` tick ids** carry keys before this fire —
+  07-02-05, 07-24-42, 08-04-45, 09-02-28, 09-13-05, 09-25-57, 10-52-51, 11-48-42, 12-22-16,
+  12-54-34, 13-14-55, 13-32-12, 13-48-52, 14-11-34, 14-25-18, 14-51-30 — and **zero keys name
+  `2026-12-11-15-02-07`** → first fire of this tick, the seventeenth fire of 2026-12-11 in the
+  family.
+- This enumeration was run **after** the first draft of §0 was written, which is exactly the order
+  error §0's correction records. The lesson is recorded rather than hidden: enumerate the family
+  BEFORE drafting lineage, not after.
+- The ledger record for this pass is minted after the carriers land and its key is read back.
 
 ## 11. Cut gates — ordered by the driver's own gate order
 
@@ -279,14 +305,26 @@ mechanism in §7, which explains an already-owned arm rather than adding a new b
 
 Planned and executed writes (referenced by path, not by invocation):
 
-- This artifact, committed on the authority tip and pushed to `origin/main`.
+- This artifact, committed at the authority tip as `b9f79b75` and **published on the non-gated ref
+  `refs/heads/releng/2026-12-11-1502`** (carrier of the board commit: `9be7c478`), because main's
+  own pre-push CI-truth gate refused `origin/main`:
+  `CI GATE: RED — coding-hermes/task-router@9098fa7e8 (branch tip) newest completed run concluded
+  'failure'`. The override was NOT used — a docs+board carrier is not the red's fix, and spending
+  the hatch there converts every future red into "the carrier landed anyway". `origin/main` remains
+  frozen at `9098fa7e`; the local ref `refs/carry/releng-2026-12-11-1502` names the same tip so a
+  worktree reap cannot orphan the commits.
 - Two **audit events** (no status change) on the owning rows:
   `INT-CI-35` (hosted arm extended to the tip; 4-run streak; exact failing test names and counters)
   and `QA-TASKROUTER-38` (the seed-rewrite mechanism that explains the 40-vs-48 split).
 - One rolling-row refresh of `RELEASE-2026-10-22-001`: candidate/tip/CI cells rebound to this tip
   and this run, evidence cells rebound to this artifact, posture and delta re-measured, note
   appended. Status, deferral and title untouched.
+- **Board handoff is UNFINISHED in the sense that matters:** the rows and events live on the carrier
+  ref, not on `origin/main`, so no fleet reader sees them yet. The next fire that can push owes the
+  re-issue, and the harvester may sweep these lines under its own identity — a sibling commit
+  carrying them is a coherent landing, not a lost write.
 
 Deliberately not done: no tag, no Release, no build publication, no version or CHANGELOG edit, no
 service restart, no shared-checkout fast-forward or reset, no driver `cut` verb, no worker
-dispatch, no new blocker row (every finding above is already owned).
+dispatch, no new blocker row (every finding above is already owned), and no use of the red-push
+override.
