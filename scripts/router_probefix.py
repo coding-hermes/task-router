@@ -6,7 +6,10 @@ you is clearly not wired in to look at the logs of this stuff to find the ones
 with 404 to resolve those things" — this is that wiring. The models.dev sync
 (router_modelsdev.py) refreshes catalog names daily; THIS step reads the hourly
 probe's health.jsonl, finds models the probe marked DOWN with invalid-model-id
-signals (HTTP 404 / 400 / ModelError), and resolves them:
+signals (HTTP 404 / 410, a model-naming 400/403 body, ModelError text), and
+resolves them. Capacity, billing and auth failures (401/402/429, "insufficient
+credits", quota windows) are classified OUT — their bodies carry digits like
+'400' and used to be mis-read as renames (2026-12-11).
 
   0. CHECK provider_rules.jsonl FIRST (2026-09-18): a provider-level contract
      row may already EXPLAIN the failure (opencode-go's x-opencode-session
@@ -62,8 +65,75 @@ UA = 'hermes-router-probefix/1.0'
 
 # Error strings that mean "the model id is wrong / gone" (actionable) vs
 # capacity/auth (not actionable).
-ID_ERROR_RE = re.compile(r'404|400|modelerror|model not found|does not exist|'
-                         r'not found|invalid model|unknown model|no such model', re.I)
+#
+# STATUS FIRST + BODY SECOND (2026-12-10, sharpened 2026-12-11): the probe
+# formats failures as 'HTTP <status>: <body>', and the body carries request-id
+# UUIDs, team ids and billing URLs whose DIGITS contain '400'/'404'. The old
+# regex matched those bare substrings, so a 402 insufficient-balance body
+# (request_id 61e40440-..., team_id=1400185462058754) and a 429 quota body
+# ('Plan quota exhausted ... (1400 USD)') were collected as "invalid model id"
+# and auto-"fixed" by version rename — which invented a
+# muse-spark-1.2 <-> 1.3 rename cycle out of a billing outage.
+#
+# The status decides wherever the probe reported one:
+#   404/410            -> id error (gone / retired / not found upstream)
+#   401/402/429/5xx... -> capacity, auth or billing — NEVER an id error
+#   400/403/4xx-other  -> only when the BODY names the model and says nothing
+#                         about credits/quota/billing/auth (a bare 'HTTP 400',
+#                         'Provider returned error' or 'insufficient credits'
+#                         is a probe-shape / billing failure, not a rename).
+# A status-less body (probe didn't record a code) falls back to the phrases.
+ID_STATUSES = frozenset({404, 410})
+NEVER_ID_STATUSES = frozenset({401, 402, 405, 406, 408, 409, 411, 413, 415,
+                               425, 429, 500, 502, 503, 504, 519, 520, 521,
+                               522, 524, 529, 530})
+HTTP_STATUS_RE = re.compile(r'\bHTTP[\s/:]+(\d{3})\b')
+ID_ERROR_RE = re.compile(
+    r'model[ _-]?(?:not[ _-]?found|retired|is invalid|has been retired)|'
+    r'invalid[ _-]model|unknown[ _-]model|no[ _-]such[ _-]model|'
+    r'no endpoints found|modelerror|model_error|'
+    r'does not exist|deployed model not found', re.I)
+# Billing / quota / auth bodies veto an id diagnosis even when the status line is
+# a 400 (commandcode 'insufficient credits', openrouter 'Provider returned error'
+# with a billing body, ollama 'payment past due').
+CAPACITY_TEXT_RE = re.compile(
+    r'insufficient[ _-](?:credit|balance|funds)|billing|quota|usage[ _-]limit|'
+    r'rate[ _-]limit|too many requests|payment|past due|unauthorized|'
+    r'unauthenticated|invalid[ _-]api[ _-]key|authentication|'
+    r'add usage credits|out of credits', re.I)
+# The PRE-FIX rule, kept only to measure what that rule would have claimed:
+# every row it would have matched but classify_id_error() rejects is a
+# false-positive the fix removes (printed once per run, not silently dropped).
+LEGACY_ID_ERROR_RE = re.compile(r'404|400|modelerror|model not found|does not exist|'
+                                r'not found|invalid model|unknown model|no such model', re.I)
+
+
+def classify_id_error(err: Any) -> tuple:
+    """-> (is_id_error: bool, reason: str) for one probe error string.
+
+    Reason is a stable, printable tag ('status-402', 'capacity/billing body',
+    'model-id body', ...) so a report can say WHY a DOWN row is not open work
+    instead of dropping it silently.
+    """
+    err = err or ''
+    m = HTTP_STATUS_RE.search(err)
+    status = int(m.group(1)) if m else None
+    if status in ID_STATUSES:
+        return True, f'status-{status}'
+    if status in NEVER_ID_STATUSES:
+        return False, f'status-{status} (capacity/auth/billing, not an id error)'
+    if status is not None and CAPACITY_TEXT_RE.search(err):
+        return False, f'status-{status} body is billing/quota/auth'
+    if ID_ERROR_RE.search(err):
+        return True, ('model-id body' if status is None else f'status-{status} model-id body')
+    if status is not None:
+        return False, f'status-{status} without a model-id signal'
+    return False, 'no model-id signal'
+
+
+def is_id_error(err: Any) -> bool:
+    """True when an error body is an invalid-model-id signal (actionable)."""
+    return classify_id_error(err)[0]
 
 
 def load_env():
@@ -180,9 +250,16 @@ def append_row(fname: Any, row: Any) -> None:
         f.write(json.dumps(row) + '\n')
 
 
-def scan_health(runs: Any):
-    """health.jsonl -> {(provider, model): {'error':..., 'ts':...}} for DOWN
-    rows whose error matches the invalid-model-id pattern (latest wins)."""
+def scan_down(runs: Any):
+    """health.jsonl -> {(provider, model): {'error':..., 'ts':...}} for EVERY
+    DOWN row in the window (latest wins).
+
+    Deliberately UNFILTERED (2026-12-11): classification belongs in main(), so a
+    provider_rules explanation can still be printed for a NON-id failure (its
+    whole purpose is to say "this 400 is our probe's shape, not the lane") and so
+    a row the pre-fix substring rule would have claimed is reported as excluded
+    instead of vanishing.
+    """
     fails = {}
     if not os.path.exists(HEALTH_JSONL):
         return fails
@@ -196,10 +273,17 @@ def scan_health(runs: Any):
             for model, mm in (r.get('models') or {}).items():
                 if mm.get('status') != 'DOWN':
                     continue
-                err = mm.get('error') or ''
-                if ID_ERROR_RE.search(err):
-                    fails[(prov, model)] = {'error': err, 'ts': run.get('ts')}
+                fails[(prov, model)] = {'error': mm.get('error') or '',
+                                        'ts': run.get('ts')}
     return fails
+
+
+def scan_health(runs: Any):
+    """-> {(provider, model): {'error':..., 'ts':...}} for DOWN rows whose error
+    is an invalid-model-id signal (latest wins). Kept as the narrow view tests
+    and callers may use; main() works from scan_down() so explanations and the
+    excluded-row report see every DOWN row."""
+    return {k: v for k, v in scan_down(runs).items() if is_id_error(v['error'])}
 
 
 def normalize(s: Any):
@@ -273,7 +357,8 @@ def live_serves(live: Any, model: Any) -> bool:
 def resolve(prov: Any, model: Any, error: Any, providers: Any, env: Any) -> tuple:
     """-> ('skip', reason, None) | ('fix', fix_to, via) | ('stuck', None, None)
     | ('gap', candidate, None) | ('unexplained', None, None)."""
-    fixes = {(r['provider'], r['model']) for r in load_rows('probe_fixes.jsonl')}
+    fix_rows = load_rows('probe_fixes.jsonl')
+    fixes = {(r['provider'], r['model']) for r in fix_rows}
     excludes = {(r['provider'], r['model']) for r in load_rows('probe_excludes.jsonl')}
     key = (prov, model)
     if key in excludes:
@@ -282,6 +367,18 @@ def resolve(prov: Any, model: Any, error: Any, providers: Any, env: Any) -> tupl
         # probe retries the corrected id every hour and STILL fails -> real
         # problem for the agent, not something a rename fixes.
         return ('stuck', None, None)
+
+    def _closes_cycle(target: Any) -> bool:
+        """True when the registry already says target -> model.
+
+        A->B plus B->A is never a rename, it is a loop (probe both sides of one
+        fuzzy family and each looks like "the other one is the new id"). Hand it
+        to the agent instead of writing the mirror row.
+        """
+        return any(r.get('provider') == prov
+                   and r.get('model') == target
+                   and (r.get('fix_to') or '').lower() == (model or '').lower()
+                   for r in fix_rows)
 
     row = providers.get(prov)
     if not row:
@@ -305,6 +402,8 @@ def resolve(prov: Any, model: Any, error: Any, providers: Any, env: Any) -> tupl
     total = cands_live | cands_mdev
     if len(total) == 1:
         c = next(iter(total))
+        if _closes_cycle(c):
+            return ('gap', c, None)  # reverse fix exists — cycle, agent decides
         via = 'live /models' if c in cands_live else 'models.dev cache'
         return ('fix', c, via)
     if len(total) > 1:
@@ -322,7 +421,12 @@ def resolve(prov: Any, model: Any, error: Any, providers: Any, env: Any) -> tupl
             if cid and version_family(normalize(cid), n) and cid.lower() != model.lower():
                 target.add(cid)
     if len(fam_live) == 1:
-        return ('fix', fam_live.pop(), 'live /models (version rename)')
+        c = fam_live.pop()
+        if _closes_cycle(c):
+            # reverse rename already recorded (A->B and B->A): the family is
+            # fuzzy-matched both ways, so a "rename" here is a LOOP, not a fix.
+            return ('gap', c, None)
+        return ('fix', c, 'live /models (version rename)')
     fam_all = fam_live | fam_mdev
     if len(fam_all) == 1:
         return ('gap', fam_all.pop(), None)
@@ -393,11 +497,23 @@ def main(argv: Any=None) -> int:
         sync_providers(env, args.dry_run)
         providers, _disabled = load_providers()
 
-    fails = scan_health(args.runs)
-    if not fails:
+    downs = scan_down(args.runs)
+    fails = {k: v for k, v in downs.items() if is_id_error(v['error'])}
+    if not downs:
         print('probe 404 scan: no invalid-model-id failures in last '
               f'{args.runs} runs — nothing to resolve')
         return 0
+    if not fails:
+        # Still walk the window: provider_rules explanations must be REPORTED
+        # even when no row is id-shaped (that is what they exist to say), and a
+        # row the pre-fix rule would have claimed must be named as excluded.
+        print('probe 404 scan: no invalid-model-id failures in last '
+              f'{args.runs} runs ({len(downs)} DOWN row(s) are capacity/auth/'
+              'billing or probe-shape failures — nothing to resolve)')
+    else:
+        print(f'probe 404 scan: {len(fails)} invalid-model-id failure(s) in last '
+              f'{args.runs} runs ({len(downs) - len(fails)} DOWN row(s) classified '
+              'not-an-id-error)')
 
     # latest run is ground truth: a model that was failing historically but is
     # OK in the newest health.jsonl entry is already resolved — skip it.
@@ -409,23 +525,35 @@ def main(argv: Any=None) -> int:
     except Exception:
         latest = None
 
-    print(f'probe 404 scan: {len(fails)} invalid-model-id failure(s) in last {args.runs} runs')
+    print(f'probe 404 scan: {len(fails)} invalid-model-id failure(s) in last {args.runs} runs '
+          f'({len(downs) - len(fails)} DOWN row(s) classified not-an-id-error)')
     explanations = load_probe_explanations()
     already_disabled = disabled_lanes()
     n_fix = n_gap = n_skip = n_unexplained = n_explained = n_nocatalog = n_dead = n_disabled = 0
-    for (prov, model), info in sorted(fails.items()):
-        if latest:
-            mm = ((latest.get('providers') or {}).get(prov) or {}).get('models', {}).get(model)
-            if mm and mm.get('status') in ('OK', 'SLOW', 'OVERLOADED', 'TIMEOUT'):
-                n_skip += 1
-                continue  # resolved since the failing run
-        # provider contract beats a re-diagnosis (provider_rules.jsonl)
+    n_not_id = 0
+    for (prov, model), info in sorted(downs.items()):
+        is_id, why = classify_id_error(info['error'])
+        # provider contract beats a re-diagnosis (provider_rules.jsonl) — it must
+        # also fire for a NON-id failure (its job is "this 400 is probe shape"),
+        # so it is checked before the id classifier turns anything away.
         exp = explain(prov, model, info['error'], explanations)
         if exp:
             n_explained += 1
             print(f'  EXPLAINED {prov} {model}: {info["error"]} — {exp[0]} '
                   f'({exp[1][:90]})')
             continue
+        if not is_id:
+            if LEGACY_ID_ERROR_RE.search(info['error']):
+                # the pre-fix bare-substring rule WOULD have claimed this row —
+                # say so once, with the reason, instead of dropping it silently.
+                n_not_id += 1
+                print(f'  EXCLUDED {prov} {model}: {info["error"][:110]} — {why}')
+            continue
+        if latest:
+            mm = ((latest.get('providers') or {}).get(prov) or {}).get('models', {}).get(model)
+            if mm and mm.get('status') in ('OK', 'SLOW', 'OVERLOADED', 'TIMEOUT'):
+                n_skip += 1
+                continue  # resolved since the failing run
         # registry state beats a re-diagnosis too: a lane the registry already
         # carries as disabled has nothing left to do (the disable IS the record).
         if (prov, model) in already_disabled:
@@ -518,7 +646,8 @@ def main(argv: Any=None) -> int:
           f'{n_disabled} already-disabled lane(s) (registry state — not open work), '
           f'{n_skip} already handled, {n_unexplained} unexplained, '
           f'{n_explained} explained by provider_rules, {n_dead} dead-id(s), '
-          f'{n_nocatalog} catalog-unavailable')
+          f'{n_nocatalog} catalog-unavailable, '
+          f'{n_not_id} excluded as non-id (capacity/auth/billing or probe shape)')
     return 0
 
 
